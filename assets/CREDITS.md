@@ -1,0 +1,29 @@
+# 本地视觉资源
+
+摄影文件来自以下站点，保留原照片内容；页面通过 CSS 裁切与渐变衔接。来源如下：
+
+| 文件 | 来源 |
+| --- | --- |
+| `hero-mountains.jpg` | Danny Burke，https://unsplash.com/photos/pCLRAWsr6RY |
+| `research-mountains.jpg` | Kai Gradert，https://unsplash.com/photos/ajLspYYCe9c |
+| `research-bridge.jpg` | https://images.unsplash.com/photo-1742626586687-5d6cfa6aafbc |
+| `research-campus.jpg` | https://images.unsplash.com/photo-1773570581419-f6c3b93e656c |
+| `night-sky.jpg` | https://images.unsplash.com/photo-1488866022504-f2584929ca5f |
+| `aevora-workspace.jpg` | Pramod Tiwari，https://unsplash.com/photos/8VoKORoCg-s |
+| `aetherloom-castle.jpg` | https://www.expedia.co.uk/Bamburgh-Castle-Bamburgh.d6092661.Attraction |
+
+`vision-personal-ai-*` 和 `vision-ai-world-*` 从原官网内嵌 WebP 无损提取，保留原图内容与已有的两档尺寸。清晰度改善主要来自适合显示密度的选图与减弱覆盖层，未宣称恢复原图缺失细节。
+
+项目界面记录来自本地既有截图，文件未做内容修改：
+
+- `aevora-interface-20261013.png`：对话／任务界面，隔离演示数据。
+- `aetherloom-interface-20261013.jpg`：创作阅读／上下文界面，隔离演示数据。
+
+Fraunces 字体来自 Google Fonts；采用 SIL Open Font License，许可证保存在 `fonts/OFL.txt`。
+
+研究图表原样保存自 [GameAgent-RL](https://github.com/Lelov093/GameAgent-RL) 的 `assets/figures/`，该仓库采用 Apache-2.0：
+
+- `gameagent-track-a-frozen.png`：`track-a-frozen-comparison.png`。
+- `gameagent-track-b-seeds.png`：`track-b-per-seed-memory.png`。
+
+页面表格与结论依据仓库 `README.md` 和 `RESULTS.md` 整理，没有重新运行训练或实验。
