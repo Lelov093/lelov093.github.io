@@ -16,7 +16,7 @@
 
 项目界面记录来自本地既有截图，文件未做内容修改：
 
-- `aevora-interface-20261013.png`：对话／任务界面，隔离演示数据。
+- `aevora-interface-0.2.0-20261018.jpg`：Aevora 0.2.0 对话、产物卡片与右侧产物栏；取自 2026-10-18 生产 React 组件的隔离界面检查截图 `ui-ai-chat-20261018/screenshots/work-1280.png`。对话、产物及回执为合成演示数据，不作为真实工作结果或效果指标。
 - `aetherloom-interface-20261013.jpg`：创作阅读／上下文界面，隔离演示数据。
 
 Fraunces 字体来自 Google Fonts；采用 SIL Open Font License，许可证保存在 `fonts/OFL.txt`。
