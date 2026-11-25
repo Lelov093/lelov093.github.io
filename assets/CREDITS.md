@@ -19,6 +19,16 @@
 - `aevora-interface-0.2.0-20261018.jpg`：Aevora 0.2.0 对话、产物卡片与右侧产物栏；取自 2026-10-18 生产 React 组件的隔离界面检查截图 `ui-ai-chat-20261018/screenshots/work-1280.png`。对话、产物及回执为合成演示数据，不作为真实工作结果或效果指标。
 - `aetherloom-interface-20261013.jpg`：创作阅读／上下文界面，隔离演示数据。
 
+2026 年 11 月案例页使用以下界面记录，站内 WebP 为裁切或缩放的展示副本。
+
+| 站内图像 | 来源与画面 |
+| --- | --- |
+| `aevora-galaxy.webp` | 课程截图 P1，意识空间星图。 |
+| `aevora-conversation*.webp` | 课程截图 P2，同一画面的宽屏版及对话、上下文两个窄屏裁幅。 |
+| `aevora-context-node.webp`、`aevora-live-voice.webp` | 课程截图 P5 与「实时语音中」。 |
+| `aetherloom-world-library.webp` | 作者提供的应用启动界面，截取世界库的创建入口与海岸插画。 |
+| `aetherloom-academy-library.webp`、`aetherloom-character-speech.webp`、`aetherloom-world-history.webp` | 2026-11-24 学院工程检查记录，分别来自 04-library-six、06-participant-speech、07-history。庭院历史图为独立场景。 |
+
 Fraunces 字体来自 Google Fonts；采用 SIL Open Font License，许可证保存在 `fonts/OFL.txt`。
 
 研究图表原样保存自 [GameAgent-RL](https://github.com/Lelov093/GameAgent-RL) 的 `assets/figures/`，该仓库采用 Apache-2.0：
