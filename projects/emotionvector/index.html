@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f6ff">
+  <title>EmotionVector · Research Deep Dive | Lelov</title>
+  <meta name="description" content="EmotionVector studies trait representations in an instruction-tuned LLM, comparing activation steering, prompt-only controls, and QLoRA with negative and mixed findings.">
+  <link rel="canonical" href="https://lelov093.github.io/projects/emotionvector/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/emotionvector/">
+  <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/emotionvector/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EmotionVector · Research Deep Dive | Lelov">
+  <meta property="og:description" content="EmotionVector studies trait representations in an instruction-tuned LLM, comparing activation steering, prompt-only controls, and QLoRA with negative and mixed findings.">
+  <meta property="og:url" content="https://lelov093.github.io/projects/emotionvector/">
+  <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
+  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="read-progress" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="page-header">
+      <div class="content nav-holder">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="/en/" class="brand">Lelov</a>
+          <div class="navlinks">
+            <a href="/en/#home">Home</a>
+            <a href="/en/#about">About Me</a>
+            <a href="/en/#vision">Long-term Vision</a>
+            <a href="/projects/" class="active" aria-current="page">Personal Work</a>
+            <a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="languages" aria-label="Language">
+            <a href="/projects/emotionvector/" lang="en" aria-current="page">EN</a>
+            <a href="/zh/projects/emotionvector/" lang="zh-CN">中文</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="content case-main" tabindex="-1">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/projects/#algorithm-projects">Research &amp; Engineering</a><span aria-hidden="true">/</span><span aria-current="page">EmotionVector</span>
+      </nav>
+      <header class="case-heading">
+        <p class="eyebrow">Research Deep Dive</p>
+        <h1>EmotionVector</h1>
+        <p class="case-lead">This research prototype studies trait-like patterns in Qwen3-4B outputs and activations. It compares prompting, activation steering, and QLoRA post-training.</p>
+        <div class="case-meta"><span>Qwen3-4B</span><span>Research execution closed · 2026-08-05</span></div>
+      </header>
+      <p class="research-finding">Negative and mixed findings. Target steering showed no credible target-specific gain. Prompt-only had the strongest descriptive task-quality result, and the QLoRA fallback was harmful. <a href="#results">Results and analysis <span aria-hidden="true">↓</span></a></p>
+      <nav class="case-directory" aria-label="Research contents">
+        <a href="#questions" data-section-link="questions">Research questions</a>
+        <a href="#methods" data-section-link="methods">Methods and implementation</a>
+        <a href="#protocol" data-section-link="protocol">Experimental setup</a>
+        <a href="#results" data-section-link="results">Results and analysis</a>
+        <a href="#limits" data-section-link="limits">Limitations</a>
+        <a href="#reproduce" data-section-link="reproduce">Reproduction and resources</a>
+      </nav>
+      <section id="questions" class="case-section" tabindex="-1">
+        <div><h2>Research questions</h2></div>
+        <div class="case-body">
+          <p>The starting point was emotion and personality stability in AI characters and NPCs. The experiments narrowed this to observable outputs and activations, asking whether trait signals could be separated and whether interventions changed responses.</p>
+          <p>Representation and behavior were evaluated separately. Steering evidence depends on the target trait, response quality, and comparisons with random and shuffled directions.</p>
+        </div>
+      </section>
+      <section id="methods" class="case-section" tabindex="-1">
+        <div><h2>Methods and implementation</h2></div>
+        <div class="case-body">
+          <dl class="module-list">
+            <div><dt><a href="https://github.com/Lelov093/EmotionVector/tree/1f59e958c6e08d5a847a43dab132327ef416e39a/experiments/atlas" target="_blank" rel="noopener noreferrer">Trait space and representation atlas <span aria-hidden="true">↗</span></a></dt><dd>A twelve-axis space covers affective, safety and control, and cognitive and style traits. An atlas slice covers six priority axes on Qwen3-4B.</dd></div>
+            <div><dt><a href="https://github.com/Lelov093/EmotionVector/tree/1f59e958c6e08d5a847a43dab132327ef416e39a/experiments/steering" target="_blank" rel="noopener noreferrer">Activation steering and controls <span aria-hidden="true">↗</span></a></dt><dd>Compare target directions, prompt-only, random directions, and shuffled directions. A fixed experimental contract controls evaluation of the intervention.</dd></div>
+            <div><dt><a href="https://github.com/Lelov093/EmotionVector/tree/1f59e958c6e08d5a847a43dab132327ef416e39a/experiments/evaluation" target="_blank" rel="noopener noreferrer">QLoRA and scoring <span aria-hidden="true">↗</span></a></dt><dd>Add a 4-bit QLoRA fallback and compare trait and task quality. Evaluation tools calibrate heuristic scores, external rating, and AI preannotation signals.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="protocol" class="case-section" tabindex="-1">
+        <div><h2>Experimental setup</h2></div>
+        <div class="case-body">
+          <p>The frozen evaluation used Qwen3-4B-Instruct-2507. Development and held-out cases were separated by family. The held-out matrix covers 40 families, 52 candidates, and 15 conditions, for 780 ratings.</p>
+          <p>Comparisons used the base condition and paired differences aggregated by family. Steering was also compared with random and shuffled directions, with task quality checked alongside trait scores.</p>
+          <p><a href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/results/summaries/phase_3_held_out_results_v0_1.json" target="_blank" rel="noopener noreferrer">Frozen evaluation summary <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </section>
+      <section id="results" class="case-section" tabindex="-1">
+        <div><h2>Results and analysis</h2></div>
+        <div class="case-body">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Frozen research results">
+            <table class="case-table">
+              <caption>Frozen research results</caption>
+              <thead><tr><th scope="col">Area</th><th scope="col">Result</th><th scope="col">Interpretation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Representation atlas</th><td>A frozen single-axis pilot produced an exploratory representation signal.</td><td>The observation concerns separability. Behavioral control requires intervention evidence.</td></tr>
+                <tr><th scope="row">Target activation steering</th><td>At α = 1 the trait comparison had 1 win, 51 ties, and 0 losses. The permutation test returned p = 1.0.</td><td>No credible target-specific improvement.</td></tr>
+                <tr><th scope="row">Prompt-only</th><td>Task-quality delta against base was +0.22. The family-clustered 95% interval was above zero.</td><td>Descriptive evidence from one model and one rater.</td></tr>
+                <tr><th scope="row">QLoRA fallback</th><td>Epoch 1 missed the development quality gate. Held-out trait and task quality both worsened.</td><td>The training pipeline executed. This configuration did not provide an effective control baseline.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Almost every target-steering result tied with base. Including prompt-only in the same evaluation shows a strong prompting baseline for these cases, which should be included in future comparisons.</p>
+        </div>
+      </section>
+      <section id="limits" class="case-section" tabindex="-1">
+        <div><h2>Limitations</h2></div>
+        <div class="case-body">
+          <p>The evidence supports exploratory observations about representations and a negative intervention finding for the tested setup. Stable personality control, transfer across models, and reliable control of all twelve axes require independent tests.</p>
+          <p>The study used one model and one rater. The recorded provenance of AI preannotations and a preparation-stage blinding deviation further limit the findings. An independent replication would need new isolated families and a separate rating setup.</p>
+        </div>
+      </section>
+      <section id="reproduce" class="case-section" tabindex="-1">
+        <div><h2>Reproduction and resources</h2></div>
+        <div class="case-body">
+          <p>The public snapshot includes code, evaluation contracts, result cards, and frozen aggregates. It supports method inspection and checks on the public contracts. Re-running all model outputs and ratings requires the fixed model, licensed data, and local frozen artifacts.</p>
+          <div class="project-actions">
+            <a class="action action-primary" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">Research repository <span aria-hidden="true">↗</span></a>
+            <a class="action" href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/results/summaries/phase_3_held_out_results_v0_1.json" target="_blank" rel="noopener noreferrer">Frozen aggregate <span aria-hidden="true">↗</span></a>
+            <a class="action" href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/results/summaries/final_claim_boundary_matrix.json" target="_blank" rel="noopener noreferrer">Claim boundary matrix <span aria-hidden="true">↗</span></a>
+            <a class="action" href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/REPRODUCIBILITY_EN.md" target="_blank" rel="noopener noreferrer">Reproduction guide <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <footer class="page-bottom">
+        <a href="/projects/#algorithm-projects"><span aria-hidden="true">←</span> Back to research</a>
+        <a href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

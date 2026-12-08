@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f6ff">
+  <title>EmotionVector · 研究解析 | Lelov</title>
+  <meta name="description" content="EmotionVector 比较指令微调大模型的特质表征、激活引导、纯提示和 QLoRA，并报告负向与混合结果及其证据边界。">
+  <link rel="canonical" href="https://lelov093.github.io/zh/projects/emotionvector/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/emotionvector/">
+  <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/emotionvector/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EmotionVector · 研究解析 | Lelov">
+  <meta property="og:description" content="EmotionVector 比较指令微调大模型的特质表征、激活引导、纯提示和 QLoRA，并报告负向与混合结果及其证据边界。">
+  <meta property="og:url" content="https://lelov093.github.io/zh/projects/emotionvector/">
+  <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
+  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <div id="read-progress" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="page-header">
+      <div class="content nav-holder">
+        <nav class="nav" aria-label="主导航">
+          <a href="/zh/" class="brand">Lelov</a>
+          <div class="navlinks">
+            <a href="/zh/#home">首页</a>
+            <a href="/zh/#about">关于我</a>
+            <a href="/zh/#vision">长期愿景</a>
+            <a href="/zh/projects/" class="active" aria-current="page">个人成果</a>
+            <a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="languages" aria-label="语言">
+            <a href="/projects/emotionvector/" lang="en">EN</a>
+            <a href="/zh/projects/emotionvector/" lang="zh-CN" aria-current="page">中文</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="content case-main" tabindex="-1">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/projects/#algorithm-projects">算法与研究</a><span aria-hidden="true">/</span><span aria-current="page">EmotionVector</span>
+      </nav>
+      <header class="case-heading">
+        <p class="eyebrow">研究解析</p>
+        <h1>EmotionVector</h1>
+        <p class="case-lead">这项原型研究用 Qwen3-4B 检查模型输出与内部激活中的类特质模式，并比较纯提示、激活引导与 QLoRA 后训练。</p>
+        <div class="case-meta"><span>Qwen3-4B</span><span>研究执行结束 · 2026-08-05</span></div>
+      </header>
+      <p class="research-finding">负向与混合结果。目标激活引导没有显示可信的目标特异性增益。纯提示的任务质量表现相对最好，QLoRA 备选方案损害了表现。 <a href="#results">结果与分析 <span aria-hidden="true">↓</span></a></p>
+      <nav class="case-directory" aria-label="研究目录">
+        <a href="#questions" data-section-link="questions">研究问题</a>
+        <a href="#methods" data-section-link="methods">方法与实现</a>
+        <a href="#protocol" data-section-link="protocol">实验设计</a>
+        <a href="#results" data-section-link="results">结果与分析</a>
+        <a href="#limits" data-section-link="limits">结论边界</a>
+        <a href="#reproduce" data-section-link="reproduce">复现与资料</a>
+      </nav>
+      <section id="questions" class="case-section" tabindex="-1">
+        <div><h2>研究问题</h2></div>
+        <div class="case-body">
+          <p>研究起点是观察 AI 角色与 NPC 的情绪和人格行为是否稳定。正式实验把问题限定到可观察的输出与内部激活，检查特质信号能否区分，以及干预是否改变了回答。</p>
+          <p>表征分析和行为干预分别检验。对引导结果的判断需要同时考虑目标特质、回答质量，以及随机向量和打乱向量的控制结果。</p>
+        </div>
+      </section>
+      <section id="methods" class="case-section" tabindex="-1">
+        <div><h2>方法与实现</h2></div>
+        <div class="case-body">
+          <dl class="module-list">
+            <div><dt><a href="https://github.com/Lelov093/EmotionVector/tree/1f59e958c6e08d5a847a43dab132327ef416e39a/experiments/atlas" target="_blank" rel="noopener noreferrer">特质空间与表征图谱 <span aria-hidden="true">↗</span></a></dt><dd>先定义覆盖情绪、安全及认知风格的 12 个特质轴，再在 Qwen3-4B 上构建六个优先轴的 Representation Atlas 切片。</dd></div>
+            <div><dt><a href="https://github.com/Lelov093/EmotionVector/tree/1f59e958c6e08d5a847a43dab132327ef416e39a/experiments/steering" target="_blank" rel="noopener noreferrer">激活引导与控制 <span aria-hidden="true">↗</span></a></dt><dd>比较目标向量、纯提示、随机向量与打乱向量。沿固定实验契约评估激活干预是否带来额外变化。</dd></div>
+            <div><dt><a href="https://github.com/Lelov093/EmotionVector/tree/1f59e958c6e08d5a847a43dab132327ef416e39a/experiments/evaluation" target="_blank" rel="noopener noreferrer">QLoRA 与评分 <span aria-hidden="true">↗</span></a></dt><dd>加入 4-bit QLoRA 备选基线，比较特质效果和任务质量。评估工具校准启发式评分、外部评分者与 AI 预标注的信号。</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="protocol" class="case-section" tabindex="-1">
+        <div><h2>实验设计</h2></div>
+        <div class="case-body">
+          <p>冻结评估采用 Qwen3-4B-Instruct-2507。按样本家族隔离开发集与留出集，最终留出矩阵覆盖 40 个家族、52 个候选和 15 个条件，共 780 项评分。</p>
+          <p>结果以基础条件为参照，按样本家族聚合配对差值。引导效果还要与随机及打乱向量控制比较，并同时检查任务质量。</p>
+          <p><a href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/results/summaries/phase_3_held_out_results_v0_1.json" target="_blank" rel="noopener noreferrer">冻结评估摘要 <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </section>
+      <section id="results" class="case-section" tabindex="-1">
+        <div><h2>结果与分析</h2></div>
+        <div class="case-body">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="冻结研究结果">
+            <table class="case-table">
+              <caption>冻结研究结果</caption>
+              <thead><tr><th scope="col">部分</th><th scope="col">结果</th><th scope="col">解读</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">表征图谱</th><td>冻结的单轴试验有探索性表征信号。</td><td>观察到表征可分性。行为控制需要干预证据。</td></tr>
+                <tr><th scope="row">目标激活引导</th><td>α = 1 的特质对比为 1 胜、51 平、0 负，置换检验 p = 1.0。</td><td>没有可信的目标特异性增益。</td></tr>
+                <tr><th scope="row">纯提示</th><td>相对基础条件的任务质量差值为 +0.22。按家族聚类的 95% 区间高于零。</td><td>单模型、单评分者下的描述性结果。</td></tr>
+                <tr><th scope="row">QLoRA 备选</th><td>第 1 轮训练未过开发集质量门槛。留出集上的特质与任务质量均受损。</td><td>训练管线能够运行，当前配置没有形成有效的控制基线。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>目标引导的逐样本结果几乎都与基础条件打平。把纯提示放进同一评估后，可以看到当前任务上的提示基线较强，因此它应保留在后续对照中。</p>
+        </div>
+      </section>
+      <section id="limits" class="case-section" tabindex="-1">
+        <div><h2>结论边界</h2></div>
+        <div class="case-body">
+          <p>当前证据支持探索性的表征观察，并记录了特定配置下的负向干预结果。稳定的人格控制、跨模型泛化和 12 个轴的普遍可控性需要单独的独立验证。</p>
+          <p>研究受单一模型、单一评分者、AI 预标注来源记录和准备阶段的盲法偏差限制。后续独立复现应使用新的隔离样本家族与评分安排。</p>
+        </div>
+      </section>
+      <section id="reproduce" class="case-section" tabindex="-1">
+        <div><h2>复现与资料</h2></div>
+        <div class="case-body">
+          <p>公开快照包含代码、评测契约、结果卡和冻结聚合，可用于核对方法与公开数据契约。重跑全部模型输出和评分需要固定模型、授权数据与本地冻结产物。</p>
+          <div class="project-actions">
+            <a class="action action-primary" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">研究仓库 <span aria-hidden="true">↗</span></a>
+            <a class="action" href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/results/summaries/phase_3_held_out_results_v0_1.json" target="_blank" rel="noopener noreferrer">冻结聚合结果 <span aria-hidden="true">↗</span></a>
+            <a class="action" href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/results/summaries/final_claim_boundary_matrix.json" target="_blank" rel="noopener noreferrer">结论边界矩阵 <span aria-hidden="true">↗</span></a>
+            <a class="action" href="https://github.com/Lelov093/EmotionVector/blob/1f59e958c6e08d5a847a43dab132327ef416e39a/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">复现说明 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <footer class="page-bottom">
+        <a href="/zh/projects/#algorithm-projects"><span aria-hidden="true">←</span> 返回算法与研究</a>
+        <a href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

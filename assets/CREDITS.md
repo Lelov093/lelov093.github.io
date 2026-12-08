@@ -26,8 +26,15 @@
 | `aevora-galaxy.webp` | 课程截图 P1，意识空间星图。 |
 | `aevora-conversation*.webp` | 课程截图 P2，同一画面的宽屏版及对话、上下文两个窄屏裁幅。 |
 | `aevora-context-node.webp`、`aevora-live-voice.webp` | 课程截图 P5 与「实时语音中」。 |
+| `aevora-character-card.png`、`aevora-dictation.png` | 课程截图 P4-1 与「听写中」的展示副本。 |
+| `aevora-recall-replay.webp`、`aevora-request-input.webp` | 意识空间「陶杯与蓝釉」验收样例，分别来自 `linked-discovery.png` 和 `linked-sent.png`，为 WebP 无损副本。 |
+| `aevora-diary-demo.webp` | 使用应用的日记追问与对话框组件，以陶艺试片演示内容在本地渲染并截取。 |
 | `aetherloom-world-library.webp` | 作者提供的应用启动界面，截取世界库的创建入口与海岸插画。 |
 | `aetherloom-academy-library.webp`、`aetherloom-character-speech.webp`、`aetherloom-world-history.webp` | 2026-11-24 学院工程检查记录，分别来自 04-library-six、06-participant-speech、07-history。庭院历史图为独立场景。 |
+
+Aetherloom 的 `aetherloom-world-library-20261129.webp` 和 `aetherloom-guide-library.webp` 来自 T31 世界库的普通与窄窗口验收，示例封面使用美国国会图书馆馆藏的[伦敦桥彩印](https://www.loc.gov/pictures/item/2002696930/)。
+
+Aetherloom 功能指南的 `aetherloom-guide-*.webp` 为本机《雾街档案》合成样例的验收截图，使用 WebP 无损副本。世界档案与时间线来自 T32，写作灵感来自 T28，文本模拟来自 T29，正文插图与导出读回来自 T34。
 
 Fraunces 字体来自 Google Fonts；采用 SIL Open Font License，许可证保存在 `fonts/OFL.txt`。
 
@@ -37,3 +44,5 @@ Fraunces 字体来自 Google Fonts；采用 SIL Open Font License，许可证保
 - `gameagent-track-b-seeds.png`：`track-b-per-seed-memory.png`。
 
 页面表格与结论依据仓库 `README.md` 和 `RESULTS.md` 整理，没有重新运行训练或实验。
+
+《魔法沙盒》demo 0.1 的主菜单、庭院和玩家指南截图来自游戏项目的 `research/showcase/media/` 及其 `guide/` 子目录。站内图片为 WebP 副本，玩法说明据游戏介绍页和玩家指南整理。火焰、烟雾和火花使用 Kenney 的 [Particle Pack](https://kenney.nl/assets/particle-pack)（CC0）。

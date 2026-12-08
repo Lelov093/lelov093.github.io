@@ -312,7 +312,8 @@ h2{font-size:clamp(2rem,2.35vw,2.65rem);font-weight:790;letter-spacing:-.045em;l
 .project-cover.cover-aevora,.project-cover.cover-aetherloom { aspect-ratio: 2.35; overflow: hidden; }
 .cover-aevora { background: #030917; }
 .cover-aetherloom { background: #fafafa; }
-.project-cover.cover-aevora img,.project-cover.cover-aetherloom img { object-fit: contain; }
+.project-cover.cover-aevora img { object-fit: contain; }
+.project-cover.cover-aetherloom img { object-position: top; }
 .research-preview { margin: 22px 26px; }
 .research-preview img { display: block; width: 100%; height: auto; }
 .research-preview figcaption,.research-finding { color: #385775; font-size: .94rem; line-height: 1.75; }
