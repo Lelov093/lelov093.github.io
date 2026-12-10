@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f9fb">
+  <meta name="theme-color" content="#faf9f6">
   <title>精选作品｜Lelov</title>
   <meta name="description" content="Lelov 的精选作品，涵盖智能体工程、AI 产品、算法研究与生成式视觉创作。">
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
   <link rel="stylesheet" href="/assets/portfolio.css?v=20261208-copy">
   <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/light-portfolio.css">
 </head>
 <body class="page-projects works-page">
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -27,13 +28,7 @@
       <div class="content nav-holder">
         <nav class="nav" aria-label="主导航">
           <a href="/zh/" class="brand">Lelov</a>
-          <div class="navlinks">
-            <a href="/zh/#home">首页</a>
-            <a href="/zh/#about">关于我</a>
-            <a href="/zh/#vision">长期愿景</a>
-            <a href="/zh/projects/" class="active" aria-current="page">个人成果</a>
-            <a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+          <div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
           <div class="languages" aria-label="语言"><a href="/projects/" lang="en">EN</a><a href="/zh/projects/" lang="zh-CN" aria-current="page">中文</a></div>
         </nav>
       </div>
@@ -46,7 +41,7 @@
       <nav class="project-categories" aria-label="成果分类">
         <a href="#product-projects" data-section-link="product-projects">产品与项目</a>
         <a href="#algorithm-projects" data-section-link="algorithm-projects">算法与研究</a>
-        <a href="#visual-creation" data-section-link="visual-creation">生成式视觉创作</a>
+        <a id="visual-creation" href="/zh/projects/aigc/">生成式视觉创作 <span aria-hidden="true">↗</span></a>
         <a href="#creative-work" data-section-link="creative-work">原创作品</a>
       </nav>
 
@@ -126,14 +121,6 @@
           <p class="research-result">目标激活引导没有可信增益。纯提示的任务质量表现相对最好，QLoRA 备选方案则损害了表现。</p>
           <div class="project-actions"><a class="action action-primary" href="/zh/projects/emotionvector/">研究详情 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
-        </div>
-      </section>
-
-      <section id="visual-creation" class="works-section" tabindex="-1" aria-labelledby="visual-creation-title">
-        <h2 id="visual-creation-title">生成式视觉创作</h2>
-        <div class="works-visual-methods">
-          <article class="works-method"><h3>ComfyUI</h3><p>本地工作流包括文生图、图生图、局部重绘和超分辨率放大。</p></article>
-          <article class="works-method"><h3>Krea 2</h3><p>用于图像生成和视觉方向探索。</p></article>
         </div>
       </section>
 

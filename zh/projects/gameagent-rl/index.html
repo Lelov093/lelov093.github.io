@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9f6ff">
+  <meta name="theme-color" content="#faf9f6">
   <meta name="description" content="这项 MiniGrid 实验比较了 PPO 加入动作掩码前后的表现，也检验了循环策略能否记住先前出现的线索。">
   <title>GameAgent-RL | Lelov</title>
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
+  <link rel="stylesheet" href="/assets/light-portfolio.css">
   <script src="/assets/site.js?v=20261018-personalwork" defer></script>
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/gameagent-rl/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/gameagent-rl/">
@@ -18,11 +19,11 @@
   <meta property="og:image" content="https://lelov093.github.io/assets/images/gameagent-track-b-seeds.png">
   <meta property="og:image:alt" content="五个训练种子的逐种子记忆准确率">
 </head>
-<body class="page-gameagent-rl">
+<body class="project-detail page-gameagent-rl">
 <a class="skip-link" href="#main-content">跳到正文</a>
 <div id="read-progress" aria-hidden="true"></div>
 <div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/#home">首页</a><a href="/zh/#about">关于我</a><a href="/zh/#vision">长期愿景</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="语言"><a href="/projects/gameagent-rl/" lang="en">EN</a><a href="/zh/projects/gameagent-rl/" lang="zh-CN" aria-current="page">中文</a></div></nav></div></header>
+<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="语言"><a href="/projects/gameagent-rl/" lang="en">EN</a><a href="/zh/projects/gameagent-rl/" lang="zh-CN" aria-current="page">中文</a></div></nav></div></header>
 <main id="main-content" class="content case-main" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="/zh/projects/#algorithm-projects">算法与研究</a><span aria-hidden="true">/</span><span>GameAgent-RL</span></nav><header class="case-heading"><p class="eyebrow">研究解析 · 强化学习</p><h1>GameAgent-RL</h1><p class="case-lead">这项 MiniGrid 实验比较了 PPO 加入动作掩码前后的表现，也检验了循环策略能否记住先前出现的线索。</p><div class="case-meta"><span>MiniGrid</span><span>PyTorch</span><span>V1 · 阶段实验完成</span></div></header><p class="research-finding">五个训练种子中，一个循环策略在状态重置后记忆准确率从 100% 降至 49%。 <a href="#results">查看逐种子结果 ↓</a></p>
 <nav class="case-directory" aria-label="研究内容目录"><a href="#questions" data-section-link="questions">研究问题</a><a href="#methods" data-section-link="methods">方法与实现</a><a href="#protocol" data-section-link="protocol">实验设计</a><a href="#results" data-section-link="results">结果与分析</a><a href="#conclusions" data-section-link="conclusions">结论与复现</a></nav><section id="questions" class="case-section" tabindex="-1"><div><span class="case-index">01</span><h2>研究问题</h2></div><div class="case-body"><p>Track A 检验动作掩码对 PPO 学习速度和最终表现的影响。掩码只标出当前可执行的动作，不提供路线或目标位置。</p><p>Track B 检验循环策略的记忆能力。智能体在起点看到线索，到达岔路时，必须根据已经离开视野的线索选路。</p></div></section>
 <section id="methods" class="case-section" tabindex="-1"><div><span class="case-index">02</span><h2>方法与实现</h2></div><div class="case-body"><p>Track A 用 PyTorch 实现了 PPO 和 Masked PPO，包括轨迹采样、GAE、裁剪目标、熵与价值损失、梯度裁剪和检查点保存。两组共用相同的网络、优化器和训练预算，主要区别是非法动作能否被采样。</p><p>Track B 比较 SB3 的 PPO 和 SB3-Contrib 的 RecurrentPPO。消融组 B2-R 沿用 B2 的检查点，在提示离开视野时清空隐藏状态和细胞状态，观察这一改动对选路的影响。</p><dl class="module-list">

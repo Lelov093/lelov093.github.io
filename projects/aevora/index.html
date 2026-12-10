@@ -2,11 +2,12 @@
 <html lang="en" class="page-aevora deep-dive">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102c55'/%3E%3Cpath d='M9 7h4v16h11v4H9z' fill='white'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9f6ff">
-  <meta name="description" content="Aevora project deep dive covering local personas and memory, request tracing, runtime design, feature verification, and version history.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Aevora source preview. Follow a desktop companion across conversations, inspect its tool permissions and trace a memory from its source into a model request.">
   <meta property="og:title" content="Aevora · Project Deep Dive | Lelov">
-  <meta property="og:description" content="Aevora project deep dive covering local personas and memory, request tracing, runtime design, feature verification, and version history.">
+  <meta property="og:description" content="Aevora source preview. Follow a desktop companion across conversations, inspect its tool permissions and trace a memory from its source into a model request.">
   <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-conversation.webp">
   <title>Aevora · Project Deep Dive | Lelov</title>
   <link rel="canonical" href="https://lelov093.github.io/projects/aevora/">
@@ -16,34 +17,36 @@
   <meta property="og:url" content="https://lelov093.github.io/projects/aevora/">
   <meta property="og:image:alt" content="The Aevora desktop workspace showing a text conversation and its context panel">
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/project-guide.css?v=20261208-deep-dive">
+  <link rel="stylesheet" href="/assets/project-guide.css?v=20261208-project-studies">
+  <link rel="stylesheet" href="/assets/light-portfolio.css">
   <script src="/assets/site.js?v=20261018-personalwork" defer></script>
 </head>
-<body>
+<body class="project-detail">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div id="read-progress" aria-hidden="true"></div>
 <div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/#home">Home</a><a href="/en/#about">About Me</a><a href="/en/#vision">Long-term Vision</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/projects/aevora/" lang="en" aria-current="page">EN</a><a href="/zh/projects/aevora/" lang="zh-CN">中文</a></div></nav></div></header>
+<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="languages" aria-label="Language"><a href="/projects/aevora/" lang="en" aria-current="page">EN</a><a href="/zh/projects/aevora/" lang="zh-CN">中文</a></div></nav></div></header>
 <main id="main-content" class="content case-main deep-main" tabindex="-1">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Personal Work</a><span aria-hidden="true">/</span><span aria-current="page">Aevora</span></nav>
   <header id="overview" class="case-heading deep-heading" tabindex="-1">
     <div>
       <p class="eyebrow">Project Deep Dive</p>
       <h1>Aevora</h1>
-      <p class="case-lead">Aevora is a desktop personal AI for ongoing conversations. Personas, confirmed memories, and activity schedules stay in a local profile. The Conscious Ocean shows what the model received for a particular reply.</p>
+      <p class="case-lead">Aevora is a companion for Windows. It remembers your agreements and can bring an article back to share. Beside the chat, Conscious Ocean maps its memories, goals and conversations so you can trace a reply back to its sources. When you ask it to help with a task, you choose which files and tools it may use.</p>
       <dl class="deep-meta">
         <div><dt>Project type</dt><dd>Desktop personal AI</dd></div>
         <div><dt>Public status</dt><dd>Source preview</dd></div>
         <div><dt>Role</dt><dd>Project author</dd></div>
         <div><dt>Core stack</dt><dd>Electron · TypeScript · Cordis</dd></div>
       </dl>
-      <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aevora/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">Source and setup <span aria-hidden="true">↗</span></a><a class="action" href="#capabilities">Core capabilities <span aria-hidden="true">↓</span></a></div>
+      <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aevora/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">Source and setup <span aria-hidden="true">↗</span></a><a class="action" href="#conscious-ocean">Explore Conscious Ocean <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="case-figure deep-cover">
       <a href="/assets/images/aevora-conversation.webp">
         <img src="/assets/images/aevora-conversation.webp" width="1960" height="1106" alt="The Aevora desktop workspace showing a text conversation and its context panel" fetchpriority="high" decoding="async">
       </a>
-      <figcaption>A conversation and its context in the desktop workspace</figcaption>
+      <figcaption>A conversation alongside the Conscious Ocean in the desktop workspace</figcaption>
     </figure>
   </header>
 
@@ -52,69 +55,63 @@
       <p aria-hidden="true">On this page</p>
       <ul>
         <li><a href="#overview" data-section-link="overview">Overview</a></li>
-        <li><a href="#discovery" data-section-link="discovery">Research and discovery</a></li>
+        <li><a href="#discovery" data-section-link="discovery">Design rationale</a></li>
         <li><a href="#product-design" data-section-link="product-design">Product design</a></li>
-        <li><a href="#architecture" data-section-link="architecture">System architecture</a></li>
+        <li><a href="#architecture" data-section-link="architecture">Architecture and request flow</a></li>
         <li><a href="#capabilities" data-section-link="capabilities">Core capabilities</a></li>
-        <li><a href="#development" data-section-link="development">Development process</a></li>
-        <li><a href="#challenges" data-section-link="challenges">Challenges and decisions</a></li>
-        <li><a href="#verification" data-section-link="verification">Testing and evaluation</a></li>
-        <li><a href="#iteration" data-section-link="iteration">Iteration and scope</a></li>
-        <li><a href="#technical" data-section-link="technical">Resources and setup</a></li>
+        <li><a href="#iteration" data-section-link="iteration">Public releases</a></li>
+        <li><a href="#technical" data-section-link="technical">Running Aevora and public resources</a></li>
       </ul>
     </nav>
 
     <div id="product" class="guide-content">
       <section id="discovery" class="guide-section" tabindex="-1">
-        <h2>Research and discovery</h2>
-        <p>Aevora is for desktop users who come back to the same AI over time. Those conversations leave preferences, agreements, and unfinished tasks. The design addresses what should carry across sessions and what went into a given reply.</p>
-        <dl class="guide-facts">
-          <div>
-            <dt>Roles and sessions</dt>
-            <dd>Identity, tone, and behavior boundaries live in editable role cards. New sessions use the currently active role revision.</dd>
-          </div>
-          <div>
-            <dt>Memory and review</dt>
-            <dd>Keep confirmed memories and provide places to review their sources, edit or forget them, and trace model requests.</dd>
-          </div>
-          <div>
-            <dt>Interaction scope</dt>
-            <dd>Begin with text chat and a local profile. Set up voice, reading, and external connections through their own controls.</dd>
-          </div>
-        </dl>
+        <h2>Design rationale</h2>
+        <p>A conversation with a desktop companion might be a passing remark or the start of a task. Aevora gives the pet and the main window access to the same session. You can keep talking on the desktop, then open the workspace to review a file or pick up the task.</p>
+        <p>DeepSeek Harness manages sessions, tool calls and model input. Aevora adds role cards, editable memories and a companion diary on that runtime, so the character you speak with carries across windows.</p>
       </section>
 
       <section id="product-design" class="guide-section" tabindex="-1">
         <h2>Product design</h2>
-        <p>The desktop workspace provides separate entry points for conversation, persistent settings, and request inspection. The Conscious Ocean is available when a request needs a closer look.</p>
-        <ol class="deep-flow" aria-label="Typical session flow">
-          <li><strong>Configure a profile</strong>Choose the model, role, and workspace permissions.</li>
-          <li><strong>Start a session</strong>Use text or voice. The host assembles inputs and runs authorized tools.</li>
-          <li><strong>Review and revise</strong>Check sources and submitted input, or revise what can be recalled later.</li>
-        </ol>
+        <p>Over time, you and a companion make plans, learn each other’s preferences and trade things you’ve read. Aevora keeps those exchanges within reach. You can revisit an agreement, ask about a diary passage or pick up unfinished work.</p>
+        <dl class="guide-facts">
+          <div>
+            <dt><a href="#conscious-ocean">Conscious Ocean alongside the chat</a></dt>
+            <dd>When the companion brings up an old agreement, you might wonder why it came to mind just then. Open the map beside the chat to find the original agreement and see whether this question matched it directly or reached it through a related memory.</dd>
+          </div>
+          <div>
+            <dt>A familiar voice and editable memories</dt>
+            <dd>The role card sets the companion’s identity, voice and boundaries. A preference confirmed in conversation has its own source and can be revised or forgotten individually. You can change your mind and have the new preference apply in a later exchange while keeping the earlier conversation intact.</dd>
+          </div>
+          <div>
+            <dt>A companion with reading to share</dt>
+            <dd>Give the companion a reading topic, starting page and schedule. It can read an article and keep a diary entry with the source and its reflections. If a passage catches your interest, select it to ask a question. The excerpt and citation travel back to the conversation you were having.</dd>
+          </div>
+          <div>
+            <dt>Turning an agreement into work</dt>
+            <dd>A discussion about a document can lead directly to a request for a summary. Choose the workspace and tool permissions in that conversation. The companion returns the result there, and a later question about progress can pick up from the saved task record.</dd>
+          </div>
+        </dl>
       </section>
 
       <section id="architecture" class="guide-section" tabindex="-1">
-        <h2 id="technical-title">System architecture</h2>
-        <p>Aevora builds its desktop product on DeepSeek Harness. Harness supplies sessions, the agent loop, context packing, and storage domains. Cordis composes the local plugins.</p>
-        <figure class="deep-architecture">
-          <ol class="deep-flow" aria-label="Request path from the desktop through the host to the configured model">
-            <li><strong>Desktop workspace</strong>Electron manages windows and the tray. React and Vite provide chat, settings, and visualizations.</li>
-            <li><strong>Local host and plugins</strong>The host loads the profile and handles sessions and permissions. Separate plugins provide personas, memory, and the Conscious Ocean.</li>
-            <li><strong>Selected model service</strong>Receives the assembled input. The Conscious Ocean reads session records to show candidates and submitted content.</li>
+        <h2 id="technical-title">Architecture and request flow</h2>
+        <figure class="path-diagram">
+          <figcaption>How the desktop reaches the runtime</figcaption>
+          <ol class="deep-flow">
+            <li><strong>Electron / React</strong>Electron owns windows, the tray and the application lifecycle. The React workspace sends session actions to the local host.</li>
+            <li><strong>Local host / Cordis</strong>The host loads the local profile and its plugins. It exposes session, model and permission services to the workspace.</li>
+            <li><strong>Harness and Aevora plugins</strong>Harness supplies sessions, the agent loop, context packing and storage. Role and memory plugins contribute material, companion controls manage activities, and Conscious Ocean reads session events.</li>
           </ol>
-          <figcaption>Request path from the desktop through the host to the configured model</figcaption>
         </figure>
-        <dl class="guide-facts">
-          <div>
-            <dt>Local data</dt>
-            <dd>Role revisions, memories, sessions, and activity settings stay with the local profile. The memory plugin maintains records and session scope.</dd>
-          </div>
-          <div>
-            <dt>External services</dt>
-            <dd>Models, online voice, search, and QQ have separate setup. Workspace tool permissions apply, and QQ participates within authorized conversations.</dd>
-          </div>
-        </dl>
+        <figure class="path-diagram">
+          <figcaption>From a question to a replayable request</figcaption>
+          <ol class="deep-flow">
+            <li><strong>Role and memory → candidates</strong>The session supplies its role version. A question can match an applicable memory and follow a recorded relation to another candidate.</li>
+            <li><strong>Selection → packing</strong>Packing checks provenance, scope and a shared allowance. Selected fragments enter a context message, with the reasons for exclusions recorded separately.</li>
+            <li><strong>Adapter → replay</strong>The loop submits the messages. Conscious Ocean brings the manifest, events and available adapter receipt together by request, step and attempt, with a path from message text back to its source.</li>
+          </ol>
+        </figure>
         <ul class="deep-links">
           <li><a href="https://github.com/Lelov093/Aevora/tree/4a9e83406154368557ca91c2b2683551f33092b6/apps/desktop-host" target="_blank" rel="noopener noreferrer">Desktop host <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/Lelov093/Aevora/tree/4a9e83406154368557ca91c2b2683551f33092b6/packages/experimental/memory" target="_blank" rel="noopener noreferrer">Memory plugin <span aria-hidden="true">↗</span></a></li>
@@ -126,16 +123,45 @@
         <h2 id="product-title">Core capabilities</h2>
         <p>The desktop workspace and local host support chat, personas, memory, reading, companionship, and voice.</p>
         <ul class="deep-links deep-capability-links">
-          <li><a href="#chat">Text chat and sessions</a></li>
-          <li><a href="#character-card">Role card</a></li>
-          <li><a href="#memory">Memory and task follow-up</a></li>
           <li><a href="#conscious-ocean">Conscious Ocean</a></li>
+          <li><a href="#chat">Sessions and role cards</a></li>
+          <li><a href="#memory">Memory and task follow-up</a></li>
           <li><a href="#companion-diary">Desktop companion and diary</a></li>
-          <li><a href="#workspace">Reading, search and connections</a></li>
+          <li><a href="#workspace">Tools and external connections</a></li>
           <li><a href="#voice">Dictation and live voice</a></li>
         </ul>
+        <section id="conscious-ocean" class="guide-section deep-capability" tabindex="-1">
+          <h3 id="experience">Conscious Ocean</h3>
+          <p>Conscious Ocean is an interactive 3D map of the companion’s source material and how it comes together in a conversation. Start with the memories, goals and sessions available to the companion, then choose a turn to see what it brought into play, how the input was assembled and what was sent.</p>
+          <div class="guide-split">
+            <div>
+              <h4>Galaxy · Explore the companion’s sources</h4>
+              <p>The Galaxy groups available sources into regions for persona, memory, goals, plans, tools and sessions, among others. Search the directory or enter a cluster for a closer view. Select a point to read the entry and inspect its origin, then return to the map. Shared sources retain their place as you move between requests.</p>
+              <h4 id="challenges" tabindex="-1">Trace · Follow the sources a question brings up</h4>
+              <p>A question can match a memory directly and reach another through a recorded relationship. The trace places each source in the current request and shows how it was found and filtered. You can distinguish a direct match from a related discovery, including an entry left out when the context allowance ran short.</p>
+            </div>
+            <figure class="case-figure">
+              <a href="/assets/images/aevora-conversation-context.webp"><img src="/assets/images/aevora-conversation-context.webp" width="960" height="980" loading="lazy" decoding="async" alt="The Galaxy’s central core and memory cluster, with a Chinese-language preference and its source in the inspector"></a>
+              <figcaption>A memory cluster in the Galaxy. Selecting the central core reveals the context fragments associated with the current request.</figcaption>
+            </figure>
+          </div>
+          <div class="guide-split">
+            <div>
+              <h4 id="verification" tabindex="-1">Context · Read the input and trace it back</h4>
+              <p>Select a request to read its conversation history, recalled passages and tool results in order. A passage with a citation leads back to its source. If the companion used your language preference, for example, you can trace that line of input back to the memory entry. An adapter receipt lets you check the actual input. When only a reconstruction from conversation history is available, the view labels it accordingly.</p>
+              <ul class="deep-links"><li><a href="/assets/images/aevora-request-input.webp">View a request message with links to its sources</a></li></ul>
+              <h4>Replay · Revisit a turn as it unfolded</h4>
+              <p>Play the timeline or move one step at a time, from preparing the request and selecting candidates to attaching passages, submitting the input and receiving the outcome. Pausing updates the map and inspector to that moment. Even when a request ends in failure, you can revisit submission to see what had been assembled and where the attempt stopped.</p>
+            </div>
+            <figure class="case-figure">
+              <a href="/assets/images/aevora-recall-replay.webp"><img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" loading="lazy" decoding="async" alt="Replay paused on a relational discovery, with the same memory selected on the map, in the candidate list and in the inspector"></a>
+              <figcaption>Replay paused at a discovery through a relationship. The inspector explains why the memory became a candidate. Later steps on the timeline show what happened to it.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section id="chat" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="problem">Text chat and sessions</h3>
+          <h3 id="problem">Sessions and role cards</h3>
           <div class="guide-split">
             <div>
               <p>Start a text conversation or return to one you already have. Messages and tool calls stay with their session for later review.</p>
@@ -159,28 +185,27 @@
               <figcaption>Text composer, workspace permissions, and model picker</figcaption>
             </figure>
           </div>
-        </section>
-
-        <section id="character-card" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="technical-2">Role card</h3>
-          <div class="guide-split">
-            <div>
-              <p>The role card defines the companion’s name, identity, personality, way of speaking, and boundaries.</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>Edit the card</dt>
-                  <dd>Open Settings → Aevora role card to edit and save it.</dd>
-                </div>
-                <div>
-                  <dt>Active revision</dt>
-                  <dd>A new conversation records the revision in effect when it starts. The settings in use at that time can be checked in sessions with a saved revision.</dd>
-                </div>
-              </dl>
+          <div id="character-card" class="role-detail" tabindex="-1">
+            <h4 id="technical-2">Role cards and revisions</h4>
+            <div class="guide-split">
+              <div>
+                <p>The role card defines the companion’s name, identity, personality, way of speaking, and boundaries.</p>
+                <dl class="guide-facts">
+                  <div>
+                    <dt>Edit the card</dt>
+                    <dd>Open Settings → Aevora role card to edit and save it.</dd>
+                  </div>
+                  <div>
+                    <dt>Active revision</dt>
+                    <dd>A new conversation records the revision in effect when it starts. The settings in use at that time can be checked in sessions with a saved revision.</dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="case-figure">
+                <a href="/assets/images/aevora-character-card.png"><img src="/assets/images/aevora-character-card.png" width="808" height="686" loading="lazy" decoding="async" alt="Role card editor shows the active revision, its history, and identity fields"></a>
+                <figcaption>Role card settings and revision history</figcaption>
+              </figure>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aevora-character-card.png"><img src="/assets/images/aevora-character-card.png" width="808" height="686" loading="lazy" decoding="async" alt="Role card editor shows the active revision, its history, and identity fields"></a>
-              <figcaption>Role card settings and revision history</figcaption>
-            </figure>
           </div>
         </section>
 
@@ -190,42 +215,17 @@
           <dl class="guide-facts">
             <div>
               <dt>Revise and forget</dt>
-              <dd>Open a memory to see its source and scope. Revise a preference when it changes, or choose to forget a record you no longer need.</dd>
+              <dd>When a preference changes, open its entry to inspect the source, revise it or forget it. If you continue an old chat after forgetting a preference, subsequent requests exclude it and any summaries or diary excerpts that depended on it alone. The original chat and diary remain readable.</dd>
             </div>
             <div>
               <dt>Follow up on a task</dt>
               <dd>Ask about progress on a saved task when the record applies to the current conversation. The companion can refer to the record to say what has been done and what remains open.</dd>
             </div>
           </dl>
-        </section>
-
-        <section id="conscious-ocean" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="experience">Conscious Ocean</h3>
-          <p>Conscious Ocean lets you inspect a session and see the recorded content sent to a model for a particular request.</p>
-          <dl class="guide-facts">
-            <div>
-              <dt>Galaxy and recall</dt>
-              <dd>The Galaxy shows memories, sessions, and other sources. Trace shows which candidates this request found and why they were selected or excluded.</dd>
-            </div>
-            <div>
-              <dt>Read the submitted input</dt>
-              <dd>Choose a request in the context view and open its submitted content. The recorded inputs appear in order. Open a recalled message to inspect the source behind it.</dd>
-            </div>
-            <div>
-              <dt>Replay</dt>
-              <dd>Follow the recorded steps as sources are evaluated, included in context, and sent. In this example, a question recalls making a ceramic cup. The relationship leads to a second memory about switching to a blue glaze. You can check whether both were sent.</dd>
-            </div>
-          </dl>
-          <div class="guide-gallery">
-            <figure class="case-figure">
-              <a href="/assets/images/aevora-recall-replay.webp"><img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" loading="lazy" decoding="async" alt="Session replay highlights the connection between two pottery memories and the evidence behind the current step"></a>
-              <figcaption>Replay shows how the cup memory led to a memory about blue glaze</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/images/aevora-request-input.webp"><img src="/assets/images/aevora-request-input.webp" width="459" height="474" loading="lazy" decoding="async" alt="The fourth message sent to the model lists both pottery memories and offers a link to inspect their source"></a>
-              <figcaption>The selected memories appear in the submitted context, with their sources available to inspect</figcaption>
-            </figure>
-          </div>
+          <figure class="case-figure evidence-figure compact">
+            <a href="/assets/images/aevora-memory-scope.webp"><img src="/assets/images/aevora-memory-scope.webp" width="674" height="231" alt="A Chinese-language preference labeled by type and user scope" loading="lazy" decoding="async"></a>
+            <figcaption>Detail from a memory entry showing the preference type and its user scope.</figcaption>
+          </figure>
         </section>
 
         <section id="companion-diary" class="guide-section deep-capability" tabindex="-1">
@@ -250,14 +250,14 @@
             </div>
             <figure class="case-figure guide-diary-preview">
               <a href="/assets/images/aevora-diary-demo.webp"><img src="/assets/images/aevora-diary-demo.webp" width="380" height="414" loading="lazy" decoding="async" alt="The diary question dialog shows the quoted pottery passage, a question, the original-chat action, and its source"></a>
-              <figcaption>Following up on a diary passage in its original chat (sample content)</figcaption>
+              <figcaption>The diary component uses demonstration text. A selected passage travels back to the original chat.</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="workspace" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="evidence">Reading, search and connections</h3>
-          <p>Set a scope for companion reading, choose a search provider, or grant access to specific external conversations.</p>
+          <h3 id="evidence">Tools and external connections</h3>
+          <p>Within its workspace permissions, the companion can read files, prepare a summary and leave the result in the original chat’s delivery card. Scheduled reading, web search and individual QQ conversations have separate settings.</p>
           <dl class="guide-facts">
             <div>
               <dt>Reading schedule</dt>
@@ -293,93 +293,24 @@
             </div>
             <figure class="case-figure">
               <a href="/assets/images/aevora-live-voice.webp"><img src="/assets/images/aevora-live-voice.webp" width="1081" height="445" loading="lazy" decoding="async" alt="The live voice panel shows the listening state, transcript, and Pause and End buttons"></a>
-              <figcaption>Live voice chat</figcaption>
+              <figcaption>Live voice chat in progress</figcaption>
             </figure>
           </div>
           <p class="guide-note">Online voice services process audio or text for synthesis and may charge for usage.</p>
         </section>
       </section>
 
-      <section id="development" class="guide-section" tabindex="-1">
-        <h2>Development process</h2>
-        <p>The public source builds on Harness and adds Aevora’s personas, memory, companion controls, and Conscious Ocean as Cordis plugins. Running from source means installing locked dependencies, building the app, and initializing a profile for the checkout. Separate modules and startup commands help locate an issue in the UI, runtime, or a plugin.</p>
-        <dl class="guide-facts">
-          <div>
-            <dt>Build and initialization</dt>
-            <dd>The README specifies Windows x64, Node.js, pnpm, and lockfile use. <code>Start.cmd --init</code> can be repeated, and start and stop accept <code>--check</code>.</dd>
-          </div>
-          <div>
-            <dt>Inspection in the product</dt>
-            <dd>The recall check uses both replay and the submitted request. Chat, voice, and external connections have separate setup and inspection points.</dd>
-          </div>
-        </dl>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aevora/tree/main/apps/desktop" target="_blank" rel="noopener noreferrer">Desktop application source <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </section>
-
-      <section id="challenges" class="guide-section" tabindex="-1">
-        <h2>Challenges and decisions</h2>
-        <article class="deep-challenge">
-          <h3>Trace a recall candidate to the submitted request</h3>
-          <p>Candidate discovery and context inclusion happen at different stages. The Conscious Ocean shows discovery paths, selection reasons, and submitted inputs. The same record lets you check when a memory was found, selected, and sent.</p>
-          <ul class="deep-links">
-            <li><a href="#conscious-ocean">Conscious Ocean and verification captures <span aria-hidden="true">↓</span></a></li>
-          </ul>
-        </article>
-        <article class="deep-challenge">
-          <h3>Configure dictation and live voice independently</h3>
-          <p>Dictation makes editable text in the input box. Live conversation also needs recognition and speech synthesis. Aevora uses local SenseVoice dictation and lets the user configure recognition and synthesis for live voice separately.</p>
-          <ul class="deep-links">
-            <li><a href="#voice">The two voice modes <span aria-hidden="true">↓</span></a></li>
-            <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">Voice setup <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </article>
-      </section>
-
-      <section id="verification" class="guide-section" tabindex="-1">
-        <h2>Testing and evaluation</h2>
-        <p>The verification example uses sample data about a ceramic cup and blue glaze. Replay shows how a related memory was found. The sent-content view then shows that the selected memories entered the same request.</p>
-        <dl class="guide-facts">
-          <div>
-            <dt>Scope of the evidence</dt>
-            <dd>The two captures record recall and request input. The example verifies traceability. Retrieval accuracy and long-term use need separate evaluation.</dd>
-          </div>
-          <div>
-            <dt>UI material</dt>
-            <dd>Conversation, role cards, and voice use existing app captures. The diary follow-up uses the app’s UI components with sample text.</dd>
-          </div>
-        </dl>
-        <ul class="deep-links">
-          <li><a href="#conscious-ocean">Recall replay and submitted input <span aria-hidden="true">↓</span></a></li>
-          <li><a href="#companion-diary">Desktop companion and diary captures <span aria-hidden="true">↓</span></a></li>
-        </ul>
-      </section>
-
       <section id="iteration" class="guide-section" tabindex="-1">
-        <h2>Iteration and scope</h2>
-        <dl class="guide-facts">
-          <div>
-            <dt>Early public source</dt>
-            <dd>The first source version targeted Windows. Version 0.2.0 refreshed the UI and reorganized conversations.</dd>
-          </div>
-          <div>
-            <dt>Current source · Implemented</dt>
-            <dd>The public source covers role cards, memory management, request tracing, and configurable reading, external connections, and voice.</dd>
-          </div>
-          <div>
-            <dt>Current evaluation scope</dt>
-            <dd>The evidence covers feature paths and a traceable request. Long-term memory quality, learning across tasks, and voice latency need separate evaluation.</dd>
-          </div>
-        </dl>
+        <h2 id="development" tabindex="-1">Public releases</h2>
+        <p>The public 0.2.0 interface shows the earlier chat and file-preview layout. In the current source preview, the conversation and Conscious Ocean sit side by side so you can read a reply and inspect the material included in its request.</p>
         <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aevora/commit/f1a42a8" target="_blank" rel="noopener noreferrer">0.2.0 source record <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">Current source guide <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/assets/images/aevora-interface-0.2.0-20261018.jpg">Historical 0.2.0 interface</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/commit/f1a42a8">0.2.0 source record</a></li>
         </ul>
       </section>
 
       <section id="technical" class="guide-section deep-resources" tabindex="-1">
-        <h2 id="technical-1">Resources and setup</h2>
+        <h2 id="technical-1">Running Aevora and public resources</h2>
         <p>Electron hosts the desktop app. DeepSeek Harness runs sessions, model requests, and tools. Cordis loads the plugins for identity, memory, Conscious Ocean, and the companion features.</p>
         <dl class="guide-facts">
           <div>
@@ -409,7 +340,17 @@
             <dd>Reads session records to show recall evidence, submitted inputs, and replay steps.</dd>
           </div>
         </dl>
-        <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aevora/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">Source and setup <span aria-hidden="true">↗</span></a><a class="action" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <p>On Windows x64, use Node.js 24.9 or later and pnpm 11.28.5. After quitting, back up the checkout’s profile and Electron data together. The README lists both directories.</p>
+        <ul class="deep-links">
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md">Chinese README</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md">English README</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md#build-and-start-from-source">Initialize a checkout</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md#configure-your-first-conversation">Model and optional services</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md#local-data">Local data and backup</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/LICENSE">MIT license</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></li>
+        </ul>
       </section>
     </div>
   </div>

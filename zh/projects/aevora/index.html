@@ -2,11 +2,12 @@
 <html lang="zh-CN" class="page-aevora deep-dive">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102c55'/%3E%3Cpath d='M9 7h4v16h11v4H9z' fill='white'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9f6ff">
-  <meta name="description" content="Aevora 项目深度解析，介绍本机角色和记忆、可追溯的模型请求、运行时设计以及 功能验收与版本记录。">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Aevora 源码预览。了解桌面伙伴如何延续角色与会话、执行获准的事务，以及如何从记忆来源追到一次模型请求。">
   <meta property="og:title" content="Aevora · 项目深度解析 | Lelov">
-  <meta property="og:description" content="Aevora 项目深度解析，介绍本机角色和记忆、可追溯的模型请求、运行时设计以及 功能验收与版本记录。">
+  <meta property="og:description" content="Aevora 源码预览。了解桌面伙伴如何延续角色与会话、执行获准的事务，以及如何从记忆来源追到一次模型请求。">
   <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-conversation.webp">
   <title>Aevora · 项目深度解析 | Lelov</title>
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/aevora/">
@@ -16,34 +17,36 @@
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/aevora/">
   <meta property="og:image:alt" content="Aevora 桌面工作区中的文字会话与右侧上下文">
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/project-guide.css?v=20261208-deep-dive">
+  <link rel="stylesheet" href="/assets/project-guide.css?v=20261208-project-studies">
+  <link rel="stylesheet" href="/assets/light-portfolio.css">
   <script src="/assets/site.js?v=20261018-personalwork" defer></script>
 </head>
-<body>
+<body class="project-detail">
 <a class="skip-link" href="#main-content">跳到正文</a>
 <div id="read-progress" aria-hidden="true"></div>
 <div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/#home">首页</a><a href="/zh/#about">关于我</a><a href="/zh/#vision">长期愿景</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="语言"><a href="/projects/aevora/" lang="en">EN</a><a href="/zh/projects/aevora/" lang="zh-CN" aria-current="page">中文</a></div></nav></div></header>
+<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="languages" aria-label="语言"><a href="/projects/aevora/" lang="en">EN</a><a href="/zh/projects/aevora/" lang="zh-CN" aria-current="page">中文</a></div></nav></div></header>
 <main id="main-content" class="content case-main deep-main" tabindex="-1">
   <nav class="breadcrumb" aria-label="面包屑导航"><a href="/zh/projects/">个人成果</a><span aria-hidden="true">/</span><span aria-current="page">Aevora</span></nav>
   <header id="overview" class="case-heading deep-heading" tabindex="-1">
     <div>
       <p class="eyebrow">项目深度解析</p>
       <h1>Aevora</h1>
-      <p class="case-lead">Aevora 是面向长期交流的桌面个人 AI。角色、已确认的记忆和活动安排都保存在本机。通过意识空间，可以查到某一次回复时模型实际收到了什么。</p>
+      <p class="case-lead">Aevora 是一位 Windows 桌面伙伴。它记得你们谈过的约定，也会把读到的文章带回来分享。对话旁的意识空间把记忆、目标和会话铺成星图，你可以沿着一次回复找回它的依据。需要办事时，你来决定它能使用哪些文件和工具。</p>
       <dl class="deep-meta">
         <div><dt>项目类型</dt><dd>桌面个人 AI</dd></div>
         <div><dt>公开进展</dt><dd>源码预览</dd></div>
         <div><dt>项目角色</dt><dd>项目作者</dd></div>
         <div><dt>主要技术</dt><dd>Electron · TypeScript · Cordis</dd></div>
       </dl>
-      <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aevora/blob/main/README.md" target="_blank" rel="noopener noreferrer">源码与运行说明 <span aria-hidden="true">↗</span></a><a class="action" href="#capabilities">核心能力 <span aria-hidden="true">↓</span></a></div>
+      <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aevora/blob/main/README.md" target="_blank" rel="noopener noreferrer">源码与运行说明 <span aria-hidden="true">↗</span></a><a class="action" href="#conscious-ocean">探索意识空间 <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="case-figure deep-cover">
       <a href="/assets/images/aevora-conversation.webp">
         <img src="/assets/images/aevora-conversation.webp" width="1960" height="1106" alt="Aevora 桌面工作区中的文字会话与右侧上下文" fetchpriority="high" decoding="async">
       </a>
-      <figcaption>桌面工作区中的会话与上下文</figcaption>
+      <figcaption>同一工作区中的对话与意识空间</figcaption>
     </figure>
   </header>
 
@@ -52,69 +55,63 @@
       <p aria-hidden="true">本页目录</p>
       <ul>
         <li><a href="#overview" data-section-link="overview">项目概览</a></li>
-        <li><a href="#discovery" data-section-link="discovery">需求与调研</a></li>
+        <li><a href="#discovery" data-section-link="discovery">设计出发点</a></li>
         <li><a href="#product-design" data-section-link="product-design">产品设计</a></li>
-        <li><a href="#architecture" data-section-link="architecture">系统架构</a></li>
+        <li><a href="#architecture" data-section-link="architecture">系统架构与数据流</a></li>
         <li><a href="#capabilities" data-section-link="capabilities">核心能力</a></li>
-        <li><a href="#development" data-section-link="development">开发过程</a></li>
-        <li><a href="#challenges" data-section-link="challenges">难点与决策</a></li>
-        <li><a href="#verification" data-section-link="verification">测试与评估</a></li>
-        <li><a href="#iteration" data-section-link="iteration">版本演进</a></li>
-        <li><a href="#technical" data-section-link="technical">技术资源与运行</a></li>
+        <li><a href="#iteration" data-section-link="iteration">公开版本</a></li>
+        <li><a href="#technical" data-section-link="technical">运行与公开资料</a></li>
       </ul>
     </nav>
 
     <div id="product" class="guide-content">
       <section id="discovery" class="guide-section" tabindex="-1">
-        <h2>需求与调研</h2>
-        <p>项目面向会反复与同一个 AI 交流的桌面用户。长期交流会留下偏好、约定和还没完成的任务。产品需要界定哪些信息值得跨会话保留，以及哪些信息参与了本次回复。</p>
-        <dl class="guide-facts">
-          <div>
-            <dt>角色与会话</dt>
-            <dd>将身份、说话方式和行为边界做成可编辑的角色卡。新会话按当前生效的角色版本启动。</dd>
-          </div>
-          <div>
-            <dt>记忆与核对</dt>
-            <dd>保存明确确认的记忆，为查看来源、编辑、遗忘和追溯请求提供入口。</dd>
-          </div>
-          <div>
-            <dt>交互范围</dt>
-            <dd>以文字会话和本机档案为基础，语音、阅读和外部连接各有设置。</dd>
-          </div>
-        </dl>
+        <h2>设计出发点</h2>
+        <p>和桌面伙伴聊天，有时只是说一句话，有时会从一个约定谈到要一起做的事。Aevora 让桌宠和主窗口使用同一段会话。你可以在桌面接着聊，也可以回到工作区打开文件、查看结果。</p>
+        <p>底层采用 DeepSeek Harness，统一管理会话、工具调用和发送给模型的上下文。Aevora 在这套运行时上加入角色卡、可修订的记忆与伙伴日记，同一个角色可以跨窗口延续。</p>
       </section>
 
       <section id="product-design" class="guide-section" tabindex="-1">
         <h2>产品设计</h2>
-        <p>桌面工作区为交流、持久化设置和请求核对提供不同入口。聊天用来推进对话，需要检查时再进入意识空间。</p>
-        <ol class="deep-flow" aria-label="通用会话流程">
-          <li><strong>配置本机档案</strong>选择模型、角色和工作区权限。</li>
-          <li><strong>发起会话</strong>使用文字或语音，由 Host 组装输入并调度获准的工具。</li>
-          <li><strong>回查与修订</strong>核对来源和实际发送内容，修订可供后续使用的记忆。</li>
-        </ol>
+        <p>和同一个伙伴相处久了，你们会有共同的约定，它也会带来自己读到的东西。Aevora 把这些经历留在对话、日记和星图里，供你追问、修订，或接着做一件事。</p>
+        <dl class="guide-facts">
+          <div>
+            <dt><a href="#conscious-ocean">对话旁的意识空间</a></dt>
+            <dd>伙伴突然提起一条旧约定，你也许想知道它怎么会在此刻想起这件事。展开对话旁的星图，就能在原会话里查到约定的出处，看这次提问如何直接命中它，或从另一条记忆关联到它。</dd>
+          </div>
+          <div>
+            <dt>会随相处更新的记忆</dt>
+            <dd>角色卡定下伙伴的身份、口吻和交流边界。相处中确认的偏好有各自的来源，可以单独修订或遗忘。你改变了主意，下一次交流就能用上新的偏好，同时保留过去那段对话的原貌。</dd>
+          </div>
+          <div>
+            <dt>伙伴也能带来话题</dt>
+            <dd>选好阅读主题、起始页和频率后，伙伴可以读一篇文章，把出处和感想写进日记。读到感兴趣的一段，你可以引用这段文字追问。伙伴会带着原文和来源，回到你们先前的对话接着聊。</dd>
+          </div>
+          <div>
+            <dt>把聊过的事接着做</dt>
+            <dd>聊到一份资料时，可以顺势请伙伴整理摘要。你可以在同一会话里选定工作区和工具权限。伙伴把结果放回对话，日后再问进度时，可以接着已有的任务记录处理。</dd>
+          </div>
+        </dl>
       </section>
 
       <section id="architecture" class="guide-section" tabindex="-1">
-        <h2 id="technical-title">系统架构</h2>
-        <p>Aevora 基于 DeepSeek Harness 组织桌面产品。Harness 提供 Session、Agent Loop、Context Packing 与 Storage Domain，Cordis 负责组合本机插件。</p>
-        <figure class="deep-architecture">
-          <ol class="deep-flow" aria-label="从桌面交互、Host 组装输入到模型调用">
-            <li><strong>桌面工作区</strong>Electron 管理窗口和托盘。React 与 Vite 提供会话、设置和可视化。</li>
-            <li><strong>本机 Host 与插件</strong>Host 装载 Profile、处理会话与权限。角色、记忆和意识空间由独立插件提供。</li>
-            <li><strong>选定的模型服务</strong>接收组装后的本次输入。意识空间从会话记录回查候选与发送内容。</li>
+        <h2 id="technical-title">系统架构与数据流</h2>
+        <figure class="path-diagram">
+          <figcaption>桌面如何接入同一套运行时</figcaption>
+          <ol class="deep-flow">
+            <li><strong>Electron / React</strong>Electron 管窗口、托盘与启停。React 工作区把会话操作交给本机 Host。</li>
+            <li><strong>本机 Host / Cordis</strong>Host 读取本机 Profile，装载插件组合，向工作区提供会话、模型与权限服务。</li>
+            <li><strong>Harness 与 Aevora 插件</strong>Harness 提供会话、执行循环、上下文组装和存储。角色与记忆插件供给资料，伙伴插件管理活动，意识空间读取会话事件。</li>
           </ol>
-          <figcaption>从桌面交互、Host 组装输入到模型调用</figcaption>
         </figure>
-        <dl class="guide-facts">
-          <div>
-            <dt>本机数据</dt>
-            <dd>角色版本、记忆、会话和活动设置随本机 Profile 保存。记忆插件维护记录和会话适用范围。</dd>
-          </div>
-          <div>
-            <dt>外部连接边界</dt>
-            <dd>模型、在线语音、搜索和 QQ 需要各自配置。工作区工具按权限运行，QQ 按获准的对话范围参与。</dd>
-          </div>
-        </dl>
+        <figure class="path-diagram">
+          <figcaption>一次请求怎样成为可回查的记录</figcaption>
+          <ol class="deep-flow">
+            <li><strong>角色与记忆 → 候选</strong>会话取其角色版本。问题直接命中适用记忆，还可沿有依据的关联发现下一条。</li>
+            <li><strong>筛选 → 组装</strong>组包按来源、适用范围和共享额度筛选，将入选片段挂到上下文消息，记录排除原因。</li>
+            <li><strong>适配器 → 回放</strong>执行循环提交消息。意识空间按请求、步骤和尝试读取清单、会话事件及已有的适配器回执，可从发送正文回查来源。</li>
+          </ol>
+        </figure>
         <ul class="deep-links">
           <li><a href="https://github.com/Lelov093/Aevora/tree/4a9e83406154368557ca91c2b2683551f33092b6/apps/desktop-host" target="_blank" rel="noopener noreferrer">桌面 Host <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/Lelov093/Aevora/tree/4a9e83406154368557ca91c2b2683551f33092b6/packages/experimental/memory" target="_blank" rel="noopener noreferrer">Memory 插件 <span aria-hidden="true">↗</span></a></li>
@@ -126,16 +123,45 @@
         <h2 id="product-title">核心能力</h2>
         <p>从会话、角色和记忆，到阅读、陪伴与语音。各模块通过桌面工作区与本机 Host 提供服务。</p>
         <ul class="deep-links deep-capability-links">
-          <li><a href="#chat">文字对话与会话</a></li>
-          <li><a href="#character-card">角色卡</a></li>
-          <li><a href="#memory">记忆与任务续接</a></li>
           <li><a href="#conscious-ocean">意识空间</a></li>
+          <li><a href="#chat">会话与角色</a></li>
+          <li><a href="#memory">记忆与任务续接</a></li>
           <li><a href="#companion-diary">桌面伙伴与日记</a></li>
-          <li><a href="#workspace">阅读、搜索与外部连接</a></li>
+          <li><a href="#workspace">工具与外部连接</a></li>
           <li><a href="#voice">听写与实时语音</a></li>
         </ul>
+        <section id="conscious-ocean" class="guide-section deep-capability" tabindex="-1">
+          <h3 id="experience">意识空间</h3>
+          <p>意识空间把伙伴可用的资料和一次对话的来龙去脉画在同一张可交互的三维星图上。你可以先浏览伙伴有哪些记忆、目标和会话，再选定一轮回复，看当时哪些资料被唤起、怎样组合，最后送出了什么。</p>
+          <div class="guide-split">
+            <div>
+              <h4>银河 · 浏览伙伴的资料</h4>
+              <p>银河按人设、记忆、目标、计划、工具和会话等分区组织已有来源。可以在目录里搜索，也可以从星群进入局部视图，选中一个星点读内容、看出处，再返回全图。共享资料有自己的位置，换一轮请求也能找到原来的条目。</p>
+              <h4 id="challenges" tabindex="-1">激活追踪 · 顺着问题找到相关记忆</h4>
+              <p>一个问题可能直接命中一条记忆，再沿已有关系找到另一条。追踪视图把这些来源放回当前请求，显示发现路径和筛选结果。你可以区分直接命中、经关联发现，以及因为上下文额度有限而未被采用的条目。</p>
+            </div>
+            <figure class="case-figure">
+              <a href="/assets/images/aevora-conversation-context.webp"><img src="/assets/images/aevora-conversation-context.webp" width="960" height="980" loading="lazy" decoding="async" alt="银河中的认知核心与记忆星群，右侧检查器显示一条中文交流偏好及其关联来源"></a>
+              <figcaption>银河中的一个记忆星群。选中认知核心，可以查看与当前请求关联的上下文片段。</figcaption>
+            </figure>
+          </div>
+          <div class="guide-split">
+            <div>
+              <h4 id="verification" tabindex="-1">上下文溯源 · 从输入原文回到出处</h4>
+              <p>选定一次请求，可以按顺序读对话历史、召回片段和工具结果，并从有引用的片段打开来源。比如伙伴采用了你的语言偏好，可以从输入里的那句话回到对应的记忆条目。有适配器回执时能核对实际输入。只能从会话历史重建的请求会注明这一点。</p>
+              <ul class="deep-links"><li><a href="/assets/images/aevora-request-input.webp">查看带有来源链接的请求消息</a></li></ul>
+              <h4>历史回放 · 重看一轮对话的形成过程</h4>
+              <p>沿时间线播放或逐步查看，从准备请求、筛选候选，一直看到片段加入消息、提交和返回结果。停在某一步，画布和检查器会显示当时的状态。即使一次请求最终失败，也可以回到提交时刻，查看已经组装的内容和失败发生的位置。</p>
+            </div>
+            <figure class="case-figure">
+              <a href="/assets/images/aevora-recall-replay.webp"><img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" loading="lazy" decoding="async" alt="历史回放停在沿关系发现的步骤，星图、候选列表和检查器显示同一条记忆"></a>
+              <figcaption>回放停在「沿关系发现」。右侧说明这条记忆为什么成为候选，底部时间线可以继续查看它接下来的状态。</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section id="chat" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="problem">文字对话与会话</h3>
+          <h3 id="problem">会话与角色</h3>
           <div class="guide-split">
             <div>
               <p>可以新开一段文字对话，也能回到旧会话继续聊。消息和工具调用留在各自的会话中，方便回看。</p>
@@ -159,28 +185,27 @@
               <figcaption>文字对话的输入框、权限和模型入口</figcaption>
             </figure>
           </div>
-        </section>
-
-        <section id="character-card" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="technical-2">角色卡</h3>
-          <div class="guide-split">
-            <div>
-              <p>角色卡保存伙伴的名称、身份、性格、表达方式和交流边界。</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>编辑入口</dt>
-                  <dd>在「设置 → Aevora 角色卡」编辑并保存。</dd>
-                </div>
-                <div>
-                  <dt>生效版本</dt>
-                  <dd>新会话记录创建时生效的角色版本。对已记录版本的会话，可以回查当时的设定。</dd>
-                </div>
-              </dl>
+          <div id="character-card" class="role-detail" tabindex="-1">
+            <h4 id="technical-2">角色卡与版本</h4>
+            <div class="guide-split">
+              <div>
+                <p>角色卡保存伙伴的名称、身份、性格、表达方式和交流边界。</p>
+                <dl class="guide-facts">
+                  <div>
+                    <dt>编辑入口</dt>
+                    <dd>在「设置 → Aevora 角色卡」编辑并保存。</dd>
+                  </div>
+                  <div>
+                    <dt>生效版本</dt>
+                    <dd>新会话记录创建时生效的角色版本。对已记录版本的会话，可以回查当时的设定。</dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="case-figure">
+                <a href="/assets/images/aevora-character-card.png"><img src="/assets/images/aevora-character-card.png" width="808" height="686" loading="lazy" decoding="async" alt="角色卡设置页显示生效版本、历史版本、名称和身份等字段"></a>
+                <figcaption>角色卡设置与版本记录</figcaption>
+              </figure>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aevora-character-card.png"><img src="/assets/images/aevora-character-card.png" width="808" height="686" loading="lazy" decoding="async" alt="角色卡设置页显示生效版本、历史版本、名称和身份等字段"></a>
-              <figcaption>角色卡设置与版本记录</figcaption>
-            </figure>
           </div>
         </section>
 
@@ -190,42 +215,17 @@
           <dl class="guide-facts">
             <div>
               <dt>修订和遗忘</dt>
-              <dd>打开记忆条目，可核对来源和适用范围。偏好改变时可以修订，已经不需要的记录也可以选择遗忘。</dd>
+              <dd>偏好变了，可以打开条目查看来源、修订或遗忘。遗忘后，在旧会话里继续聊时，后续请求会排除这条偏好，以及只依赖它的摘要和日记摘录。聊天和日记原文仍可阅读。</dd>
             </div>
             <div>
               <dt>追问任务进度</dt>
               <dd>对已保存且适用于当前会话的任务，可以接着问进度。伙伴会依据现有记录说明已经做过的事和仍待确认的部分。</dd>
             </div>
           </dl>
-        </section>
-
-        <section id="conscious-ocean" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="experience">意识空间</h3>
-          <p>意识空间用来查阅一段会话中的记录，也能核对某一次请求实际交给模型的内容。</p>
-          <dl class="guide-facts">
-            <div>
-              <dt>星图与召回依据</dt>
-              <dd>从「银河」浏览记忆、会话和其他来源。「激活追踪」显示本次请求找到了哪些候选，以及它们为什么被选中或排除。</dd>
-            </div>
-            <div>
-              <dt>查看实际发送内容</dt>
-              <dd>在「上下文溯源」中选定请求，打开「查看本次发送内容」，可按顺序阅读有记录的输入。点开一条召回消息，可以继续查它的来源。</dd>
-            </div>
-            <div>
-              <dt>历史回放</dt>
-              <dd>沿时间线查看筛选、加入上下文与发送的各个步骤。例如，先从问题找到了「做陶杯」，再沿关联发现「改用蓝釉」，最后可以核对两条是否都进入了请求。</dd>
-            </div>
-          </dl>
-          <div class="guide-gallery">
-            <figure class="case-figure">
-              <a href="/assets/images/aevora-recall-replay.webp"><img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" loading="lazy" decoding="async" alt="历史回放中打开沿关系发现的步骤与候选依据，星图突出两条陶艺记忆之间的关联"></a>
-              <figcaption>在回放中查看「做陶杯」如何关联到「改用蓝釉」</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/images/aevora-request-input.webp"><img src="/assets/images/aevora-request-input.webp" width="459" height="474" loading="lazy" decoding="async" alt="第 4 条实际发送消息列出做陶杯和改用蓝釉两条记忆以及相应的来源入口"></a>
-              <figcaption>选中的记忆进入了本次发送的上下文，可以继续查来源</figcaption>
-            </figure>
-          </div>
+          <figure class="case-figure evidence-figure compact">
+            <a href="/assets/images/aevora-memory-scope.webp"><img src="/assets/images/aevora-memory-scope.webp" width="674" height="231" alt="一条中文交流偏好，类型为偏好，范围为用户" loading="lazy" decoding="async"></a>
+            <figcaption>记忆条目节选。类型和范围随记录保存。</figcaption>
+          </figure>
         </section>
 
         <section id="companion-diary" class="guide-section deep-capability" tabindex="-1">
@@ -250,14 +250,14 @@
             </div>
             <figure class="case-figure guide-diary-preview">
               <a href="/assets/images/aevora-diary-demo.webp"><img src="/assets/images/aevora-diary-demo.webp" width="380" height="414" loading="lazy" decoding="async" alt="日记追问窗口引用了一段陶艺阅读记录，下方显示问题、在原聊提问按钮和日记依据"></a>
-              <figcaption>从日记选段回原会话追问（演示内容）</figcaption>
+              <figcaption>日记组件使用演示文本。选段可带回原会话追问。</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="workspace" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="evidence">阅读、搜索与外部连接</h3>
-          <p>伙伴阅读、联网搜索和外部连接各有入口。可以为阅读设定范围，并为选定的外部对话授权。</p>
+          <h3 id="evidence">工具与外部连接</h3>
+          <p>在工作区获准的范围内，伙伴可以读取文件、生成摘要，并把产物留在原会话的交付卡中。阅读安排、联网搜索和 QQ 对话各有独立配置。</p>
           <dl class="guide-facts">
             <div>
               <dt>伙伴阅读</dt>
@@ -300,86 +300,17 @@
         </section>
       </section>
 
-      <section id="development" class="guide-section" tabindex="-1">
-        <h2>开发过程</h2>
-        <p>公开工程以 Harness 会话底座为起点，用 Cordis 插件加入 Aevora 的角色、记忆、伙伴控制和意识空间。从源码运行时，先按锁文件安装依赖并构建应用，再为当前检出初始化 Profile。分开的模块和启动入口便于定位问题出在交互、运行时还是插件。</p>
-        <dl class="guide-facts">
-          <div>
-            <dt>构建与初始化</dt>
-            <dd>README 记录了 Windows x64、Node.js、pnpm 和锁文件要求。<code>Start.cmd --init</code> 可重复运行，启动与退出入口支持 <code>--check</code>。</dd>
-          </div>
-          <div>
-            <dt>可核对的界面</dt>
-            <dd>召回验收同时查看回放与实际请求记录。会话、语音和外部连接各有独立的设置和检查入口。</dd>
-          </div>
-        </dl>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aevora/tree/main/apps/desktop" target="_blank" rel="noopener noreferrer">桌面应用源码 <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </section>
-
-      <section id="challenges" class="guide-section" tabindex="-1">
-        <h2>难点与决策</h2>
-        <article class="deep-challenge">
-          <h3>让召回结果能对应到实际请求</h3>
-          <p>发现候选和将候选装入上下文发生在不同阶段。意识空间把发现路径、筛选依据和实际输入分开显示，沿同一条记录就能核对何时发现、是否选中、是否送出。</p>
-          <ul class="deep-links">
-            <li><a href="#conscious-ocean">意识空间与验收画面 <span aria-hidden="true">↓</span></a></li>
-          </ul>
-        </article>
-        <article class="deep-challenge">
-          <h3>把听写与实时语音拆开配置</h3>
-          <p>输入框听写生成可编辑的文字，实时交谈还需要识别与合成。应用保留本地 SenseVoice 听写，实时语音则分别选用识别与合成服务。两种模式各有实际界面记录。</p>
-          <ul class="deep-links">
-            <li><a href="#voice">查看两种语音模式 <span aria-hidden="true">↓</span></a></li>
-            <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md#配置可选功能" target="_blank" rel="noopener noreferrer">语音配置说明 <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </article>
-      </section>
-
-      <section id="verification" class="guide-section" tabindex="-1">
-        <h2>测试与评估</h2>
-        <p>现有功能验收使用「陶杯与蓝釉」演示数据。回放展示相关记忆怎样沿关系被发现，随后可以在「查看本次发送内容」中核对所选记忆是否进入同一次请求。</p>
-        <dl class="guide-facts">
-          <div>
-            <dt>证据范围</dt>
-            <dd>两张验收图分别记录召回过程和请求输入。这个用例验证的是可追溯性，检索准确率和长期使用表现需要单独评估。</dd>
-          </div>
-          <div>
-            <dt>界面材料</dt>
-            <dd>会话、角色和语音使用现有应用截图。日记追问图由实际应用界面组件配合合成文本截取。</dd>
-          </div>
-        </dl>
-        <ul class="deep-links">
-          <li><a href="#conscious-ocean">召回回放与发送记录 <span aria-hidden="true">↓</span></a></li>
-          <li><a href="#companion-diary">桌面伙伴与日记截图 <span aria-hidden="true">↓</span></a></li>
-        </ul>
-      </section>
-
       <section id="iteration" class="guide-section" tabindex="-1">
-        <h2>版本演进</h2>
-        <dl class="guide-facts">
-          <div>
-            <dt>早期公开源码</dt>
-            <dd>初版面向 Windows。0.2.0 刷新了交互界面，调整了会话组织。</dd>
-          </div>
-          <div>
-            <dt>当前源码 · 已实现</dt>
-            <dd>公开源码覆盖角色卡、记忆管理与请求追溯，也包含可配置的阅读、外部连接和语音。</dd>
-          </div>
-          <div>
-            <dt>当前评估范围</dt>
-            <dd>现有证据覆盖功能路径和单次可追溯输入。长期记忆质量、跨任务学习与语音延迟仍需独立验证。</dd>
-          </div>
-        </dl>
+        <h2 id="development" tabindex="-1">公开版本</h2>
+        <p>0.2.0 的公开界面保留了早期的会话和文件预览布局。当前源码预览支持并排查看会话与意识空间，可以边读回复边查这次请求用过的资料。</p>
         <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aevora/commit/f1a42a8" target="_blank" rel="noopener noreferrer">0.2.0 源码记录 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md" target="_blank" rel="noopener noreferrer">当前源码说明 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/assets/images/aevora-interface-0.2.0-20261018.jpg">0.2.0 界面原图</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/commit/f1a42a8">0.2.0 源码记录</a></li>
         </ul>
       </section>
 
       <section id="technical" class="guide-section deep-resources" tabindex="-1">
-        <h2 id="technical-1">技术资源与运行</h2>
+        <h2 id="technical-1">运行与公开资料</h2>
         <p>Electron 承载桌面应用。DeepSeek Harness 提供会话、模型和工具运行环境，Cordis 加载角色、记忆、意识空间和伙伴功能等插件。</p>
         <dl class="guide-facts">
           <div>
@@ -409,7 +340,17 @@
             <dd>读取会话记录，展示召回依据、实际发送的输入和回放过程。</dd>
           </div>
         </dl>
-        <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aevora/blob/main/README.md" target="_blank" rel="noopener noreferrer">源码与运行说明 <span aria-hidden="true">↗</span></a><a class="action" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <p>Windows x64 需要 Node.js 24.9 或更新版本和 pnpm 11.28.5。退出后一起备份当前检出下的 Profile 和 Electron 数据；两个目录的位置见 README 的本地数据一节。</p>
+        <ul class="deep-links">
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md">中文 README</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.en.md">英文 README</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md#从源码构建和启动">首次初始化</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md#配置第一次对话">模型与可选配置</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/README.md#本地数据">本机数据与备份</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/LICENSE">MIT 许可</a></li>
+          <li><a href="https://github.com/Lelov093/Aevora/blob/main/THIRD_PARTY_NOTICES.md">第三方声明</a></li>
+        </ul>
       </section>
     </div>
   </div>

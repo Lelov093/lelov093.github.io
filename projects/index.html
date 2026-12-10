@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f9fb">
+  <meta name="theme-color" content="#faf9f6">
   <title>Selected Works | Lelov</title>
   <meta name="description" content="Selected work in agent engineering, AI products, algorithm research, and visual creation.">
   <link rel="canonical" href="https://lelov093.github.io/projects/">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
   <link rel="stylesheet" href="/assets/portfolio.css?v=20261208-copy">
   <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/light-portfolio.css">
 </head>
 <body class="page-projects works-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -27,13 +28,7 @@
       <div class="content nav-holder">
         <nav class="nav" aria-label="Main navigation">
           <a href="/en/" class="brand">Lelov</a>
-          <div class="navlinks">
-            <a href="/en/#home">Home</a>
-            <a href="/en/#about">About Me</a>
-            <a href="/en/#vision">Long-term Vision</a>
-            <a href="/projects/" class="active" aria-current="page">Personal Work</a>
-            <a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+          <div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
           <div class="languages" aria-label="Language"><a href="/projects/" lang="en" aria-current="page">EN</a><a href="/zh/projects/" lang="zh-CN">中文</a></div>
         </nav>
       </div>
@@ -46,7 +41,7 @@
       <nav class="project-categories" aria-label="Work by category">
         <a href="#product-projects" data-section-link="product-projects">Featured Projects</a>
         <a href="#algorithm-projects" data-section-link="algorithm-projects">Research &amp; Engineering</a>
-        <a href="#visual-creation" data-section-link="visual-creation">AIGC &amp; Visual Creation</a>
+        <a id="visual-creation" href="/projects/aigc/">AIGC &amp; Visual Creation <span aria-hidden="true">↗</span></a>
         <a href="#creative-work" data-section-link="creative-work">Original Works</a>
       </nav>
 
@@ -126,14 +121,6 @@
           <p class="research-result">Target steering showed no credible gain. Prompt-only had the strongest descriptive task-quality result, and the QLoRA fallback was harmful.</p>
           <div class="project-actions"><a class="action action-primary" href="/projects/emotionvector/">Research Details <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
-        </div>
-      </section>
-
-      <section id="visual-creation" class="works-section" tabindex="-1" aria-labelledby="visual-creation-title">
-        <h2 id="visual-creation-title">AIGC &amp; Visual Creation</h2>
-        <div class="works-visual-methods">
-          <article class="works-method"><h3>ComfyUI</h3><p>Local workflows for text-to-image, image-to-image, inpainting, and upscaling.</p></article>
-          <article class="works-method"><h3>Krea 2</h3><p>Image generation and visual exploration.</p></article>
         </div>
       </section>
 

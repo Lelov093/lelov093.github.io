@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9f6ff">
+  <meta name="theme-color" content="#faf9f6">
   <meta name="description" content="This MiniGrid study compares PPO with and without action masking, then tests how reliably a recurrent policy remembers an earlier cue.">
   <title>GameAgent-RL | Lelov</title>
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
+  <link rel="stylesheet" href="/assets/light-portfolio.css">
   <script src="/assets/site.js?v=20261018-personalwork" defer></script>
   <link rel="canonical" href="https://lelov093.github.io/projects/gameagent-rl/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/gameagent-rl/">
@@ -18,11 +19,11 @@
   <meta property="og:image" content="https://lelov093.github.io/assets/images/gameagent-track-b-seeds.png">
   <meta property="og:image:alt" content="Memory accuracy for each of five training seeds">
 </head>
-<body class="page-gameagent-rl">
+<body class="project-detail page-gameagent-rl">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div id="read-progress" aria-hidden="true"></div>
 <div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/#home">Home</a><a href="/en/#about">About Me</a><a href="/en/#vision">Long-term Vision</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/projects/gameagent-rl/" lang="en" aria-current="page">EN</a><a href="/zh/projects/gameagent-rl/" lang="zh-CN">中文</a></div></nav></div></header>
+<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/projects/gameagent-rl/" lang="en" aria-current="page">EN</a><a href="/zh/projects/gameagent-rl/" lang="zh-CN">中文</a></div></nav></div></header>
 <main id="main-content" class="content case-main" tabindex="-1"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/#algorithm-projects">Algorithms & research</a><span aria-hidden="true">/</span><span>GameAgent-RL</span></nav><header class="case-heading"><p class="eyebrow">Research Deep Dive · Reinforcement Learning</p><h1>GameAgent-RL</h1><p class="case-lead">This MiniGrid study compares PPO with and without action masking, then tests how reliably a recurrent policy remembers an earlier cue.</p><div class="case-meta"><span>MiniGrid</span><span>PyTorch</span><span>V1 · Study completed</span></div></header><p class="research-finding">Across five training seeds, one recurrent policy’s memory accuracy fell from 100% to 49% when its state was reset. <a href="#results">See results by seed ↓</a></p>
 <nav class="case-directory" aria-label="Research contents"><a href="#questions" data-section-link="questions">Questions</a><a href="#methods" data-section-link="methods">Methods</a><a href="#protocol" data-section-link="protocol">Protocol</a><a href="#results" data-section-link="results">Results</a><a href="#conclusions" data-section-link="conclusions">Conclusions & reproduction</a></nav><section id="questions" class="case-section" tabindex="-1"><div><span class="case-index">01</span><h2>Questions</h2></div><div class="case-body"><p>Track A measures how action masking affects PPO’s learning speed and final performance. The mask marks legal actions without revealing a route or the goal.</p><p>Track B tests whether a recurrent policy uses a cue it saw at the start to choose a branch after the cue has disappeared.</p></div></section>
 <section id="methods" class="case-section" tabindex="-1"><div><span class="case-index">02</span><h2>Methods</h2></div><div class="case-body"><p>Track A implements PPO and Masked PPO in PyTorch, including rollouts, GAE, clipped objectives, entropy and value losses, gradient clipping, and checkpoints. Both runs use the same network, optimizer, and training budget. The mask changes which actions the policy can sample.</p><p>Track B uses SB3 PPO and SB3-Contrib RecurrentPPO. B2-R resets hidden and cell states in the same checkpoint when the cue leaves view, testing whether decisions depend on recurrent state.</p><dl class="module-list">
