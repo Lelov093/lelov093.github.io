@@ -1,4 +1,5 @@
 /* Shared paper, type and navigation across the portfolio. */
+:root { --home-title-gradient: var(--grad); }
 .page-home, .works-page, .gallery-page, .project-detail {
   --paper: #faf9f6;
   --ink: #202a31;
@@ -47,7 +48,7 @@ body.works-page { background: var(--paper); color: var(--ink); }
   min-height: clamp(390px, 34vw, 520px); padding-block: clamp(32px, 4vw, 58px);
 }
 .page-home .hero-title {
-  color: var(--ink); background: none; -webkit-text-fill-color: currentColor; filter: none;
+  background-image: var(--home-title-gradient);
   font-size: clamp(5.3rem, 11vw, 10.2rem); padding-left: 0;
 }
 .page-home .hero-intro { max-width: 39ch; color: #303f46; text-shadow: none; }
@@ -88,9 +89,6 @@ body.works-page { background: var(--paper); color: var(--ink); }
 .page-home .vision-card { min-height: 0; padding: 0; }
 .page-home .vision-image { position: relative; width: 100%; height: auto; aspect-ratio: 2.15; mask-image: none; }
 .page-home .vision-text { margin: 0; padding: clamp(18px, 2vw, 30px); }
-.page-home .footer { background: #eeeee8; color: var(--ink); border-top: 1px solid var(--rule); }
-.page-home .footer::before { display: none; }
-.page-home .footer :is(p, a, strong, .footer-label, .footer-motto) { color: #37474d; text-shadow: none; }
 .works-page .works-hero { padding-top: clamp(40px, 6vw, 90px); }
 .works-page .works-hero h1 { color: var(--ink); }
 .works-page .works-hero .eyebrow { color: var(--muted); }
