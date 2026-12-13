@@ -1,3 +1,4 @@
+import { createVoyage } from './voyage.js';
 import { giftArt, animateGift } from './gift.js';
 import { paintSky, snowCrystals, createAurora } from './sky.js';
 import { createTree, clamp, crownHeight } from './tree.js';
@@ -156,6 +157,7 @@ export function openExperience(entry) {
   const drawNova=createNova(dialog,compact);
   const ice=createIce(dialog,compact);
   const sound=createSound($('[data-action=sound]'),c,light.comets);
+  const voyage=createVoyage(dialog,stage,keepsakes,sound,wake,opts,tree);
   const manager=starManager(dialog,keepsakes,$('.sl-manage'),()=>{syncLetter();wake();});
   const poseGift=animateGift(gift);
   const wishButton=$('[data-action=wish]'),viewButton=$('.sl-immerse');
@@ -172,6 +174,7 @@ export function openExperience(entry) {
   try { opened ||= localStorage.getItem(openedKey)==='1'; } catch { /* Session only. */ }
   let firstHint=!opened,returning=keepsakes.count>0;
   const collection=createCollection(dialog,()=>{
+    voyage.reset();drag=null;
     cancelAnimationFrame(frame);frame=0;
     return {
       scene:{...scene},...postcard.snapshot(),
@@ -265,6 +268,7 @@ export function openExperience(entry) {
     render();
   }
   function reset() {
+    voyage.reset();
     picker.hide();picker.forget();
     keepsakes.reset();freePitch=.035;completed=false;
     postcard.reset();
@@ -385,7 +389,7 @@ export function openExperience(entry) {
     }
   }
   function render(dt=0) {
-    const s=scene, reduced=motionQuery.matches;
+    let s=scene,reduced=motionQuery.matches;
     s.motion=reduced?0:1;
     s.growth=.93*easeBetween(time,5.19,6.66)+.07*easeBetween(time,6.66,score.apex);
     s.front=time-score.gather;
@@ -423,7 +427,7 @@ export function openExperience(entry) {
       dialog.classList.toggle('sl-encore',playing);
       syncLetter();
     }
-    sound.follow(state==='interactive'?wishTime:time,reduced,playing?s.encore.age:null);
+    if(!voyage.flying) sound.follow(state==='interactive'?wishTime:time,reduced,playing?s.encore.age:null);
     if(wishTime>=landing && wishTime<wishDuration && !completed) {
       picker.remember(keepsakes.latest,true);
       completed=true;postcard.message(true);
@@ -454,7 +458,9 @@ export function openExperience(entry) {
     s.roll=s.diskRadius=s.spin=s.kickX=s.kickY=0;
     if(time<score.end) directOpening(s,time);
     eruption.pose(s,finale,dt);
+    s=voyage.frame(s,dt);
     postcard.compose(s,wishTime);
+    voyage.prepare(s,state==='interactive' && wishTime===wishDuration && scene.view===Number(immersive));
     night.style.opacity=String(s.night);
     const reverse=!reduced && time>=score.gather && time<score.hush;
     const still=time>=score.valley && time<score.finale;
@@ -470,11 +476,12 @@ export function openExperience(entry) {
       }
       snowDirection=direction;
     }
-    tree.draw(s);
-    light.draw(s,wishTime);
+    tree.draw(voyage.lens(s));
+    if(!voyage.inside) light.draw(s,wishTime);
     eruption.draw(s,finale);
     ice.draw(s,wishTime-wishBurst);
     drawNova(s,dt);
+    voyage.draw(s);
     poseGift(time);
     gift.style.width=s.giftSize+'px';
     gift.style.top=(s.h*.5+s.giftY)+'px';
@@ -485,7 +492,7 @@ export function openExperience(entry) {
     frame=0;
     const elapsed=previous===null?0:(now-previous)/1000;
     // After a long rest, draw fewer frames without slowing the scene clock.
-    const resting=state==='interactive' && wishTime===wishDuration && !drag && now-lastInput>20000;
+    const resting=!voyage.active && state==='interactive' && wishTime===wishDuration && !drag && now-lastInput>20000;
     if(resting && previous!==null && elapsed<.032) {wake();return;}
     const dt=Math.min(elapsed,.1);
     previous=now;
@@ -511,7 +518,7 @@ export function openExperience(entry) {
       }
       scene.ripple=clamp(scene.ripple+dt*1.28);
       scene.hover+=(hoverTarget-scene.hover)*(1-Math.exp(-7*dt));
-      if(!drag && (wishTime<lastArrival || wishTime>=homecoming)) {
+      if(!voyage.flying && !drag && (wishTime<lastArrival || wishTime>=homecoming)) {
         scene.yaw+=velocity*dt; velocity*=Math.exp(-4.8*dt);
         auto+=(1-auto)*(1-Math.exp(-dt*.8));
         const drift=1-.77*easeBetween(wishTime,0,.52)*(1-easeBetween(wishTime,wishBurst,wishBurst+1));
@@ -520,16 +527,18 @@ export function openExperience(entry) {
       freePitch+=(pitchTarget-freePitch)*(1-Math.exp(-8*dt));
     }
     if(!resting && elapsed>.043 && elapsed<.25) slow++; else slow=Math.max(0,slow-1);
-    if(slow>=18) { tree.lowerQuality(); slow=0; }
+    if(!voyage.flying && slow>=18) { tree.lowerQuality(); slow=0; }
     render(dt);
     const animating=state!=='interactive' && state!=='gift_idle';
-    if(!motionQuery.matches || animating || replayPending || wishTime<wishDuration || Math.abs(freePitch-pitchTarget)>.001) wake();
+    if(!motionQuery.matches || animating || voyage.active || replayPending || wishTime<wishDuration || Math.abs(freePitch-pitchTarget)>.001) wake();
     else previous=null;
   }
   function wake() {
     if(!frame && !collection.open && !document.hidden && state!=='closed' && state!=='closing') frame=requestAnimationFrame(tick);
   }
   function visibility() {
+    if(!voyage.flying) voyage.reset();
+    drag=null;
     cancelAnimationFrame(frame); frame=0; previous=null;
     dialog.classList.toggle('sl-paused',document.hidden);
     sound.visibility();
@@ -542,12 +551,14 @@ export function openExperience(entry) {
     if(e.key!=='Escape' || e.isComposing || e.defaultPrevented) return;
     e.preventDefault();
     if(e.repeat) return;
+    if(voyage.flying){voyage.skip();wake();return;}
     if(picker.passing) picker.hide();
     else if(immersive) toggleView();
     else close();
   },opts);
   dialog.addEventListener('cancel',e=>{
     e.preventDefault();
+    if(voyage.flying){voyage.skip();wake();return;}
     if(immersive && e.cancelable) toggleView();
     else close();
   },opts);
@@ -580,11 +591,16 @@ export function openExperience(entry) {
     pointer(e); stage.setPointerCapture(e.pointerId);
     drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,dist:0,last:e.timeStamp};
     velocity=0;auto=0;
+    if(voyage.contains(e.target)) {drag.north=true;voyage.begin(e.pointerId);}
   },opts);
   stage.addEventListener('pointermove',e=>{
-    if(state!=='interactive'||!e.isPrimary||wishTime<wishDuration) return;
+    if(voyage.flying||state!=='interactive'||!e.isPrimary||wishTime<wishDuration) return;
     pointer(e); hoverTarget=motionQuery.matches||e.target.closest('.sl-kept')?0:1;
     if(!drag) return;
+    if(drag.north){
+      if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<12)return;
+      voyage.cancel();drag.north=false;
+    }
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     const angle=dx*3/scene.unit;
     scene.yaw+=angle;pitchTarget=clamp(pitchTarget+dy*1.1/scene.unit,-.26,.26);
@@ -596,6 +612,9 @@ export function openExperience(entry) {
   stage.addEventListener('pointerleave',()=>{hoverTarget=0;},opts);
   stage.addEventListener('pointerup',e=>{
     if(!drag||!e.isPrimary) return;
+    if(drag.north){
+      voyage.releaseKey(e.pointerId);drag=null;hoverTarget=0;return;
+    }
     if(drag.dist<6) {
       pointer(e);scene.tx=scene.mx;scene.ty=scene.my;scene.ripple=motionQuery.matches?1:0;
       sound.ripple(scene.tx,scene.ty);

@@ -163,6 +163,8 @@ uniform vec2 viewport, rotation, pointer, tap, offset;
 uniform float starFlex, cascade, blackout, roll, diskRadius, spin, scattering;
 uniform float squeeze, away;
 uniform vec4 stored;
+uniform vec4 voyageEye;
+uniform vec2 voyageLens;
 uniform float front, crownY;
 uniform float unit, density, growth, clock, motion, hover, ripple, dimming, flash, opening, centerY;
 varying vec3 vColor;
@@ -222,6 +224,7 @@ void main(){
     p.y+=spread*(fract(seed*43.)-.5)*.52;
   }
   p.xy+=vec2(.0016*sin(clock*.6+seed*30.),.002*cos(clock*.48+seed*19.))*motion*(crown?.22:1.);
+  p-=voyageEye.xyz;
   vec2 sc=vec2(sin(rotation.x),cos(rotation.x));
   p.xz=mat2(sc.y,-sc.x,sc.x,sc.y)*p.xz;
   sc=vec2(sin(rotation.y),cos(rotation.y));
@@ -233,6 +236,16 @@ void main(){
     float spin=.40*sin(rotation.x);
     local.xz=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*local.xz;
     p+=local*(1.+starFlex*clamp(length(local.xy)/.065,0.,1.))*(1.-frost*.87);
+  }
+  // Express camera-space depth in units of the resting focal distance.
+  float visibility=1.;
+  if(voyageLens.x>0.) {
+    p.z+=voyageEye.w;
+    float distanceToEye=voyageLens.x-p.z;
+    if(distanceToEye<.02){gl_Position=vec4(2.,2.,0.,1.);gl_PointSize=1.;return;}
+    visibility=smoothstep(.02,.1,distanceToEye);
+    if(!crown) visibility*=1.-.993*smoothstep(.05,.57,voyageLens.y-.38*clamp(h,0.,1.));
+    p.z*=2.7/voyageLens.x;
   }
   float perspective=2.7/(2.7-p.z);
   vec2 xy=p.xy*perspective;
@@ -318,6 +331,7 @@ void main(){
     }
     if(fract(seed*17.)<.30) vAlpha*=1.-away;
   }
+  vAlpha*=visibility;
   // Mirror the projected tree in a shallow, rippled strip of water. Keep
   // this in the same GPU buffer to avoid reading the canvas back per frame.
   if(lake.x>0.) {
@@ -376,7 +390,8 @@ function gpuRenderer(gl, data) {
   } catch(error) { dispose(); throw error; }
   const uniforms={};
   const scalars='unit density growth clock motion hover ripple dimming flash opening centerY starFlex cascade blackout roll diskRadius spin scattering front crownY squeeze away'.split(' ');
-  for(const name of ['viewport','offset','rotation','pointer','tap',...scalars]) uniforms[name]=gl.getUniformLocation(program,name);
+  for(const name of ['viewport','offset','rotation','pointer','tap','voyageEye','voyageLens',...scalars]) uniforms[name]=gl.getUniformLocation(program,name);
+  const stillEye=new Float32Array(4);
   uniforms.stored=gl.getUniformLocation(program,'stored');
   uniforms.bloom=gl.getUniformLocation(program,'bloom');
   uniforms.tracers=gl.getUniformLocation(program,'tracers');
@@ -390,6 +405,8 @@ function gpuRenderer(gl, data) {
       gl.uniform2f(uniforms.viewport,s.skyW,s.skyH); gl.uniform2f(uniforms.rotation,s.viewYaw,s.pitch);
       gl.uniform2f(uniforms.offset,s.stageX-s.skyW/2+s.kickX,s.skyH/2-s.stageY-s.kickY);
       gl.uniform2f(uniforms.tracers,s.lead,s.twin);
+      gl.uniform4fv(uniforms.voyageEye,s.voyageLens && s.eye || stillEye);
+      gl.uniform2f(uniforms.voyageLens,s.voyageLens?s.focusDistance:0,s.voyageLens?s.veil:0);
       gl.uniform2f(uniforms.lake,0,0);
       gl.uniform4f(uniforms.bloom,s.crystal,s.energy,s.breakup,s.aurora);
       gl.uniform2f(uniforms.pointer,s.mx,s.my); gl.uniform2f(uniforms.tap,s.tx,s.ty);
@@ -468,7 +485,17 @@ function canvasRenderer(canvas,data) {
           y+=drift*((seed*43)%1-.5)*.52;
         }
       }
-      const depth=z*cy-x*sy, perspective=2.7/(2.7-(crown?z:depth*cp-y*sp));
+      const eye=s.voyageLens && s.eye;
+      if(eye){
+        if(crown){
+          const along=eye[2]*cy-eye[0]*sy;
+          x-=eye[0]*cy+eye[2]*sy;y-=eye[1]*cp+along*sp;z-=along*cp-eye[1]*sp;
+        }else{x-=eye[0];y-=eye[1];z-=eye[2];}
+      }
+      const f=s.voyageLens?s.focusDistance:2.7;
+      const depth=z*cy-x*sy, distance=f-(crown?z:depth*cp-y*sp)-(eye?eye[3]:0);
+      if(distance<.02)continue;
+      const perspective=f/distance;
       let px=(crown?x:x*cy+z*sy)*perspective, py=(crown?y:y*cp+depth*sp)*perspective;
       if(s.roll) {
         const a=px;
@@ -488,6 +515,7 @@ function canvasRenderer(canvas,data) {
       ctx.globalAlpha=appear*brightness*(1-s.dimming)*(1-.297*s.blackout*(1-ease(h,s.cascade-.04,s.cascade+.012)));
       if(kind===3) ctx.globalAlpha*=1-lift;
       if(crown) ctx.globalAlpha=clamp(data[j+3]*(.72+.23*seed+s.flash*.36+armLight*.62))*(1-.94*s.crystal);
+      if(s.voyageLens)ctx.globalAlpha*=ease(distance,.02,.1)*(crown?1:1-.993*ease(s.veil-.38*clamp(h),.05,.57));
       ctx.fillStyle=armLight>.45?'#fff2bc':colorAt[i];
       if(!crown && h>=s.cascade && seed>.74) ctx.fillStyle='#ffda92';
       let size=data[j+8]*s.density/s.dpr*.85*(1+.46*armLight);

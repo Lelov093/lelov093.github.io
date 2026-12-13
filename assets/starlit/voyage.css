@@ -1,0 +1,50 @@
+.sl-north{
+  position:absolute;left:0;top:0;width:62px;height:62px;border:0;border-radius:50%;
+  padding:0;background:transparent;cursor:pointer;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;touch-action:none;
+}
+.sl-north:focus-visible{outline:1px solid #f9dfac;outline-offset:4px;}
+.sl-immersive:not(.sl-awake) .sl-north{cursor:none}
+.sl-guiding .sl-hint{visibility:hidden}
+.sl-voyage-caption{
+  position:absolute;z-index:4;pointer-events:none;bottom:max(3.2dvh,env(safe-area-inset-bottom));left:50%;
+  transform:translateX(-50%);width:max-content;max-width:93vw;text-align:center;
+  font:italic 18px/1.42 Georgia,serif;color:#ffebcf;letter-spacing:.036em;
+  text-shadow:0 0 16px #ffce8e88,0 2px 6px #041023,0 0 14px #06101e;opacity:0;transition:opacity .36s;
+}
+.sl-scene:lang(zh) .sl-voyage-caption{font:400 clamp(18px,2.57dvh,25px)/1.6 "Sl Song",VoyageSong,"Songti SC",SimSun,serif;letter-spacing:.082em}
+.sl-guiding .sl-voyage-caption{opacity:1}
+.sl-scene[data-state=interactive][data-wish=idle] .sl-blessing,
+.sl-scene .sl-header{opacity:var(--trip-letter,1)}
+@media(max-width:700px){
+ .sl-voyage-caption{bottom:max(2.5dvh,env(safe-area-inset-bottom));font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.sl-voyage-caption{transition:none}}
+
+@font-face{font-family:VoyageKai;src:url(./fonts/voyage.woff2) format('woff2');font-display:swap}
+@font-face{font-family:VoyageSong;src:url(./fonts/voyage-song.woff2) format('woff2');font-display:swap}
+.sl-crossing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sl-arrival{position:absolute;left:25%;top:45%;transform:translate(-50%,-50%);pointer-events:none;
+  z-index:5;width:max-content;text-align:center;white-space:nowrap;
+  font:italic clamp(18px,min(3vw,4.7dvh),50px)/1.74 Georgia,serif;color:#fff1d7;
+  text-shadow:0 1px 5px #041126,0 0 17px #061632,0 0 26px #f6cb7440}
+.sl-arrival.sl-low{top:73%;left:50%;font-size:clamp(16px,5.6vw,35px)}
+.sl-scene:lang(zh) .sl-arrival{font:400 clamp(22px,min(3.12vw,5.3dvh),56px)/1.8 var(--kai)}
+.sl-scene:lang(zh) .sl-arrival.sl-low{font-size:clamp(19px,min(6.6vw,4.2dvh),42px)}
+.sl-arrival.sl-low.sl-bottom{top:91%;font-size:min(5.85vw,3.6dvh)!important;line-height:1.54}
+.sl-arrival span{display:block}
+.sl-arrival span+span{color:#ffdfa7}
+.sl-scene:lang(zh) .sl-arrival,.sl-scene:lang(zh) .sl-voyage-caption.sl-unlock-note{font-family:"STXingkai","Xingkai SC",VoyageKai,var(--kai);letter-spacing:.105em}
+.sl-flying .sl-header:has(button:not([inert]):hover),.sl-flying .sl-header:focus-within{opacity:1}
+.sl-flying :is(.sl-wish-rear,.sl-wish-light,.sl-crystals){opacity:var(--trip-outer)}
+.sl-flying .sl-snow{opacity:calc(.6 * var(--trip-outer))}
+.sl-flying .sl-tree{opacity:var(--trip-tree)}
+.sl-flying .sl-hint{visibility:hidden}
+.sl-flying .sl-stage{pointer-events:none}
+
+.sl-scene.sl-inset-note.sl-guiding .sl-blessing .sl-caption{visibility:hidden}
+.sl-scene.sl-inset-note .sl-voyage-caption{top:var(--note-y);bottom:auto;transform:translate(-50%,-50%);max-width:94vw}
+.sl-scene.sl-inset-note:lang(zh) .sl-voyage-caption{font-size:clamp(16px,min(5.2vw,2.65dvh),25px)}
+.sl-scene.sl-inset-note:not(.sl-guiding) .sl-voyage-caption{transition:none}
+.sl-flying .sl-memory{visibility:hidden}
+.sl-flying .sl-header:not(:hover):not(:focus-within){transition:none}

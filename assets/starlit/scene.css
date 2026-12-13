@@ -1,4 +1,5 @@
 @import url("./collection.css");
+@import url("./voyage.css");
 @font-face {font-family:"Sl Script";src:url(./fonts/greatvibes.woff2) format("woff2");font-display:swap;}
 @font-face {font-family:"Sl Ballet";src:url(./fonts/ballet.woff2) format("woff2");font-display:swap;}
 @font-face {font-family:"Sl Song";src:url(./fonts/notoserifsc-text.woff2) format("woff2");font-display:swap;}

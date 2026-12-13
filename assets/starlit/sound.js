@@ -1,3 +1,4 @@
+import { journeyScore } from './voyage-score.js';
 import { createEnsemble } from './instruments.js';
 import { openingMusic, wishMusic, roomMusic, roomPeriod, starNote, encoreMusic } from './music.js';
 
@@ -79,6 +80,7 @@ export function createSound(button,labels,comets) {
     mode=next;position=t;cursor=0;paths=panorama;
     rate=reduced?(mode==='opening'?8:1.8):1;
     if(mode==='opening') events=openingMusic(reduced,comets,innerWidth<innerHeight);
+    if(mode==='voyage')events=journeyScore();
     if(mode==='wish') events=wishMusic(reduced,paths);
     if(mode==='room') {
       events=roomMusic();
@@ -95,7 +97,7 @@ export function createSound(button,labels,comets) {
       try { band[voice](ctx.currentTime+Math.max(0,at-age),...args); }
       catch {failed();break;}
     }
-    if(mode!=='opening' && mode!=='wish') return;
+    if(mode!=='opening' && mode!=='wish' && mode!=='voyage') return;
     if(reduced!==(rate!==1)) {play(mode,reduced,paths,t);return;}
     position=t;schedule();
   }

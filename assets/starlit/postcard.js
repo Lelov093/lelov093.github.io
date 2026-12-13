@@ -181,7 +181,8 @@ export function createPostcard(dialog,copy) {
 
   function draw(s,t,ctx,project,glow,dot,last) {
     const w=s.skyW,h=s.skyH,o=s.opening,u=s.unit;
-    if(o<score.blessing-.6) return;
+    const letter=s.voyageLetter??1;
+    if(!letter||o<score.blessing-.6) return;
     const handoff=o<score.end?ease(o,score.pan,score.end-.18):ease(t,returnToLetter,wishDuration);
     const leaving=o>=score.end && t<1.24;
     const returning=t>=returnToLetter && t<wishDuration;
@@ -200,14 +201,14 @@ export function createPostcard(dialog,copy) {
       ctx.bezierCurveTo(a.x+len*.53,y-u*(vertical?.012:.08),a.x+len*.85,ctrl,end,vertical?y:p.y);
       ctx.strokeStyle=grad;
       for(const weight of [8,3.5,1.05]) {
-        ctx.lineWidth=weight;ctx.globalAlpha=(weight>4?.06:weight>2?.16:.92)*ease(s.layout,.38,.95)*(1-ease(s.framing,.14,.61));
+        ctx.lineWidth=weight;ctx.globalAlpha=letter*(weight>4?.06:weight>2?.16:.92)*ease(s.layout,.38,.95)*(1-ease(s.framing,.14,.61));
         ctx.stroke();
       }
-      const light=ease(s.layout,.46,.96)*(.76+.19*Math.sin(s.clock*2))*(1-ease(s.framing,.14,.61));
+      const light=letter*ease(s.layout,.46,.96)*(.76+.19*Math.sin(s.clock*2))*(1-ease(s.framing,.14,.61));
       glow(a,33,light);dot(a,2.1,light,true);rays(ctx,a,11,light,.15);
       if(dialog.lang==='zh' && !sent && inkLevel>0) {
         const alpha=turn?.fromReply?ease(turn.progress,.5,.88):1;
-        lightInk(s,ctx,glow,dot,scriptBox,titleBox,inkLevel*alpha,
+        lightInk(s,ctx,glow,dot,scriptBox,titleBox,letter*inkLevel*alpha,
           !turn && !leaving && t===wishDuration?project(0,crownHeight,0):null);
       }
       if(turn) {
@@ -242,7 +243,7 @@ export function createPostcard(dialog,copy) {
       for(const {x,y,seed,angle,along} of small) {
         const p=clamp((s.framing-.24*(1-along)-.1*seed)/.56);
         if(!p || p>=1) continue;
-        const alpha=Math.sin(p*Math.PI)*(1-p*.64);
+        const alpha=letter*Math.sin(p*Math.PI)*(1-p*.64);
         const pt={x:x+u*p*(.14+.15*Math.cos(angle)+.14*p),
           y:y-u*p*(.1+.29*seed+.064*Math.sin(angle+p*4))};
         dot(pt,.45+seed*.95,alpha*.89,seed>.4);

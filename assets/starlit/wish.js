@@ -40,9 +40,14 @@ function makeLight(color) {
 export function projector(s) {
   const cy=Math.cos(s.viewYaw), sy=Math.sin(s.viewYaw), cp=Math.cos(s.pitch), sp=Math.sin(s.pitch);
   const unit=s.unit,cos=Math.cos(s.roll),sin=Math.sin(s.roll);
+  function magnification(depth,y) {
+    if(s.voyageLens) return s.focusDistance/(s.focusDistance-depth*cp+y*sp);
+    const k=2.7/(2.7-depth*cp+y*sp);
+    return k;
+  }
   function project(x,y,z) {
     const depth=z*cy-x*sy;
-    const k=2.7/(2.7-depth*cp+y*sp);
+    const k=magnification(depth,y);
     const px=x*cy+z*sy,py=y*cp+depth*sp;
     return {x:s.stageX+s.kickX+(px*cos-py*sin)*unit*k,y:s.stageY+s.kickY-((py*cos+px*sin)*k-s.centerY)*unit,depth};
   }
