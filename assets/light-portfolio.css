@@ -1,4 +1,13 @@
 /* Shared paper, type and navigation across the portfolio. */
+.starlit-entry:not([hidden]) {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 44px;
+  margin-top: 12px; padding: 0 2px; border: 0; background: none;
+  color: var(--link); line-height: 1.4; font-family: inherit;
+  font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.starlit-entry span { font-size: 1.45em; }
+.starlit-entry:hover { text-decoration: underline; text-underline-offset: 4px; }
+.starlit-entry:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 :root { --home-title-gradient: var(--grad); }
 .page-home, .works-page, .gallery-page, .project-detail {
   --paper: #faf9f6;
