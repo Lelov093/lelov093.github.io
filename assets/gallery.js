@@ -17,10 +17,14 @@
   const stage = viewer.querySelector('.viewer-stage');
   const image = stage.querySelector('img');
   const zoom = viewer.querySelector('[data-zoom]');
+  const copy = viewer.querySelector('[data-copy]');
+  const status = viewer.querySelector('[role="status"]');
+  const shareLink = viewer.querySelector('.viewer-share input');
   const requested = new URLSearchParams(location.search).get('work');
-  const initial = featured.findIndex(work => work.id === requested);
+  const gridEntry = collection.find(work => work.id === requested);
+  const initial = featured.indexOf(gridEntry);
   let position = featured.length + Math.max(initial, 0);
-  let playing = !reduced.matches && (initial >= 0 || !requested);
+  let playing = !reduced.matches && !gridEntry;
   let visible = true;
   let hovered = false;
   let explicitPlay = false;
@@ -29,8 +33,10 @@
   let suppressClick = false;
   let viewing;
   let origin;
+  let sequence;
   let openingMotion;
   let returnTimer;
+  let feedbackTimer;
   const current = () => featured[wrap(position, featured.length)];
 
   // A copy on each side keeps the adjacent artwork visible at either end of the loop.
@@ -41,10 +47,7 @@
     link.setAttribute('aria-label', work.dataset.label);
     link.draggable = false;
     const thumb = link.querySelector('img');
-    thumb.loading = 'eager';
     thumb.draggable = false;
-    thumb.srcset = thumb.src + ' ' + thumb.width + 'w, ' + link.href + ' ' + link.dataset.width + 'w';
-    thumb.sizes = '(max-width: 700px) 82vw, (max-width: 1380px) 66vw, 900px';
     return link;
   });
 
@@ -67,6 +70,13 @@
     }
   }
 
+  function selectWork(work) {
+    const url = new URL(location.href);
+    url.searchParams.set('work', work.id);
+    url.hash = '';
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
   function render(instant = false) {
     if (track.contains(document.activeElement) && document.activeElement !== slides[position]) {
       viewport.focus({preventScroll: true});
@@ -76,12 +86,20 @@
     track.style.removeProperty('--drag');
     slides.forEach((slide, i) => {
       const active = i === position;
+      if (Math.abs(i - position) <= 1) {
+        const thumb = slide.querySelector('img');
+        if (!thumb.srcset) {
+          thumb.sizes = '(max-width: 700px) 82vw, (max-width: 1380px) 66vw, 900px';
+          thumb.srcset = thumb.src + ' ' + thumb.getAttribute('width') + 'w, ' + slide.href + ' ' + slide.dataset.width + 'w';
+          thumb.loading = 'eager';
+        }
+      }
       slide.classList.toggle('current', active);
       slide.classList.toggle('entry', active && current().id === requested);
       slide.tabIndex = active ? 0 : -1;
       slide.setAttribute('aria-hidden', String(!active));
     });
-    if (instant) track.getBoundingClientRect();
+    if (instant && feature.hasAttribute('data-ready')) track.getBoundingClientRect();
     caption.querySelector('strong').textContent = current().dataset.label;
     caption.querySelector('.art-count').textContent = formatCount(featured.indexOf(current()), featured.length);
     linkLanguageTo(current());
@@ -99,6 +117,7 @@
     if (manual) playing = false;
     centerCopies();
     position += direction;
+    if (manual || new URLSearchParams(location.search).has('work')) selectWork(current());
     render(reduced.matches);
   }
 
@@ -118,7 +137,10 @@
       step(e.key === 'ArrowLeft' ? -1 : 1, true);
       viewport.focus({preventScroll: true});
     }
-    if (e.key === 'Enter' && e.target === viewport) openViewer(current(), 'carousel');
+    if (e.key === 'Enter' && e.target === viewport) {
+      e.preventDefault();
+      openViewer(current(), 'carousel');
+    }
   });
   feature.addEventListener('pointerenter', e => { hovered = e.pointerType === 'mouse'; explicitPlay = false; schedule(); });
   feature.addEventListener('pointerleave', () => { hovered = false; schedule(); });
@@ -176,24 +198,50 @@
     zoom.setAttribute('aria-pressed', String(enabled));
     stage.scrollTo(0, 0);
   }
+  function clearFeedback() {
+    clearTimeout(feedbackTimer);
+    status.textContent = '';
+    shareLink.hidden = true;
+  }
+  copy.onclick = async () => {
+    clearFeedback();
+    const work = viewing;
+    const url = new URL(location.pathname, location.href);
+    url.searchParams.set('work', work.id);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (!viewer.open || viewing !== work) return;
+      status.textContent = local('链接已复制', 'Link copied');
+      feedbackTimer = setTimeout(clearFeedback, 2200);
+    } catch {
+      if (!viewer.open || viewing !== work) return;
+      status.textContent = local('请手动复制下方链接', 'Copy the link below');
+      shareLink.value = url.href;
+      shareLink.hidden = false;
+      shareLink.focus();
+      shareLink.select();
+    }
+  };
   function showArt(work) {
     openingMotion?.cancel();
+    clearFeedback();
     viewing = work;
+    selectWork(work);
+    linkLanguageTo(work);
     const source = work.querySelector('a');
     image.src = source.href;
     image.alt = source.querySelector('img').alt;
     image.width = Number(source.dataset.width);
     image.height = Number(source.dataset.height);
     stage.style.setProperty('--native-width', source.dataset.width + 'px');
-    const group = work.closest('.art-group');
-    const fromCarousel = origin === 'carousel';
-    const sequence = fromCarousel ? featured : [...group.querySelectorAll('.artwork')];
-    viewer.querySelector('h2').textContent = fromCarousel ? work.dataset.label : group.querySelector('h3').textContent;
+    viewer.querySelector('h2').textContent = origin === 'carousel'
+      ? work.dataset.label : work.closest('.art-group').querySelector('h3').textContent;
     viewer.querySelector('.viewer-count').textContent = formatCount(sequence.indexOf(work), sequence.length);
     setZoom(false);
   }
   function openViewer(work, from) {
     origin = from;
+    sequence = from === 'carousel' ? featured : collection;
     playing = false;
     const source = from === 'carousel' ? slides[position] : work.querySelector('a');
     const start = source.querySelector('img').getBoundingClientRect();
@@ -221,7 +269,6 @@
     });
   }
   function advanceViewer(delta) {
-    const sequence = origin === 'carousel' ? featured : collection;
     showArt(sequence[wrap(sequence.indexOf(viewing) + delta, sequence.length)]);
   }
   viewer.querySelector('[data-prev]').onclick = () => advanceViewer(-1);
@@ -231,39 +278,41 @@
   image.onclick = zoom.onclick;
   viewer.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      if (stage.classList.contains('zoomed')) return;
+      if (e.target === shareLink || stage.classList.contains('zoomed')) return;
       e.preventDefault();
       advanceViewer(e.key === 'ArrowLeft' ? -1 : 1);
     }
   });
+  function focusArtwork(work, block) {
+    collection.forEach(item => item.classList.remove('returned'));
+    clearTimeout(returnTimer);
+    work.classList.add('returned');
+    returnTimer = setTimeout(() => work.classList.remove('returned'), 1400);
+    const target = work.querySelector('a');
+    target.scrollIntoView({block, behavior: 'instant'});
+    target.focus({preventScroll: true});
+  }
+
   viewer.addEventListener('close', () => {
+    clearFeedback();
     const idx = featured.indexOf(viewing);
-    let target;
     if (origin === 'carousel' && idx >= 0) {
       position = featured.length + idx;
       render(true);
-      target = slides[position];
+      slides[position].scrollIntoView({block: 'nearest', behavior: 'instant'});
+      slides[position].focus({preventScroll: true});
     } else {
-      target = viewing.querySelector('a');
-      linkLanguageTo(viewing);
-      collection.forEach(work => work.classList.remove('returned'));
-      clearTimeout(returnTimer);
-      const destination = viewing;
-      destination.classList.add('returned');
-      returnTimer = setTimeout(() => destination.classList.remove('returned'), 1400);
+      focusArtwork(viewing, 'nearest');
     }
-    target.scrollIntoView({block: 'nearest', behavior: 'instant'});
-    target.focus({preventScroll: true});
     schedule();
   });
 
   track.replaceChildren(...slides);
   render(true);
   feature.dataset.ready = '';
-  const gridEntry = collection.find(work => work.id === requested);
   if (gridEntry && initial < 0) {
     linkLanguageTo(gridEntry);
-    gridEntry.querySelector('a').focus();
+    if (!location.hash) requestAnimationFrame(() => focusArtwork(gridEntry, 'center'));
   }
   window.addEventListener('pageshow', schedule);
   window.addEventListener('pagehide', () => clearTimeout(timer));

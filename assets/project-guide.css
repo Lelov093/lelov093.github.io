@@ -76,8 +76,10 @@
 .guide-chat-preview img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center bottom; }
 .guide-diary-preview { width: min(100%, 380px); justify-self: center; }
 .guide-gallery img { aspect-ratio: 5 / 4; object-fit: contain; background: #030914; }
-.page-aetherloom .guide-gallery img { aspect-ratio: 4 / 3; background: #edf4fa; }
-.guide-reader-preview img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+.page-aetherloom .guide-gallery img { aspect-ratio: auto; }
+.capture-stack { display: grid; align-content: start; gap: 18px; }
+.aevora-captures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.14fr); gap: 6px; }
+.appearance-preview { margin-top: 24px; align-items: center; }
 
 .guide-facts { margin: 14px 0 0; }
 .guide-facts > div {

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>EmotionVector · 研究解析 | Lelov</title>
@@ -14,8 +15,8 @@
   <meta property="og:description" content="EmotionVector 比较指令微调大模型的特质表征、激活引导、纯提示和 QLoRA，并报告负向与混合结果及其证据边界。">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/emotionvector/">
   <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
 </head>
 <body class="project-detail">
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -44,7 +45,7 @@
         <div class="case-meta"><span>Qwen3-4B</span><span>研究执行结束 · 2026-08-05</span></div>
       </header>
       <p class="research-finding">负向与混合结果。目标激活引导没有显示可信的目标特异性增益。纯提示的任务质量表现相对最好，QLoRA 备选方案损害了表现。 <a href="#results">结果与分析 <span aria-hidden="true">↓</span></a></p>
-      <nav class="case-directory" aria-label="研究目录">
+      <nav id="page-directory" class="case-directory" tabindex="-1" aria-label="研究目录">
         <a href="#questions" data-section-link="questions">研究问题</a>
         <a href="#methods" data-section-link="methods">方法与实现</a>
         <a href="#protocol" data-section-link="protocol">实验设计</a>

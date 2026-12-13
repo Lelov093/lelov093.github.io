@@ -111,10 +111,12 @@ body.works-page { background: var(--paper); color: var(--ink); }
   display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 1.4fr); align-content: start; gap: 8px 30px;
   border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; padding: 22px 0;
 }
-.works-research > :is(.works-status, h3) { grid-column: 1; }
-.works-research > p:not(.works-status), .works-research > .project-actions { grid-column: 2; }
-.works-research > p:nth-child(3) { grid-row: 1; }
-.works-research > .research-result { grid-row: 2; }
+@media (width > 700px) {
+  .works-research > :is(.works-status, h3) { grid-column: 1; }
+  .works-research > p:not(.works-status), .works-research > .project-actions { grid-column: 2; }
+  .works-research > p:nth-child(3) { grid-row: 1; }
+  .works-research > .research-result { grid-row: 2; }
+}
 .works-page .works-original { background: #f0f0e9; }
 .project-detail {
   --guide-line: var(--rule);
@@ -152,6 +154,13 @@ body.works-page { background: var(--paper); color: var(--ink); }
 .project-detail :is(.guide-directory, .magic-directory) a { border-radius: var(--works-radius); }
 .project-detail :is(.guide-directory, .magic-directory) a:is(:hover, [aria-current="location"]) { color: var(--ink); background: var(--detail-panel); }
 .project-detail .case-directory a:is(:hover, .active) { border-color: var(--link); }
+.directory-return { display: none; }
+@media (max-width: 900px) {
+  .project-detail .directory-return {
+    display: flex; align-items: center; width: fit-content; min-height: 44px;
+    margin: 8px 0 -10px auto; font-size: .86rem; color: var(--link); text-underline-offset: 4px;
+  }
+}
 .project-detail :is(.project-tags span, kbd, .case-table thead, .path-diagram, .evidence-table thead th) { background: var(--detail-panel); color: var(--ink); }
 .project-detail .case-table tbody tr:nth-child(even) { background: var(--deep-panel); }
 .project-detail .research-finding { padding: 14px 18px; color: var(--works-text); background: var(--detail-panel); border-inline-start: 3px solid var(--link); }
@@ -167,7 +176,6 @@ body.works-page { background: var(--paper); color: var(--ink); }
   .page-home .hero-inner { flex-direction: column; align-items: start; min-height: 0; gap: 25px; }
   .home-art { flex: none; width: min(82%, 320px); }
   .page-home .about-grid, .page-home .vision-grid, .works-page .works-research { grid-template-columns: 1fr; }
-  .works-page .works-research > * { grid-column: auto; grid-row: auto; }
 }
 @view-transition { navigation: auto; }
 .home-art img { view-transition-name: gallery-entry; }

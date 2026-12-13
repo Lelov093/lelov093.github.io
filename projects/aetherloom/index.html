@@ -2,24 +2,25 @@
 <html lang="en" class="page-aetherloom deep-dive">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102c55'/%3E%3Cpath d='M9 7h4v16h11v4H9z' fill='white'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Inside Aetherloom 0.7.1. Follow an author’s path from canon and versioned manuscripts to a frozen worldline, a selected passage and an offline reader draft.">
+  <meta name="description" content="A broken bridge in Aetherloom 0.7.1 shows how writers check story facts, compare what characters know across branches and choose what to share with readers.">
   <meta property="og:title" content="Aetherloom · Project Deep Dive | Lelov">
-  <meta property="og:description" content="Inside Aetherloom 0.7.1. Follow an author’s path from canon and versioned manuscripts to a frozen worldline, a selected passage and an offline reader draft.">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aetherloom-library-entrance.webp">
+  <meta property="og:description" content="A broken bridge in Aetherloom 0.7.1 shows how writers check story facts, compare what characters know across branches and choose what to share with readers.">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/aetherloom-home-20261212.webp">
   <title>Aetherloom · Project Deep Dive | Lelov</title>
   <link rel="canonical" href="https://lelov093.github.io/projects/aetherloom/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aetherloom/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aetherloom/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://lelov093.github.io/projects/aetherloom/">
-  <meta property="og:image:alt" content="The World Library entrance and its cover browser with an illustrated bridge">
+  <meta property="og:image:alt" content="The Fog Street Archives home page with a cover, works and recently edited records">
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/project-guide.css?v=20261208-project-studies">
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/project-guide.css?v=20261213-captures">
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
 </head>
 <body class="project-detail">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -33,25 +34,23 @@
     <div>
       <p class="eyebrow">Project Deep Dive</p>
       <h1>Aetherloom</h1>
-      <p class="case-lead">Aetherloom is a local desktop workbench for novelists and worldbuilders. Authors maintain canon in the archive and write in the manuscript. To explore an unsettled scene, they can rehearse it on a separate worldline with frozen sources, bring a line of dialogue back to the scene’s inspiration sidebar, then edit and export a reader draft.</p>
+      <p class="case-lead">Aetherloom is a local Windows app for novelists and worldbuilders. Several stories can share one world archive. While drafting a scene, writers can check a source, try different outcomes and bring a line of dialogue back to the chapter. They choose which details to share with readers when they export.</p>
       <dl class="deep-meta">
         <div><dt>Project type</dt><dd>Fiction and worldbuilding workspace</dd></div>
-        <div><dt>Public status</dt><dd>0.7.1 · Source preview</dd></div>
+        <div><dt>Public status</dt><dd>0.7.1 · Runs from source</dd></div>
         <div><dt>Role</dt><dd>Project author</dd></div>
         <div><dt>Core stack</dt><dd>Electron · FastAPI · SQLite</dd></div>
       </dl>
       <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aetherloom/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source and setup <span aria-hidden="true">↗</span></a><a class="action" href="#capabilities">Core capabilities <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="case-figure deep-cover">
-      <a href="/assets/images/aetherloom-library-entrance.webp">
-        <img src="/assets/images/aetherloom-library-entrance.webp" width="785" height="217" alt="The World Library entrance and its cover browser with an illustrated bridge" fetchpriority="high" decoding="async">
-      </a>
-      <figcaption>The World Library is the entrance to the writing workspace</figcaption>
+      <a href="/assets/images/aetherloom-home-20261212.webp"><img src="/assets/images/aetherloom-home-20261212.webp" width="1440" height="900" alt="The Fog Street Archives home page with a cover, works and recently edited records" fetchpriority="high" decoding="async"></a>
+      <figcaption>Fog Street Archives · Works and reference material in a sample world</figcaption>
     </figure>
   </header>
 
   <div class="guide-layout">
-    <nav class="guide-directory" aria-label="On this page">
+    <nav id="page-directory" class="guide-directory" tabindex="-1" aria-label="On this page">
       <p aria-hidden="true">On this page</p>
       <ul>
         <li><a href="#overview" data-section-link="overview">Overview</a></li>
@@ -67,12 +66,12 @@
     <div id="product" class="guide-content">
       <section id="discovery" class="guide-section" tabindex="-1">
         <h2>Design rationale</h2>
-        <p>A character can appear in a novel and a companion story, each revealing the same past event at a different point. That led to a world that can exist before a manuscript and support several works. Importing, writing, cataloguing and rule-based rehearsal run locally. A model service is optional when an author wants a character to propose an action.</p>
-        <p>Three writing workflows informed how Aetherloom organizes world entries, links them to passages and distinguishes characters who share a name.</p>
+        <p>Suppose readers see a flood in chapter one. By chapter three the stone bridge has collapsed, but a courier hears the news in chapter five. Would he still take the road to the bridge in chapter four? Would an appendix for early readers give the collapse away?</p>
+        <p>To answer those questions, I wanted writers to be able to trace a passage back to its sources. Three tools informed the design.</p>
         <dl class="guide-facts">
-          <div><dt>World Anvil</dt><dd>Its writer workflow separates world entries, plot planning and manuscripts. Aetherloom lets authors organize drafts and outlines before deciding which facts belong in the archive.</dd></div>
-          <div><dt>Campfire</dt><dd>Links from manuscript terms to world material informed Aetherloom’s passage references. An author can look up the source of a character or place while editing in the same workspace.</dd></div>
-          <div><dt>Obsidian</dt><dd>The distinction between explicit backlinks and unlinked mentions informed the use of stable object IDs and explicit selections. A reference retains its version and avoids silently binding a passage to a namesake.</dd></div>
+          <div><dt>World Anvil</dt><dd>Its approach to organizing world entries, plots and manuscripts inspired separate places for confirmed facts, outlines and drafts.</dd></div>
+          <div><dt>Campfire</dt><dd>Its manuscript links inspired a way to look up a character or place directly from a passage.</dd></div>
+          <div><dt>Obsidian</dt><dd>Its backlinks inspired explicit links between a passage and a particular record. Each link keeps the source version, even when two characters share a name.</dd></div>
         </dl>
         <ul class="deep-links">
           <li><a href="https://www.worldanvil.com/learn/workflows/writer-workflow">World Anvil</a></li>
@@ -86,15 +85,15 @@
         <figure class="path-diagram">
           <figcaption>The writing path within a world</figcaption>
           <ol class="deep-flow">
-            <li><strong>World Library → Archive and Works</strong>Choose a world to open its shared characters, places and events. Each work has its own volumes, chapters, scenes, originals and citations.</li>
-            <li><strong>Manuscript or world → Simulation</strong>The author chooses a background, opening and what each character knows. The chosen versions become the premise of a separate worldline.</li>
-            <li><strong>Committed passage → Inspiration → Export</strong>A selected message returns to the inspiration library. The scene sidebar links back to its step. The author decides what enters the manuscript and what ships to readers.</li>
+            <li><strong>World Library → Archive and Works</strong>Characters, places and events belong to the world. Each work has its own chapters, scenes, originals and references.</li>
+            <li><strong>Passage → Simulation</strong>Choose the opening and what each character knows. A separate worldline keeps a copy of the starting source versions.</li>
+            <li><strong>Inspiration → Revision → Export</strong>Save a line of dialogue, revise the chapter and choose reference material for the point readers have reached.</li>
           </ol>
         </figure>
         <dl class="guide-facts">
-          <div><dt>World chronology</dt><dd>The timeline orders events as they happen in the world. An event card can record when a harbor changed hands.</dd></div>
-          <div><dt>Narrative order</dt><dd>One novel might hint at the change of hands and reveal it several chapters later. A companion story can open with the same event. Both reference one event while choosing when readers learn about it.</dd></div>
-          <div><dt>Simulation steps</dt><dd>Each line records speech, actions and rulings in commit order. Tracing a quotation takes you to a step on that particular line and to the source version frozen at its opening.</dd></div>
+          <div><dt>World facts</dt><dd>Can anyone cross? The archive records when the bridge fell. The scene check shows which facts apply before or after that event.</dd></div>
+          <div><dt>Character knowledge</dt><dd>Does the courier know? His simulation history distinguishes what he heard, what he witnessed and what he concluded before setting out.</dd></div>
+          <div><dt>Reader knowledge</dt><dd>By the end of chapter four, readers may only have seen the flood. The manuscript lists marked passages in reading order. Only explicit reveals and payoffs count as disclosed.</dd></div>
         </dl>
       </section>
 
@@ -117,49 +116,49 @@
           </ol>
         </figure>
         <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194/frontend/electron" target="_blank" rel="noopener noreferrer">Electron desktop source <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime source <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">World Archive source <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/electron" target="_blank" rel="noopener noreferrer">Electron desktop source <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime source <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">World Archive source <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 
       <section id="capabilities" class="guide-section" tabindex="-1">
         <h2 id="product-title">Core capabilities</h2>
-        <p>The World Library, World Archive, and Works organize material. Simulation and Inspiration keep explorations with their sources, and Export packages selected manuscripts and world material.</p>
+        <p>The courier’s departure illustrates how writers can check a source, try out a scene and prepare a draft for readers.</p>
         <ul class="deep-links deep-capability-links">
           <li><a href="#world-library">World Library and covers</a></li>
           <li><a href="#world-archive">World Archive, maps and timeline</a></li>
-          <li><a href="#works">Manuscripts and sources</a></li>
-          <li><a href="#simulation">Text simulation</a></li>
+          <li><a href="#works">Scene lookup and checks</a></li>
+          <li><a href="#simulation">Character memory and branches</a></li>
           <li><a href="#inspirations">Inspiration Library</a></li>
-          <li><a href="#export">Export and recovery</a></li>
+          <li><a href="#export">Reader drafts and exports</a></li>
         </ul>
         <section id="world-library" class="guide-section deep-capability" tabindex="-1">
           <h3>World Library and covers</h3>
-          <p>A world can hold its own people, places, history, and rules, along with multiple works. Works in the same world can reference the shared material.</p>
+          <p>Covers and favorite categories help authors return to the world they are writing in.</p>
           <dl class="guide-facts">
             <div>
               <dt>Create and find worlds</dt>
-              <dd>Open the World Library to create a world or search by name or description. Switch between active and archived worlds, then select a card to open it.</dd>
+              <dd>Create a world or search by name or description. Filter the library to active or archived worlds.</dd>
             </div>
             <div>
               <dt>Browse covers</dt>
-              <dd>Use the previous and next buttons or drag a cover sideways. The Left and Right arrow keys also work when the cover browser has focus. Select Open beneath the cover to enter the world.</dd>
+              <dd>Drag a cover or focus the browser and use the arrow keys. Select Open to enter that world.</dd>
             </div>
             <div>
               <dt>World home and cover</dt>
-              <dd>Arrange frequently used categories on the world home and change the cover in Edit World Details. The library and the world home share the same cover. Worlds without one use a light card background.</dd>
+              <dd>Change the cover in the world settings to update both the library and the world home.</dd>
             </div>
           </dl>
         </section>
 
         <section id="world-archive" class="guide-section deep-capability" tabindex="-1">
           <h3 id="problem">World Archive, maps and timeline</h3>
-          <p>The World Archive holds the author’s confirmed setting details and opens to the character list. Use the Category dropdown to switch to world objects, canon facts, canon events, relationship states, maps, relationship graphs, or the timeline.</p>
+          <p>The World Archive opens on a gallery of characters. Writers can trace a fact to its source or explore maps, relationships and the timeline.</p>
           <dl class="guide-facts">
             <div>
               <dt>Cards and categories</dt>
-              <dd>Filter cards by name, alias, category or status. Returning from a card restores the search and puts focus back on that card. A character can appear in several categories, all pointing to the same record.</dd>
+              <dd>Search by name or alias, filter by category or status, check duplicate names and choose which fields appear on a card. One card can appear in several categories.</dd>
             </div>
             <div id="evidence">
               <dt>Canon and sources</dt>
@@ -176,75 +175,87 @@
           </dl>
           <div class="guide-gallery">
             <figure class="case-figure">
-              <a href="/assets/images/aetherloom-archive-toolbar.webp"><img src="/assets/images/aetherloom-archive-toolbar.webp" width="805" height="603" loading="lazy" decoding="async" alt="Character cards below the archive toolbar, with keyword, category and status filters"></a>
-              <figcaption>Browse character cards by category and keyword</figcaption>
+              <a href="/assets/images/aetherloom-archive-20261212.webp"><img src="/assets/images/aetherloom-archive-20261212.webp" width="1440" height="900" alt="Character cards in the world archive with a preview of Eve on the right" loading="lazy" decoding="async"></a>
+              <figcaption>Character archive · Distinguish namesakes by ID and alias</figcaption>
             </figure>
             <figure class="case-figure">
-              <a href="/assets/images/aetherloom-story-years.webp"><img src="/assets/images/aetherloom-story-years.webp" width="682" height="325" loading="lazy" decoding="async" alt="The world timeline places a changing of the guard at White Harbor on the story-year scale"></a>
-              <figcaption>Locate events by year within the world</figcaption>
+              <a href="/assets/images/aetherloom-world-20261212.webp"><img src="/assets/images/aetherloom-world-20261212.webp" width="1440" height="900" alt="The scene check lists characters, places, relationships and recent events at a point in story time" loading="lazy" decoding="async"></a>
+              <figcaption>Scene check · Facts in effect at this point in the story</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="works" class="guide-section deep-capability" tabindex="-1">
-          <h3>Manuscripts and sources</h3>
+          <h3>Scene lookup and checks</h3>
           <div class="guide-split">
             <div>
-              <p>A work has its own tree for manuscript chapters, outlines, plot threads, and drafts. The writing pane can open sources, connections, story context, and inspiration alongside the text.</p>
+              <p>Organize the manuscript and outline by volume, chapter and scene. Imports retain the original TXT, Markdown, DOCX or PDF file. Moving unassigned material into a work preserves its versions and references.</p>
               <dl class="guide-facts">
                 <div>
-                  <dt>Works and structure</dt>
-                  <dd>Create several works in a single world and arrange each one into volumes, chapters, and scenes. Open an item in the tree to read or edit it.</dd>
+                  <dt>Look up a passage</dt>
+                  <dd>Select “stone bridge” and press <code>Ctrl+K</code> to open the scene lookup. Follow a backlink on the location card to the original passage, then return to the sentence you were editing.</dd>
                 </div>
                 <div>
-                  <dt>Imports and versions</dt>
-                  <dd>Import TXT, Markdown, DOCX, or PDF and keep the downloadable original. Use Unassigned for material that has yet to find a place in a work. Moving it into a work preserves its history, original file, and existing references.</dd>
+                  <dt>Check the scene</dt>
+                  <dd>Pick a year or look just before or after an event to check people, places and relationships. This leaves the scene date and the reader’s place in the story unchanged.</dd>
                 </div>
                 <div>
-                  <dt>Manuscript illustrations</dt>
-                  <dd>Place the cursor in a body paragraph or heading and choose Insert Local Image from the manuscript actions menu. Images can be PNG, JPEG, or WebP up to 4 MB each. Once saved, the illustration can be opened with that manuscript version.</dd>
+                  <dt>Reveals and continuity</dt>
+                  <dd>Review clues and reveals through this scene. If the app flags a location, age or overlapping dates, trace the issue to the source or record why an omission or misdirection is intentional.</dd>
                 </div>
                 <div>
-                  <dt>Setups and reveals</dt>
-                  <dd>Mark passages that mention, foreshadow, reveal, or recall an event. The event card records when it happened in the world. Each work records where readers learn about it and which passages resolve its plot threads.</dd>
+                  <dt>Notes, revisions and illustrations</dt>
+                  <dd>Add inline notes and preview matches across chapters before replacing text. If versions still match, undo the last replacement. PNG, JPEG and WebP illustrations stay with the manuscript version.</dd>
                 </div>
               </dl>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-guide-manuscript.webp"><img src="/assets/images/aetherloom-guide-manuscript.webp" width="820" height="640" loading="lazy" decoding="async" alt="The editor shows an example illustration inserted between two sentences in a sample manuscript"></a>
-              <figcaption>An illustration saved with its manuscript version</figcaption>
-            </figure>
+            <div class="capture-stack">
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-writing-20261212.webp"><img src="/assets/images/aetherloom-writing-20261212.webp" width="1440" height="900" alt="The writing workspace with the outline on the left, manuscript in the centre and references on the right" loading="lazy" decoding="async"></a>
+                <figcaption>Writing workspace · Outline, draft and references</figcaption>
+              </figure>
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-checks-20261212.webp"><img src="/assets/images/aetherloom-checks-20261212.webp" width="1280" height="720" alt="A consistency check compares records of a character’s location and age with their sources" loading="lazy" decoding="async"></a>
+                <figcaption>Consistency check · Compare both records and their sources</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
         <section id="simulation" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="experience">Text simulation</h3>
+          <h3 id="experience">Character memory and branches</h3>
           <div class="guide-split">
             <div>
-              <p>Simulation holds independent text-based worldlines. Start from a world’s home or a manuscript scene. The default mode follows rules, and a model service can be configured separately.</p>
+              <p>Select the passage where the courier sets out and start a simulation. Its events stay on a separate worldline. The author decides what becomes canon.</p>
               <dl class="guide-facts">
                 <div>
-                  <dt>Setup and frozen sources</dt>
-                  <dd>Choose the background, cast, locations, opening situation, and rules. You can also write a sample line of dialogue for each character. Saving a starting point keeps the selected source versions available from that worldline.</dd>
+                  <dt>Check the opening</dt>
+                  <dd>Set each character’s location, goals, voice and knowledge. Preview what each will see before saving the starting point and its source versions.</dd>
                 </div>
                 <div>
-                  <dt>Character knowledge</dt>
-                  <dd>Review where each character starts and what material they will receive. Public dialogue, private messages, and directed messages keep their actual recipients. Switch perspectives or use spoiler protection to cover confidential material while reading.</dd>
+                  <dt>Actions and rulings</dt>
+                  <dd>Play the courier yourself or let rules or an optional model suggest actions. The simulation checks routes before a move and verifies presence and ownership before a handover.</dd>
                 </div>
                 <div>
-                  <dt>Running and intervening</dt>
-                  <dd>Run continuously, advance in segments, or pause. The author can add a scene event, send a message to a specific character, or propose an attempted action. The chat distinguishes dialogue, author interventions, actions, and rulings.</dd>
+                  <dt>Trace memories and relationships</dt>
+                  <dd>Check who told the courier what. Separate firsthand experience from hearsay and follow a belief or relationship back to the step that shaped it. Spoiler protection hides private and directed messages.</dd>
                 </div>
                 <div id="decisions">
-                  <dt id="challenges" tabindex="-1">Replay, branch, and reopen</dt>
-                  <dd>After a rewrite, the original worldline still cites the manuscript it started with. Open a new line on the revised sources to rehearse the change, selecting the passage again if its wording has changed. You can also fork from a committed step and compare what happened on each line at a time you choose.</dd>
+                  <dt id="challenges" tabindex="-1">Compare branches and restart</dt>
+                  <dd>Branch just before departure and warn the courier on one branch. Compare his location, plans and beliefs across the two lines. After a rewrite, restart with the revised text while retaining the original line and its sources.</dd>
                 </div>
               </dl>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-worldline-chat.webp"><img src="/assets/images/aetherloom-worldline-chat.webp" width="693" height="515" loading="lazy" decoding="async" alt="The chat shows private recipients, recorded dialogue and controls to fork, reopen and compare lines"></a>
-              <figcaption>Revisit a committed message or branch from the current step</figcaption>
-            </figure>
+            <div class="capture-stack">
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-scene-20261212.webp"><img src="/assets/images/aetherloom-scene-20261212.webp" width="1440" height="900" alt="The simulation view with world log, character dialogue and inspector" loading="lazy" decoding="async"></a>
+                <figcaption>Simulation · Character dialogue alongside the world log</figcaption>
+              </figure>
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-difference-20261212.webp"><img src="/assets/images/aetherloom-difference-20261212.webp" width="1440" height="900" alt="The worldline comparison shows the first point where the branches diverge" loading="lazy" decoding="async"></a>
+                <figcaption>Worldline comparison · The first divergence</figcaption>
+              </figure>
+            </div>
           </div>
 
         </section>
@@ -253,89 +264,91 @@
           <h3>Inspiration Library</h3>
           <div class="guide-split">
             <div>
-              <p>Record ideas by hand or save material from committed simulation steps. The Inspiration Library and the writing sidebar both provide access.</p>
+              <p>Keep useful excerpts alongside notes, clues and annotations in the chapter that prompted the simulation.</p>
               <dl class="guide-facts">
                 <div>
                   <dt>Capture and assign</dt>
-                  <dd>Create a note in the library or use a line’s source view in Simulation to save it as inspiration. An excerpt can go directly into the scene that launched the simulation and can be assigned elsewhere later.</dd>
+                  <dd>Save a line of dialogue as inspiration, assign it to one or more scenes and open it in the manuscript sidebar.</dd>
                 </div>
                 <div>
                   <dt>Sources and adoption</dt>
-                  <dd>An excerpt keeps the original worldline, step, wording, and frozen sources. Link the idea to a passage that uses it to make the connection retrievable from either side.</dd>
+                  <dd>After revising a passage, link it to the excerpt and confirm its use. The passage now leads back to the worldline, step, dialogue and source versions.</dd>
                 </div>
                 <div>
                   <dt>Legacy review and proposals</dt>
-                  <dd>Use the library’s history entries to read older candidates, their frozen sources, and the decisions made at the time. The author maintains canon in the World Archive.</dd>
+                  <dd>The history view preserves earlier proposals, original text and decisions for read-only reference.</dd>
                 </div>
               </dl>
             </div>
             <figure class="case-figure">
-              <a href="/assets/images/aetherloom-guide-inspiration.webp"><img src="/assets/images/aetherloom-guide-inspiration.webp" width="806" height="604" loading="lazy" decoding="async" alt="The writing sidebar shows scene inspiration, manuscript adoption, and the simulation source"></a>
-              <figcaption>The scene sidebar shows inspiration and its sources</figcaption>
+              <a href="/assets/images/aetherloom-board-20261212.webp"><img src="/assets/images/aetherloom-board-20261212.webp" width="1280" height="720" alt="The inspiration board groups ideas, open plot threads and resolved threads in three columns" loading="lazy" decoding="async"></a>
+              <figcaption>Inspiration board · Track which plot threads still need a payoff</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="export" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="verification" tabindex="-1">Export and recovery</h3>
+          <h3 id="verification" tabindex="-1">Reader drafts and exports</h3>
           <div class="guide-split">
             <div>
-              <p>Choose Export Work on a work page or Export World from a world’s home. Select items and formats from the tree, then review the preview.</p>
+              <p>If the sample ends at chapter four and mentions only rising water, can the appendix say the bridge has collapsed? The answer depends on both the story date and the passages readers have seen.</p>
               <dl class="guide-facts">
                 <div>
-                  <dt>Reader draft</dt>
-                  <dd>Select trial-reading material by volume, chapter, or scene. Saved illustrations are listed in the export preview and travel with the manuscript. You can opt to include character cards, which are exported in full.</dd>
+                  <dt>Choose chapters and titles</dt>
+                  <dd>In the reader draft, select everything up to a chapter or pick individual sections. Headings use numbers unless you supply public titles. Illustrations come from the selected manuscript versions.</dd>
                 </div>
                 <div>
-                  <dt>Works and world material</dt>
-                  <dd>Choose manuscript, setting, and map folders as needed. A world export can also include selected inspiration, simulation records, historical versions, and imported originals.</dd>
+                  <dt>Approve individual fields</dt>
+                  <dd>Use the final section’s year or choose a year or a point before or after an event. Only fields valid then are eligible. A marked reveal or payoff in the sample must contain both the linked name and the full value. Changing the selection or date clears field choices.</dd>
                 </div>
                 <div>
-                  <dt>File formats</dt>
-                  <dd>Available formats include HTML, Markdown, Word and PDF. An HTML reader draft links to the images bundled alongside it. Move or share the whole exported folder and the illustrations still open with the chapter offline.</dd>
+                  <dt>Review the files</dt>
+                  <dd>A hint about flooding alone leaves the collapse out of the appendix. Check the prose, titles and pictures for spoilers. Share the entire HTML folder so readers can view the illustrations offline.</dd>
                 </div>
               </dl>
             </div>
-            <figure class="case-figure guide-reader-preview">
-              <a href="/assets/images/aetherloom-guide-reader-draft.webp"><img src="/assets/images/aetherloom-guide-reader-draft.webp" width="820" height="640" loading="lazy" decoding="async" alt="A browser shows an exported HTML scene with the illustration between two lines of sample text"></a>
-              <figcaption>An exported HTML reader draft with its inline illustration</figcaption>
+            <figure class="case-figure">
+              <a href="/assets/images/aetherloom-fields-20261212.webp"><img src="/assets/images/aetherloom-fields-20261212.webp" width="1280" height="720" alt="The reader draft export panel with individual character fields selected for inclusion" loading="lazy" decoding="async"></a>
+              <figcaption>Reader draft · Choose which details to share</figcaption>
             </figure>
           </div>
-          <p>Restoration brings the backed-up database and original files into a new directory. From the restored workspace, an author can reopen a manuscript, download its original and trace inspiration to its simulation step.</p>
+          <p>For collaborators, a full work or world export can include unpublished material such as maps, prior versions and originals. Restoring the workspace requires a separate backup.</p>
         </section>
       </section>
 
       <section id="iteration" class="guide-section" tabindex="-1">
         <h2 id="development" tabindex="-1">Public releases</h2>
-        <p id="local-development" tabindex="-1">The public 0.7.1 source includes the world archive, manuscripts, text simulation, inspiration library and reader exports. Earlier review records and academy worldlines remain available in the read-only history view.</p>
+        <p id="local-development" tabindex="-1">On 12 December 2026, the desktop and Python packages on <code>main</code> both reported 0.7.1. This snapshot includes scene checks, character memory, branch comparisons and field selection for reader drafts. Earlier reviews and academy worldlines remain available as read-only history.</p>
         <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194">Public 0.7.1 source</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2">12 Dec · 0.7.1 source snapshot</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/commit/ed99911aa52bc85061317ae63b249ab6eb430194">1 Dec · Reader draft illustrations</a></li>
           <li><a href="https://github.com/Lelov093/Aetherloom/commit/b6117ce290d7d4926601f5b6b1dca6f2356311fe">Read-only history change</a></li>
         </ul>
       </section>
 
       <section id="technical" class="guide-section deep-resources" tabindex="-1">
         <h2>Running Aetherloom and public resources</h2>
-        <p>Electron hosts the desktop app. The interface uses React and TypeScript, with Tiptap for manuscript editing.</p>
+        <p>Writing, imports, rule-based simulation and export run locally without an API key. The first installation needs an internet connection.</p>
         <dl class="guide-facts">
           <div id="technical-1">
-            <dt>Data and originals</dt>
-            <dd>The Python service manages works, canon, source versions, and simulation records. SQLite stores workspace data and images. Imported document originals are kept in the workspace as well.</dd>
+            <dt>Start and quit</dt>
+            <dd>On Windows, install Node.js 22.12 or later and uv. Run <code>Start.cmd</code> to launch. Closing the window sends the app to the tray, where simulations can continue. Use the tray’s save-and-exit command or <code>Stop.cmd</code> to quit the app.</dd>
           </div>
           <div id="technical-2">
-            <dt>Simulation runtime</dt>
-            <dd>The text runtime commits steps against the frozen starting point and applicable rules. Committed steps support replay and branching. A configured model service receives the context needed for the current simulation.</dd>
+            <dt>Optional model and limits</dt>
+            <dd>Authors first confirm spending and call limits. Model scheduling sends character profiles, observations, received messages, authorized private material and action rules to Alibaba Cloud Model Studio in Beijing. The original line, branches and restarts share both limits. Reaching either stops model calls. The provider determines actual charges.</dd>
           </div>
           <div id="technical-3">
-            <dt>Setup and backups</dt>
-            <dd>Running from source on Windows requires Node.js 22.12 or later and uv. Open the workspace with <code>Start.cmd</code> and use the tray’s save-and-exit action or <code>Stop.cmd</code> to quit. Backups and restores include the database and imported resources.</dd>
+            <dt>Workspace backup</dt>
+            <dd>Save drafts to the manuscript and quit first. The backup includes the database and confirmed import originals. It excludes desktop preferences, local drafts, <code>.env</code> and the separate model ledger. Keep the ledger secure as it contains sensitive requests and receipts.</dd>
           </div>
         </dl>
-        <p>The default workspace is <code>.data/workspace/</code>. Quit before backing up the database and its <code>imports/</code> originals. Restore to a fresh directory and open it with <code>AETHERLOOM_DB</code>. Rule-based simulation uses the defaults. Model-assisted runs also require a configured service, model and separate usage ledger.</p>
+        <p>The default workspace is <code>.data/workspace/</code>. Restore to a new directory and point <code>AETHERLOOM_DB</code> to the restored database file. Moving the workspace preserves usage limits. The old ledger stays tied to its original path.</p>
         <ul class="deep-links">
           <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md">Public README</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#windows-源码运行">Windows setup</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#可选模型服务">Optional model configuration</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#快速开始">Windows setup</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#模型配置">Optional model configuration</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#数据与工作区">Data and workspace</a></li>
           <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#备份与恢复工作区">Backup and restore</a></li>
         </ul>
       </section>

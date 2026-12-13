@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Selected Works | Lelov</title>
@@ -13,12 +14,12 @@
   <meta property="og:title" content="Selected Works | Lelov">
   <meta property="og:description" content="Selected work in agent engineering, AI products, algorithm research, and visual creation.">
   <meta property="og:url" content="https://lelov093.github.io/projects/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-galaxy.webp">
-  <meta property="og:image:alt" content="The Conscious Ocean in Aevora, showing a constellation of linked memory nodes">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-recall-replay.webp">
+  <meta property="og:image:alt" content="Aevora’s Cognitive Space showing linked memories, the inspector and the replay timeline">
   <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=20261208-copy">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=20261213-captures">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
 </head>
 <body class="page-projects works-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -51,19 +52,20 @@
         <div class="feature-heading">
           <p class="works-status">Source preview</p>
           <h3 id="aevora-title">Aevora</h3>
-          <p class="feature-subtitle">A desktop personal AI for ongoing conversations</p>
+          <p class="feature-subtitle">A desktop AI companion for ongoing conversations and projects</p>
         </div>
         <figure class="feature-visual">
           <a class="feature-image feature-image-aevora" href="/projects/aevora/" aria-label="Aevora · Project Deep Dive">
-            <img src="/assets/images/aevora-galaxy.webp" width="1172" height="1023" alt="The Conscious Ocean in Aevora, showing a constellation of linked memory nodes" fetchpriority="high" decoding="async">
+            <img src="/assets/images/aevora-cloud-whale.webp" width="504" height="1248" alt="The Cloud Whale Route sidebar with a flying whale and a floating island with a lighthouse" fetchpriority="high" decoding="async">
+            <img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" alt="Aevora’s Cognitive Space showing linked memories, the inspector and the replay timeline" fetchpriority="high" decoding="async">
           </a>
-          <figcaption>Conscious Ocean · memory and conversation graph</figcaption>
+          <figcaption>Cloud Whale Route sidebar and Cognitive Space replay, shown side by side</figcaption>
         </figure>
         <div class="feature-summary">
-          <p>Aevora brings text chat, live voice, and a desktop companion into one app. Set the companion’s persona and pick up topics from earlier conversations.</p>
+          <p>Resume yesterday’s task from the activity feed, check the materials and delegate the next step. In Cognitive Space, trace a reply back to the memories that informed it.</p>
           <dl class="feature-facts">
             <div><dt>Role</dt><dd>Project author</dd></div>
-            <div><dt>Capabilities</dt><dd>Personas, memory, context tracing, tools, and voice</dd></div>
+            <div><dt>Capabilities</dt><dd>Long-term memory, request tracing, resumable goals, method trials</dd></div>
           </dl>
           <div class="project-tags"><span>Electron</span><span>TypeScript</span><span>Cordis</span></div>
           <div class="project-actions"><a class="action action-primary" href="/projects/aevora/">Project Deep Dive <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
@@ -73,35 +75,46 @@
         <div class="feature-heading">
           <p class="works-status">0.7.1 · Source preview</p>
           <h3 id="aetherloom-title">Aetherloom</h3>
-          <p class="feature-subtitle">A desktop workspace for fiction and worldbuilding</p>
+          <p class="feature-subtitle">A writing studio for fiction, worldbuilding and character simulation</p>
         </div>
         <figure class="feature-visual">
           <a class="feature-image" href="/projects/aetherloom/" aria-label="Aetherloom · Project Deep Dive">
-            <img src="/assets/images/aetherloom-world-library-20261129.webp" width="1426" height="904" alt="Aetherloom’s startup World Library with world covers, search, and the Create World button" loading="lazy" decoding="async">
+            <img src="/assets/images/aetherloom-library-20261212.webp" width="1440" height="900" alt="The Aetherloom World Library with a panoramic cover and a row of world cards" loading="lazy" decoding="async">
           </a>
-          <figcaption>World Library · startup view with a sample world</figcaption>
+          <figcaption>World Library · Fog Street Archives and other sample worlds</figcaption>
         </figure>
         <div class="feature-summary">
-          <p>Write fiction and organize characters, places, and timelines in one workspace. Try out different versions of a scene and save useful moments as writing inspiration.</p>
+          <p>Check what happened, what each character knows and what readers have learned so far. Play out two branches of a scene and bring a line of dialogue back to the chapter.</p>
           <dl class="feature-facts">
             <div><dt>Role</dt><dd>Project author</dd></div>
-            <div><dt>Capabilities</dt><dd>World archive, manuscripts, simulation, and inspiration</dd></div>
+            <div><dt>Capabilities</dt><dd>Scene continuity, character memory, branch comparison, reader drafts</dd></div>
           </dl>
           <div class="project-tags"><span>Electron</span><span>FastAPI</span><span>SQLite</span></div>
           <div class="project-actions"><a class="action action-primary" href="/projects/aetherloom/">Project Deep Dive <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aetherloom" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
-        <article class="works-small-project" aria-labelledby="magic-sandbox-title">
-          <a href="/projects/magic-sandbox/" aria-label="Magic Sandbox · Explore gameplay">
-            <img src="/assets/magic-sandbox/main-menu.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Magic Sandbox main menu overlooking a snowy courtyard">
+      <article class="featured-project" aria-labelledby="magic-sandbox-title">
+        <div class="feature-heading">
+          <p class="works-status">PC · 0.2 in development</p>
+          <h3 id="magic-sandbox-title">Spellwork Sandbox</h3>
+          <p class="feature-subtitle">A first-person 3D sandbox for spellcraft</p>
+        </div>
+        <figure class="feature-visual">
+          <a class="feature-image feature-image-magic" href="/projects/magic-sandbox/" aria-label="Spellwork Sandbox · Explore gameplay">
+            <img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" alt="A wand in the foreground and a patch of ice solid enough to stand on in the workshop basin" loading="lazy" decoding="async">
           </a>
-          <div>
-            <p class="works-status">PC · demo 0.1</p>
-            <h3 id="magic-sandbox-title">Magic Sandbox</h3>
-            <p>A first-person 3D sandbox for assembling spells and testing how materials respond to heat, freezing, and force.</p>
-            <div class="project-actions"><a class="action action-primary" href="/projects/magic-sandbox/">Explore gameplay <span aria-hidden="true">→</span></a></div>
-          </div>
-        </article>
+          <figcaption>Spellwork Sandbox · Freezing water in the workshop basin</figcaption>
+        </figure>
+        <div class="feature-summary">
+          <p>A single-player game where spellcraft meets simulated physics. Spells interact with the materials around them, leaving lasting changes in the world.</p>
+          <dl class="feature-facts">
+            <div><dt>Role</dt><dd>Project author</dd></div>
+            <div><dt>Capabilities</dt><dd>Spell design, material interactions, physics, persistent world state</dd></div>
+          </dl>
+          <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
+          <div class="project-actions"><a class="action action-primary" href="/projects/magic-sandbox/">Explore gameplay <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
       </section>
 
       <section id="algorithm-projects" class="works-section" tabindex="-1" aria-labelledby="algorithm-projects-title">

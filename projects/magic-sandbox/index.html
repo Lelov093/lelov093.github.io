@@ -3,22 +3,23 @@
 <head>
   <meta name="theme-color" content="#faf9f6">
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Magic Sandbox is a first-person 3D game about building and refining spells. Players can experiment with heat, ice, and force to see how materials respond. Each training course introduces new ways to cast, leaving players free to find their own solutions.">
-  <title>Magic Sandbox | Lelov</title>
+  <meta name="description" content="Spellwork Sandbox is a single-player, first-person 3D game about inventing magic. Its physics simulation connects spellcraft to the properties of materials and the environment. Changes to the world persist between visits.">
+  <title>Spellwork Sandbox | Lelov</title>
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/magic-sandbox.css?v=20261207-layout">
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/magic-sandbox.css?v=20261213-valley">
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
   <link rel="canonical" href="https://lelov093.github.io/projects/magic-sandbox/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/magic-sandbox/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/magic-sandbox/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Magic Sandbox | Lelov">
-  <meta property="og:description" content="Magic Sandbox is a first-person 3D game about building and refining spells. Players can experiment with heat, ice, and force to see how materials respond. Each training course introduces new ways to cast, leaving players free to find their own solutions.">
+  <meta property="og:title" content="Spellwork Sandbox | Lelov">
+  <meta property="og:description" content="Spellwork Sandbox is a single-player, first-person 3D game about inventing magic. Its physics simulation connects spellcraft to the properties of materials and the environment. Changes to the world persist between visits.">
   <meta property="og:url" content="https://lelov093.github.io/projects/magic-sandbox/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/magic-sandbox/main-menu.webp">
-  <meta property="og:image:alt" content="Magic Sandbox main menu overlooking a snowy courtyard">
+  <meta property="og:image" content="https://lelov093.github.io/assets/magic-sandbox/workshop-ice.webp">
+  <meta property="og:image:alt" content="A wand points at a sheet of blue ice in the workshop basin beside a temperature reading">
 </head>
 <body class="project-detail">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,232 +27,118 @@
 <div class="site-shell">
 <header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/projects/magic-sandbox/" lang="en" aria-current="page">EN</a><a href="/zh/projects/magic-sandbox/" lang="zh-CN">中文</a></div></nav></div></header>
 <main id="main-content" class="content case-main" tabindex="-1">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Personal Work</a><span aria-hidden="true">/</span><span aria-current="page">Magic Sandbox</span></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Personal Work</a><span aria-hidden="true">/</span><span aria-current="page">Spellwork Sandbox</span></nav>
   <header class="case-heading magic-hero">
     <div>
-      <h1>Magic Sandbox</h1>
-      <p class="project-subtitle">First-person PC sandbox · demo 0.1</p>
-      <p class="case-lead">Magic Sandbox is a first-person 3D game about building and refining spells. Players can experiment with heat, ice, and force to see how materials respond. Each training course introduces new ways to cast, leaving players free to find their own solutions.</p>
-      <div class="project-tags"><span>Three.js</span><span>Rapier</span><span>Spellcraft</span></div>
+      <h1>Spellwork Sandbox</h1>
+      <p class="project-subtitle">First-person 3D sandbox · Windows · 0.2 in development</p>
+      <p class="case-lead">Spellwork Sandbox is a single-player, first-person 3D game about inventing magic. Its physics simulation connects spellcraft to the properties of materials and the environment. Changes to the world persist between visits.</p>
+      <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
+      <a class="magic-jump" href="#start">View development screenshots <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="case-figure">
-      <img src="/assets/magic-sandbox/main-menu.webp" width="1280" height="720" fetchpriority="high" decoding="async" alt="The main menu lists the demo, study topic selection, and fire training in front of the snowy courtyard">
-      <figcaption>Game main menu</figcaption>
+      <a href="/assets/magic-sandbox/workshop-ice.webp"><img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="A wand points at a sheet of blue ice in the workshop basin beside a temperature reading"></a>
+      <figcaption>First ice in the workshop basin at −12 °C</figcaption>
     </figure>
   </header>
 
   <div class="magic-layout">
-    <nav class="magic-directory" aria-label="On this page">
+    <nav id="page-directory" class="magic-directory" tabindex="-1" aria-label="On this page">
       <p aria-hidden="true">On this page</p>
       <ul>
-        <li><a href="#start" data-section-link="start">Game overview</a></li>
+        <li><a href="#start" data-section-link="start">Into the valley</a></li>
         <li><a href="#spellcraft" data-section-link="spellcraft">Spellcraft</a></li>
-        <li><a href="#training" data-section-link="training">Fire training</a></li>
-        <li><a href="#controls" data-section-link="controls">Controls and saves</a></li>
+        <li><a href="#training" data-section-link="training">Three crossings</a></li>
+        <li><a href="#controls" data-section-link="controls">Trials and saves</a></li>
       </ul>
     </nav>
 
     <div class="magic-article">
       <section id="start" class="magic-section" tabindex="-1">
-        <h2>Game overview</h2>
-        <div class="magic-pair">
+        <h2>From the workshop into the valley</h2>
+        <div id="workshop" class="magic-pair" tabindex="-1">
           <div>
-            <h3>Spellcraft</h3>
-            <p>Build a spell in the notebook, then try it on the canal, a mechanism, or a timber beam. Choose Start Demo in the main menu to begin with the frozen crossing, or Select Study Topic to open an exercise directly.</p>
+            <p>Aim at the basin and press <kbd>I</kbd> to record the temperature. Select the freezing spell and cast with <kbd>E</kbd>. Step onto the ice to test its strength. A thawing spell turns the path back into water.</p>
+            <p>Beyond the north arch, the stone path on the left leads to the water court. The wooden path on the right leads to the repair yard. Open the map with <kbd>M</kbd>, pick a destination and press <kbd>Enter</kbd> to mark the route in gold.</p>
           </div>
-          <div>
-            <h3>Fire training</h3>
-            <p>Choose Fire Training in the main menu to learn fire spells through a series of courtyard tasks. The course can be played from the start or one exercise at a time.</p>
-          </div>
+          <figure class="case-figure">
+            <a href="/assets/magic-sandbox/north-arcade.webp"><img src="/assets/magic-sandbox/north-arcade.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Signs beyond a stone arch point to two paths through the snowy forest"></a>
+            <figcaption>At the north arcade, blue-green flags mark the way west to the water court.</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="spellcraft" class="magic-section" tabindex="-1">
-        <h2>Spellcraft</h2>
-        <div class="magic-topic">
-          <h3>Building a first freezing spell</h3>
-          <p>The left side of the notebook holds the cards you’ve learned. The right side sets their triggers. An orb or an area determines where a spell acts, while operations such as marking a boundary, cooling, or storing heat determine what it does. Cards that share a trigger run in the order shown by the arrows.</p>
-          <ol class="magic-steps">
-            <li><strong>Cool the water manually.</strong> Aim at the water to set the centre and radius, then release to draw the boundary. Press <kbd>E</kbd> once it closes to freeze the water inside.</li>
-            <li><strong>Write the recipe.</strong> Press <kbd>J</kbd> to open the draft. Assign the area to release and cooling to boundary closure. On the next cast, the water freezes as soon as the boundary closes.</li>
-            <li><strong>Equip it and cross.</strong> Test the recipe on fresh water, then equip it in slot 4. One wide sheet or several adjoining patches will carry you to the sample chest on the far bank.</li>
-          </ol>
-          <div class="magic-gallery">
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/recipe.webp"><img src="/assets/magic-sandbox/recipe.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two operation cards and their triggers in the notebook"></a>
-              <figcaption>The freezing recipe in the notebook</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/ice-route.webp"><img src="/assets/magic-sandbox/ice-route.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A blue sheet of ice spans the canal in front of the wand"></a>
-              <figcaption>After a successful cast, cross the ice to collect the sample</figcaption>
-            </figure>
+        <h2>Designing a cooling spell</h2>
+        <div class="magic-pair">
+          <div>
+            <p>Press <kbd>Tab</kbd> and add a cooling step in the custom editor. The spell shown here, Morning Mist, waits 0.65 seconds and removes 37.5 Q of heat within a radius of 0.83 m. The preview shows water cooling from 18 °C to −12 °C.</p>
+            <p>Keep the first version, change the radius and save a second version. Equip them in separate slots to compare how much ice each cast produces in the same pool.</p>
           </div>
-        </div>
-        <div id="experiments" class="magic-topic" tabindex="-1">
-          <h3>Changing the trigger</h3>
-          <p>In the fireball exercise, releasing heat when the orb reaches the target area heats a distant ice target. Moving that same card to the release trigger lets you test a nearby sample with a similar charge. You can make the same kind of comparison with freezing in free construction.</p>
-          <div class="magic-gallery">
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/cool-along.webp"><img src="/assets/magic-sandbox/cool-along.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A strip of ice follows the path of the orb"></a>
-              <figcaption>Cooling in transit leaves a strip of ice</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/cool-arrival.webp"><img src="/assets/magic-sandbox/cool-arrival.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The water freezes in one patch around the orb’s destination"></a>
-              <figcaption>Cooling on arrival freezes the water at the destination</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="magic-topic">
-          <h3>Using objects in a recipe</h3>
-          <div class="magic-pair magic-object-rule">
-            <div>
-              <p>Press <kbd>E</kbd> to identify a copper slider or an ice clasp, then select it in the notebook. Set the slider to release heat into a chosen clasp when it presses down the plate. Change the trigger to lifting the plate to see when the same clasp comes loose.</p>
-              <p>You can also attach the area of effect to the slider. Drag it across the water to leave a trail of ice.</p>
-            </div>
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/plate-rule.webp"><img src="/assets/magic-sandbox/plate-rule.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The notebook shows the slider pressing a plate to release heat into a clasp"></a>
-              <figcaption>The rule specifies the trigger object, timing, action, and affected clasp</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div id="workshop" class="magic-topic" tabindex="-1">
-          <h3>Cutting and building in the workshop</h3>
-          <p>The workshop challenge is to retrieve a sample from a high platform and bring it to the entrance. Players make their own supports from the beams in the room.</p>
-          <ol class="magic-steps">
-            <li><strong>Cut.</strong> Aim to set a quick cutting plane, or draw a line and use the mouse wheel to tilt it. The gold outline shows where the beam will split before you release.</li>
-            <li><strong>Join.</strong> Pull and rotate each offcut independently. A rope joint lets the joined pieces swing, while a lash holds their relative position and angle.</li>
-            <li><strong>Test the support.</strong> Step onto the construction to see if it carries your weight. Undo a connection and rearrange the timber if you need to adjust it.</li>
-          </ol>
-          <div class="magic-gallery">
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/cut-line.webp"><img src="/assets/magic-sandbox/cut-line.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A gold outline shows where the cutting plane crosses the beam"></a>
-              <figcaption>The proposed cut is visible before release</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/timber-support.webp"><img src="/assets/magic-sandbox/timber-support.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A piece cut from the beam remains beside the workshop steps"></a>
-              <figcaption>Offcuts can be moved, joined, and used as supports</figcaption>
-            </figure>
-          </div>
+          <figure class="case-figure">
+            <a href="/assets/magic-sandbox/spell-editor.webp"><img src="/assets/magic-sandbox/spell-editor.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Morning Mist editor with a cooling step, adjustable heat, radius and delay, and a preview"></a>
+            <figcaption>The preview shows material changes. Movement and collisions need a trial in the world.</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="training" class="magic-section" tabindex="-1">
-        <h2>Fire training</h2>
-        <p>The full course starts with Basic Flame. Completing tasks earns points. Press <kbd>J</kbd> to open the notebook and spend them on new spells or upgrades.</p>
-        <a class="magic-jump" href="#fire-spells">See spells and unlock requirements <span aria-hidden="true">↓</span></a>
-        <div class="magic-topic">
-          <h3>Training route</h3>
-          <ol class="magic-steps">
-            <li><strong>Chest and track.</strong> Melt the chest’s two ice clasps, then free the supply cart. Heat the ice link under the cart or melt both ice feet so it can roll past the white line.</li>
-            <li><strong>Beacon and twin-furnace lift.</strong> Light the kindling across the gap to relight the beacon. At the lift, keep both furnace pans hot enough to raise the locking pins and send the cart to the upper level.</li>
-            <li><strong>Ice arch and glacier.</strong> Melt a path through the arch and reach the observatory. Continue working on the glacier you could see from the start. The full course saves the parts you’ve already melted. The final goal is to melt the whole glacier.</li>
-          </ol>
-          <div class="magic-gallery magic-training-gallery">
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/fire-training.webp"><img src="/assets/magic-sandbox/fire-training.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Flames from the wand reach an ice clasp under the chest"></a>
-              <figcaption>The course opens with Basic Flame and a frozen chest</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/magic-sandbox/glacier.webp"><img src="/assets/magic-sandbox/glacier.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The wand casts into a melt mark in the glacier"></a>
-              <figcaption>The final exercise continues on the same glacier</figcaption>
-            </figure>
+        <h2>Three ways across the same canal</h2>
+        <div class="magic-topic magic-pair">
+          <div>
+            <h3>Freeze a path</h3>
+            <p>Freeze a patch near each bank and work towards the middle. Two sheets can look connected while the seam is still too narrow to cross. Check the survey for the narrowest point and cast again there.</p>
+            <p>Stand on the opposite bank for 0.3 seconds to record the crossing. Even if the ice melts later, the journal remembers the trip.</p>
           </div>
+          <figure class="case-figure">
+            <a href="/assets/magic-sandbox/canal-ice.webp"><img src="/assets/magic-sandbox/canal-ice.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Two blue sheets of ice meet in the middle of the canal and form a path to the far bank"></a>
+            <figcaption>After the seam is filled, the survey shows a walkable width of 1.68 m.</figcaption>
+          </figure>
         </div>
-        <div class="magic-topic">
-          <h3 id="fire-spells" tabindex="-1">Six fire spells</h3>
-          <p>Use the number keys <kbd>1</kbd>–<kbd>6</kbd> to switch between the fire spells you’ve learned.</p>
-          <dl class="magic-skills">
-            <div>
-              <dt><kbd>1</kbd> Basic Flame</dt>
-              <dd>
-                <p>Aim and hold the left mouse button to heat one spot continuously. Use it to melt individual ice clasps or pillars.</p>
-                <p class="magic-unlock">Available from the start</p>
-              </dd>
-            </div>
-            <div>
-              <dt><kbd>2</kbd> Flame Fan</dt>
-              <dd>
-                <p>Hold the left mouse button to spread the flame sideways. Aim between two of the cart’s ice feet to heat them together.</p>
-                <p class="magic-unlock">2 points after retrieving the chest</p>
-              </dd>
-            </div>
-            <div>
-              <dt><kbd>3</kbd> Charged Firebolt</dt>
-              <dd>
-                <p>Hold the left mouse button to charge, then release to fire one bolt. It delivers its heat on impact and can light kindling across the gap.</p>
-                <p class="magic-unlock">3 points after the cart crosses the white line</p>
-              </dd>
-            </div>
-            <div>
-              <dt><kbd>4</kbd> Fire Wall</dt>
-              <dd>
-                <p>Aim at nearby level ground and click when the placement line appears. The wall heats one furnace for 4 seconds while you tend the other. The duration upgrade extends it to 7 seconds.</p>
-                <p class="magic-unlock">3 points after relighting the beacon</p>
-              </dd>
-            </div>
-            <div>
-              <dt><kbd>5</kbd> Split Firebolt</dt>
-              <dd>
-                <p>Hold the left mouse button to charge, then release one bolt straight ahead and one to either side. The bolts spread out with distance, so they can reach targets spaced across the courtyard.</p>
-                <p class="magic-unlock">3 points once the cart reaches the upper level and you know Charged Firebolt</p>
-              </dd>
-            </div>
-            <div>
-              <dt><kbd>6</kbd> Focused Flame</dt>
-              <dd>
-                <p>Hold the left mouse button to sustain a narrow jet. Keep it aimed at the same point to bore a deep hole in thick ice.</p>
-                <p class="magic-unlock">3 points after the cart reaches the upper level</p>
-              </dd>
-            </div>
-          </dl>
+
+        <div class="magic-topic magic-pair">
+          <div>
+            <h3>Join the planks</h3>
+            <p>Use the winch on the southwest side to bring out the planks. Mark one with <kbd>V</kbd> and cast the fastening spell on the other to join them. Turn the winch again to seat the bridge on the opposite bank.</p>
+          </div>
+          <figure class="case-figure">
+            <a href="/assets/magic-sandbox/canal-bridge.webp"><img src="/assets/magic-sandbox/canal-bridge.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Two joined wooden planks span the water from the winch to the north bank"></a>
+            <figcaption>The winch slides both planks into place as a single span.</figcaption>
+          </figure>
         </div>
-        <div class="magic-topic">
-          <h3>Abilities beyond the ice arch</h3>
-          <dl class="magic-skills">
-            <div>
-              <dt><kbd>F</kbd> Flight</dt>
-              <dd>
-                <p>After takeoff, use <kbd>Space</kbd> to rise and <kbd>C</kbd> to descend. Release the movement keys to hover and cast at higher parts of the glacier. Flight lasts 14 seconds. Press <kbd>F</kbd> again to descend early.</p>
-                <p class="magic-unlock">Learned automatically after walking through the ice arch</p>
-              </dd>
-            </div>
-            <div>
-              <dt><kbd>Q</kbd> High Heat</dt>
-              <dd>
-                <p>Enter a 6-second state that increases the power of fire spells and lets sustained flames reach up to 26 metres. It takes 8 seconds to recover once the effect ends.</p>
-                <p class="magic-unlock">4 points after walking through the ice arch</p>
-              </dd>
-            </div>
-          </dl>
+
+        <div class="magic-topic magic-pair">
+          <div>
+            <h3>Ride the platform</h3>
+            <p>Step onto the eastern platform and walk just past the blue diamond. Turn back and cast a pull spell on the centre of the platform, or push it towards the far bank. Ride along the rails and step off when it docks.</p>
+          </div>
+          <figure class="case-figure">
+            <a href="/assets/magic-sandbox/canal-float.webp"><img src="/assets/magic-sandbox/canal-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="View from a moving wooden platform, looking along the rails towards the north bank"></a>
+            <figcaption>Halfway across on the platform. The map still shows a gap in the permanent path.</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="controls" class="magic-section" tabindex="-1">
-        <h2>Controls and saves</h2>
-        <div class="magic-pair">
-          <div>
-            <h3>Keyboard and mouse</h3>
-            <p>The Windows x64 demo runs in a WebGL 2 browser such as Chrome or Edge. Click the courtyard to look around with the mouse.</p>
-            <ul class="magic-reference">
-              <li><strong>Movement and casting</strong> Move with <kbd>WASD</kbd> and cast with the left mouse button.</li>
-              <li><strong>Notebook and interaction</strong> Press <kbd>J</kbd> for the notebook and <kbd>E</kbd> to collect samples or identify objects.</li>
-              <li><strong>Spell slots</strong> In study mode, <kbd>3</kbd> holds the fireball, <kbd>4</kbd> holds the freezing spell, and <kbd>5</kbd> and <kbd>6</kbd> hold custom recipes. Fire training has separate slots <kbd>1</kbd>–<kbd>6</kbd>.</li>
-            </ul>
+        <h2>Trials and saves</h2>
+        <div class="magic-topic magic-pair">
+          <div id="experiments" tabindex="-1">
+            <h3>Take the bridge apart in a trial</h3>
+            <p>Press <kbd>F6</kbd> to copy the scene, then dismantle the bridge or melt part of the ice. Reset with <kbd>F7</kbd> or return with <kbd>F6</kbd>. You keep spells and observations. Changes to materials, position and resources stay in the trial.</p>
           </div>
           <div>
-            <h3>Saving and resuming</h3>
-            <p>Use the same browser and game address to resume the last session.</p>
-            <ul class="magic-reference">
-              <li><strong>Full fire training</strong> Saves learned abilities, task progress, and changes to the ice.</li>
-              <li><strong>Free construction, the tilting-gate trial, and the workshop</strong> Save the relevant mechanisms, cuts, object positions, and notes.</li>
-              <li><strong>Introductory and individual exercises</strong> The frozen crossing, fireball introduction, and individual fire exercises restart when the page reloads.</li>
-            </ul>
+            <h3>Return to the valley</h3>
+            <p>Save with <kbd>F5</kbd> and reload the manual save with <kbd>F9</kbd>. The journal tracks three things separately. Have you crossed the canal? Is the path still there? Is heat reaching the small armillary sphere on the north bank?</p>
           </div>
+        </div>
+        <div id="fire-spells" class="magic-topic" tabindex="-1">
+          <h3>About this build</h3>
+          <p>All six screenshots come from the canal and water court in the 0.2 development build. It runs offline on Windows using Godot 4.7.2. The earlier fire spell course belonged to the 0.1 browser prototype.</p>
         </div>
       </section>
     </div>
   </div>
-  <footer class="page-bottom"><a href="/projects/#product-projects">← Back to products and projects</a></footer>
+  <footer class="page-bottom"><a href="/projects/#product-projects">← Back to featured projects</a></footer>
 </main>
 </div>
 </body>

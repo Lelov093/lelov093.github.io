@@ -72,9 +72,13 @@
   border-radius: var(--works-radius);
   background: var(--works-white);
 }
-.feature-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-.feature-image-aevora { background: #071328; }
-.feature-image-aevora img { object-position: center 48%; }
+.feature-image img { display: block; width: 100%; height: auto; }
+.feature-image-aevora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.14fr);
+  gap: 4px;
+  background: var(--paper);
+}
 .feature-visual figcaption { margin: 6px 0 0; color: var(--works-muted); font-size: .81rem; }
 .feature-facts { margin: 14px 0 0; display: grid; gap: 5px; }
 .feature-facts > div { display: grid; grid-template-columns: fit-content(7rem) minmax(0, 1fr); gap: 7px 12px; }
@@ -124,5 +128,4 @@
   .works-page .project-categories a { font-size: .85rem; }
   .works-small-project, .works-research-grid, .works-visual-methods { grid-template-columns: minmax(0, 1fr); }
   .works-small-project { gap: 13px; }
-  .feature-image img { aspect-ratio: 16 / 10; }
 }

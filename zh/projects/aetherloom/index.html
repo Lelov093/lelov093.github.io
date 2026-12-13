@@ -2,24 +2,25 @@
 <html lang="zh-CN" class="page-aetherloom deep-dive">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102c55'/%3E%3Cpath d='M9 7h4v16h11v4H9z' fill='white'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Aetherloom 0.7.1 源码解析。查看作者如何维护正式设定，用冻结出处试演情节，将世界线片段带回正文并导出读者稿。">
+  <meta name="description" content="石桥已断，信使知道吗？以同一幕故事为例，看 Aetherloom 0.7.1 如何核对设定、比较角色在不同分支的选择，并按阅读进度准备试读稿。">
   <meta property="og:title" content="Aetherloom · 项目深度解析 | Lelov">
-  <meta property="og:description" content="Aetherloom 0.7.1 源码解析。查看作者如何维护正式设定，用冻结出处试演情节，将世界线片段带回正文并导出读者稿。">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aetherloom-library-entrance.webp">
+  <meta property="og:description" content="石桥已断，信使知道吗？以同一幕故事为例，看 Aetherloom 0.7.1 如何核对设定、比较角色在不同分支的选择，并按阅读进度准备试读稿。">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/aetherloom-home-20261212.webp">
   <title>Aetherloom · 项目深度解析 | Lelov</title>
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/aetherloom/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aetherloom/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aetherloom/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/aetherloom/">
-  <meta property="og:image:alt" content="世界库入口和封面浏览区，可见示例世界的桥梁封面">
+  <meta property="og:image:alt" content="《雾街档案》的世界首页，封面下列出作品与最近修改的资料">
   <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/project-guide.css?v=20261208-project-studies">
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/project-guide.css?v=20261213-captures">
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
 </head>
 <body class="project-detail">
 <a class="skip-link" href="#main-content">跳到正文</a>
@@ -33,25 +34,23 @@
     <div>
       <p class="eyebrow">项目深度解析</p>
       <h1>Aetherloom</h1>
-      <p class="case-lead">Aetherloom 是给小说作者和世界构建者使用的本地桌面工作台。作者在世界档案里维护正式设定，在作品里写正文。未定的情节可以用冻结资料单独试演，把选中的对白存回章幕灵感侧栏，改好稿后再导出给读者。</p>
+      <p class="case-lead">Aetherloom 是为小说作者和世界构建者设计的 Windows 本地写作工具。多部作品可以共用一份世界档案。写到拿不准的一幕，作者可以查原文、试演不同走向，再把选中的对白带回这一章。交稿时，作者逐项决定向读者公开哪些设定。</p>
       <dl class="deep-meta">
         <div><dt>项目类型</dt><dd>小说写作与世界构建工具</dd></div>
-        <div><dt>公开进展</dt><dd>0.7.1 · 源码预览</dd></div>
+        <div><dt>公开进展</dt><dd>0.7.1 · 源码运行版</dd></div>
         <div><dt>项目角色</dt><dd>项目作者</dd></div>
         <div><dt>主要技术</dt><dd>Electron · FastAPI · SQLite</dd></div>
       </dl>
       <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aetherloom/blob/main/README.md" target="_blank" rel="noopener noreferrer">源码与运行说明 <span aria-hidden="true">↗</span></a><a class="action" href="#capabilities">核心能力 <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="case-figure deep-cover">
-      <a href="/assets/images/aetherloom-library-entrance.webp">
-        <img src="/assets/images/aetherloom-library-entrance.webp" width="785" height="217" alt="世界库入口和封面浏览区，可见示例世界的桥梁封面" fetchpriority="high" decoding="async">
-      </a>
-      <figcaption>从世界库进入写作工作区</figcaption>
+      <a href="/assets/images/aetherloom-home-20261212.webp"><img src="/assets/images/aetherloom-home-20261212.webp" width="1440" height="900" alt="《雾街档案》的世界首页，封面下列出作品与最近修改的资料" fetchpriority="high" decoding="async"></a>
+      <figcaption>示例世界《雾街档案》 · 从世界首页回到作品和设定</figcaption>
     </figure>
   </header>
 
   <div class="guide-layout">
-    <nav class="guide-directory" aria-label="本页目录">
+    <nav id="page-directory" class="guide-directory" tabindex="-1" aria-label="本页目录">
       <p aria-hidden="true">本页目录</p>
       <ul>
         <li><a href="#overview" data-section-link="overview">项目概览</a></li>
@@ -67,12 +66,12 @@
     <div id="product" class="guide-content">
       <section id="discovery" class="guide-section" tabindex="-1">
         <h2>设计出发点</h2>
-        <p>同一个人物可能出现在正篇和外传，作者却想在不同章节揭开同一件往事。立项时便将世界与作品分开。作者可以先画地图、建人物，再让多部作品引用同一份设定。导入、写作、建档和按规则试演均可在本机进行，模型是需要角色提案时才启用的服务。</p>
-        <p>世界条目怎样分类、写作时怎样回查原文、同名人物怎样区分，是三处具体的设计选择。</p>
+        <p>假设读者在第一章看见洪水。到了第三章，石桥已经被冲毁，信使却要到第五章才听说。那么在第四章里，他还会沿着老路赶去桥头吗？把断桥写进试读稿附页，会不会提前揭晓答案？</p>
+        <p>要回答这些问题，作者需要从正文找到对应的设定和原句。三个工具给了我设计上的参考。</p>
         <dl class="guide-facts">
-          <div><dt>World Anvil</dt><dd>写作者流程分别组织世界条目、剧情规划与手稿。Aetherloom 允许先归类草稿和大纲，作者确认的事实另存到正式档案。</dd></div>
-          <div><dt>Campfire</dt><dd>手稿中的词可以链接到世界资料。Aetherloom 让人物和地点引用指向原文选段，写作时可从同一工作区核对出处。</dd></div>
-          <div><dt>Obsidian</dt><dd>反向链接区分显式关联与同名提及。Aetherloom 用稳定对象 ID 和明确选区绑定来源，保留被引用的版本，避免把同名人物自动连错。</dd></div>
+          <div><dt>World Anvil</dt><dd>借鉴它对世界条目、剧情和手稿的分类，把作者确认的事实与草稿、大纲分开保存。</dd></div>
+          <div><dt>Campfire</dt><dd>借鉴手稿中的资料链接，允许作者给选段关联人物或地点，边写边查。</dd></div>
+          <div><dt>Obsidian</dt><dd>借鉴反向链接的做法，由作者明确关联对象和选段。即使两人同名，也能追到各自引用的原文版本。</dd></div>
         </dl>
         <ul class="deep-links">
           <li><a href="https://www.worldanvil.com/learn/workflows/writer-workflow">World Anvil</a></li>
@@ -86,15 +85,15 @@
         <figure class="path-diagram">
           <figcaption>一个世界中的写作路径</figcaption>
           <ol class="deep-flow">
-            <li><strong>世界库 → 档案与作品</strong>选定世界后，档案保存共享人物、地点和事件。各部作品保留自己的卷章幕、原件和出处。</li>
-            <li><strong>正文或世界 → 模拟</strong>作者选定背景、开场和角色知情范围，把版本冻结到独立世界线。</li>
-            <li><strong>已提交片段 → 灵感 → 导出</strong>选中的消息回到灵感库，章幕侧栏可回查原步。作者决定是否写入正文、是否随读者稿交付。</li>
+            <li><strong>世界库 → 档案与作品</strong>人物、地点和事件在世界里共享。每部作品有自己的卷章幕、原件和出处。</li>
+            <li><strong>正文选段 → 模拟</strong>选定开场和角色所知，固定这次试演用的资料版本，另开一条世界线。</li>
+            <li><strong>灵感 → 改稿 → 交付</strong>摘录试演中的对白，回到原章改稿，再按读者的阅读进度选取随稿资料。</li>
           </ol>
         </figure>
         <dl class="guide-facts">
-          <div><dt>世界发生时间</dt><dd>时间线记录事情在世界里发生的先后。港口何时易主，可以在事件卡里注明。</dd></div>
-          <div><dt>作品揭示顺序</dt><dd>作者可以先埋下港口易主的伏笔，几章以后再揭晓，也可以让外传从这件事写起。两部作品共用一个事件，各自安排读者何时得知。</dd></div>
-          <div><dt>模拟步骤</dt><dd>每条线按实际提交顺序记录发言、行动及裁决。回查某句对白要定位到那条线的原步，同时保留开场所用的资料版本。</dd></div>
+          <div><dt>世界事实</dt><dd>石桥还能通行吗？档案记录断桥事件及其发生时间。把「本幕核对」切到事发前后，就能查当时有效的设定。</dd></div>
+          <div><dt>角色认知</dt><dd>信使知道桥断了吗？试演时可以回查他出发前听到的消息、亲眼所见和自己的判断。</dd></div>
+          <div><dt>读者已知</dt><dd>第四章结束时，读者可能只见过洪水。「作品揭示」按章幕和段落顺序列出标注过的原句，只有明确的揭示与线索回收才计入已知。</dd></div>
         </dl>
       </section>
 
@@ -117,49 +116,49 @@
           </ol>
         </figure>
         <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194/frontend/electron" target="_blank" rel="noopener noreferrer">Electron 桌面入口 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime 源码 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">世界档案实现 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/electron" target="_blank" rel="noopener noreferrer">Electron 桌面入口 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime 源码 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">世界档案实现 <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 
       <section id="capabilities" class="guide-section" tabindex="-1">
         <h2 id="product-title">核心能力</h2>
-        <p>世界库、世界档案和作品负责整理创作资料。模拟与灵感库保留试演及其出处，导出负责交付选中的正文和资料。</p>
+        <p>以信使出发这一幕为例，看看作者如何从查阅资料、试演情节走到改稿和交付。</p>
         <ul class="deep-links deep-capability-links">
           <li><a href="#world-library">世界库与封面</a></li>
           <li><a href="#world-archive">世界档案、地图与时间线</a></li>
-          <li><a href="#works">正文与出处</a></li>
-          <li><a href="#simulation">文本模拟</a></li>
+          <li><a href="#works">正文查阅与核对</a></li>
+          <li><a href="#simulation">角色记忆与分支试演</a></li>
           <li><a href="#inspirations">灵感库</a></li>
-          <li><a href="#export">导出与恢复</a></li>
+          <li><a href="#export">读者稿与资料导出</a></li>
         </ul>
         <section id="world-library" class="guide-section deep-capability" tabindex="-1">
           <h3>世界库与封面</h3>
-          <p>每个世界可以独立整理人物、地点、历史和规则，也可以容纳多部作品。同一世界的设定可在各部作品中引用。</p>
+          <p>作者可以为每个世界设置封面和常用分类，从世界库直接回到正在写的故事。</p>
           <dl class="guide-facts">
             <div>
               <dt>创建与查找</dt>
-              <dd>启动后可以从「世界库」创建世界，或按名称和简介搜索已有世界。用「正在创作」和「已归档」切换范围，打开卡片进入世界。</dd>
+              <dd>新建世界，或按名称、简介搜索。可以只看「正在创作」或「已归档」的世界。</dd>
             </div>
             <div>
               <dt>浏览封面</dt>
-              <dd>用右侧的前后按钮或横向拖动翻阅封面。焦点在封面浏览区时，也可用左右方向键。点封面下方的「打开」进入世界。</dd>
+              <dd>拖动封面或用左右方向键翻阅，点「打开」进入世界。</dd>
             </div>
             <div>
               <dt>世界首页与封面</dt>
-              <dd>世界首页可布置常用分类，也可以在「编辑世界资料」里更换封面。世界库和世界首页共用同一张封面，未设置封面的世界使用淡色卡面。</dd>
+              <dd>在「编辑世界资料」中更换封面，世界库和世界首页同步显示。</dd>
             </div>
           </dl>
         </section>
 
         <section id="world-archive" class="guide-section deep-capability" tabindex="-1">
           <h3 id="problem">世界档案、地图与时间线</h3>
-          <p>世界档案收录作者确认的设定，默认列出人物卡片。用「分类」下拉框切换世界对象、正式事实、正式事件、关系状态、地图、关系图或时间线。</p>
+          <p>世界档案保存作者确认的设定，默认从人物图鉴开始。打开卡片可以查出处，也可以切到地图、关系图或时间线。</p>
           <dl class="guide-facts">
             <div>
               <dt>对象卡片与分类</dt>
-              <dd>按名称、别名、分类或状态筛选卡片。从详情返回时会恢复搜索条件，焦点回到刚才打开的卡片。同一人物可加入多个分类，各处引用同一张卡。</dd>
+              <dd>按名称、别名、分类或状态筛选，检查同名提示，按需设置卡面字段。同一人物可以出现在多个分类中，各处共用一张卡。</dd>
             </div>
             <div id="evidence">
               <dt>正式设定与出处</dt>
@@ -176,75 +175,87 @@
           </dl>
           <div class="guide-gallery">
             <figure class="case-figure">
-              <a href="/assets/images/aetherloom-archive-toolbar.webp"><img src="/assets/images/aetherloom-archive-toolbar.webp" width="805" height="603" loading="lazy" decoding="async" alt="档案筛选栏下方显示人物卡片，可按关键词、分类和状态筛选"></a>
-              <figcaption>按分类和关键词浏览人物卡</figcaption>
+              <a href="/assets/images/aetherloom-archive-20261212.webp"><img src="/assets/images/aetherloom-archive-20261212.webp" width="1440" height="900" alt="世界档案的人物图鉴，选中伊芙后右侧显示人物预览" loading="lazy" decoding="async"></a>
+              <figcaption>人物图鉴 · 对照同名角色的编号与别名</figcaption>
             </figure>
             <figure class="case-figure">
-              <a href="/assets/images/aetherloom-story-years.webp"><img src="/assets/images/aetherloom-story-years.webp" width="682" height="325" loading="lazy" decoding="async" alt="世界时间线按故事年份标出白港换班事件"></a>
-              <figcaption>按世界内的年份定位事件</figcaption>
+              <a href="/assets/images/aetherloom-world-20261212.webp"><img src="/assets/images/aetherloom-world-20261212.webp" width="1440" height="900" alt="本幕核对按故事时点列出人物、地点、关系和近期事件" loading="lazy" decoding="async"></a>
+              <figcaption>本幕核对 · 查看故事当时生效的设定</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="works" class="guide-section deep-capability" tabindex="-1">
-          <h3>正文与出处</h3>
+          <h3>正文查阅与核对</h3>
           <div class="guide-split">
             <div>
-              <p>「作品」把正文、大纲、伏笔和草稿放进各自的作品目录。正文编辑区旁可以打开资料、关联、叙事和灵感。</p>
+              <p>按卷、章、幕整理正文和大纲。导入 TXT、Markdown、DOCX 或 PDF 后可以取回原件，暂时放在「未归属」的资料归入作品时会保留历史版本和引用。</p>
               <dl class="guide-facts">
                 <div>
-                  <dt>作品目录</dt>
-                  <dd>在同一个世界里创建多部作品，按卷、章、幕安排目录。在目录内打开某一条内容后，可切换阅读或编辑。</dd>
+                  <dt>从选段查原文</dt>
+                  <dd>选中「石桥」，按 <code>Ctrl+K</code> 打开「本幕查阅」。顺着地点卡的反向引用查到当时引用的原句，点「回到原段」继续写。</dd>
                 </div>
                 <div>
-                  <dt>导入、未归属与版本</dt>
-                  <dd>可导入 TXT、Markdown、DOCX 和 PDF，并保留可下载的原件。暂未确定位置的资料先存入「未归属」，之后归入作品时仍可查历史版本、原件和已有引用。</dd>
+                  <dt>本幕核对</dt>
+                  <dd>临时指定年份或选择事件前后，可以对照当时的人物、地点和关系。本幕时间与读者进度保持不变。</dd>
                 </div>
                 <div>
-                  <dt>正文编辑与插图</dt>
-                  <dd>把光标放在正文段落或标题里，打开「更多正文操作 → 插入本机图片」。支持 PNG、JPEG 和 WebP，单张最多 4 MB。保存后可从对应正文版本读回插图。</dd>
+                  <dt>揭示与一致性</dt>
+                  <dd>在「作品揭示」回看截至本幕的伏笔和揭示。遇到位置、年龄或时期重叠的提示，可以回查原文，为有意留白或误导记下原因。</dd>
                 </div>
                 <div>
-                  <dt>伏笔与揭示</dt>
-                  <dd>为正文选段标记提及、暗示、揭示或回忆的事件。事件卡按世界时间记录发生经过，各部作品分别记录在哪一章揭示，以及哪段文字回收了线索。</dd>
+                  <dt>批注、改稿与插图</dt>
+                  <dd>可添加行内批注，跨章替换前先预览命中范围，版本允许时可撤回最近一次替换。PNG、JPEG 或 WebP 插图随正文版本保存。</dd>
                 </div>
               </dl>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-guide-manuscript.webp"><img src="/assets/images/aetherloom-guide-manuscript.webp" width="820" height="640" loading="lazy" decoding="async" alt="正文编辑区的一段合成文稿，示例图片插在两句文字之间"></a>
-              <figcaption>正文插图随稿件版本保存</figcaption>
-            </figure>
+            <div class="capture-stack">
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-writing-20261212.webp"><img src="/assets/images/aetherloom-writing-20261212.webp" width="1440" height="900" alt="写作工作区左侧是作品结构，中间为章节正文，右侧是上下文资料" loading="lazy" decoding="async"></a>
+                <figcaption>写作工作区 · 目录、正文和上下文资料</figcaption>
+              </figure>
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-checks-20261212.webp"><img src="/assets/images/aetherloom-checks-20261212.webp" width="1280" height="720" alt="一致性检查对照人物地点与年龄记录，列出可能冲突的两处依据" loading="lazy" decoding="async"></a>
+                <figcaption>一致性检查 · 对照两处记录和原文</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
         <section id="simulation" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="experience">文本模拟</h3>
+          <h3 id="experience">角色记忆与分支试演</h3>
           <div class="guide-split">
             <div>
-              <p>「模拟」管理独立的文本世界线。它可以从世界首页或章幕发起，默认可按规则推进，也支持配置模型服务。</p>
+              <p>选中信使出发的段落，点「从选段准备模拟」。试演结果保留在独立的世界线里，正式设定由作者维护。</p>
               <dl class="guide-facts">
                 <div>
-                  <dt>场景准备与冻结资料</dt>
-                  <dd>选定背景、角色、地点、开场和规则，可为每位角色填写口吻样句。保存起点时会冻结所选资料版本，之后可从原线回查。</dd>
+                  <dt>检查开局</dt>
+                  <dd>为每名角色设定位置、目标、口吻和知情范围，逐一预览他们能看到的资料。保存起点会固定本次试演使用的版本。</dd>
                 </div>
                 <div>
-                  <dt>角色知情和防泄底</dt>
-                  <dd>开场前可逐一核对角色的初始位置和收到的资料。运行中，公开发言、私聊和定向消息按实际接收者记录。作者可以切换角色视角，或用「防泄底」暂时遮住保密内容。</dd>
+                  <dt>行动与裁决</dt>
+                  <dd>作者可以亲自扮演信使，也可以让规则或可选模型提出行动。移动要看地点是否连通，物品交接要核对在场者和归属。</dd>
                 </div>
                 <div>
-                  <dt>推进与作者介入</dt>
-                  <dd>可连续运行、分段推进或暂停。作者可以加入场景事件、给特定角色发消息，也可以指定一次行动尝试。聊天区分别呈现角色原话、作者介入、动作和规则裁决。</dd>
+                  <dt>回查记忆与关系</dt>
+                  <dd>查信使当时听谁说过什么，分清亲历、转述与个人判断。点依据可回到形成某个看法的那一步。「防泄底」可遮住私聊和定向内容。</dd>
                 </div>
                 <div id="decisions">
-                  <dt id="challenges" tabindex="-1">回放、分叉与重开</dt>
-                  <dd>改稿后，旧世界线仍引用开场时的原文。想试演修改后的情节，可以用新版资料另开一条线；如果原选段已经改写，就重新选择段落。也可以从已发生的一步分叉，再分别选定两条线的时点，比较各自发生了什么。</dd>
+                  <dt id="challenges" tabindex="-1">比较分支与重开</dt>
+                  <dd>从出发前的同一步分叉，只在一条线上提前通知信使。用「比较世界线」对照两条线上的位置、计划和判断。改稿后可「用新版重开」，原线仍保留旧出处。</dd>
                 </div>
               </dl>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-worldline-chat.webp"><img src="/assets/images/aetherloom-worldline-chat.webp" width="693" height="515" loading="lazy" decoding="async" alt="模拟聊天显示私聊收件人、事件原话，以及分叉、重开和比较入口"></a>
-              <figcaption>从已发生的对白回查原话，或从当前步骤分叉</figcaption>
-            </figure>
+            <div class="capture-stack">
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-scene-20261212.webp"><img src="/assets/images/aetherloom-scene-20261212.webp" width="1440" height="900" alt="模拟现场分为世界日志、角色对话与检查器三栏" loading="lazy" decoding="async"></a>
+                <figcaption>模拟现场 · 对照角色发言与世界日志</figcaption>
+              </figure>
+              <figure class="case-figure">
+                <a href="/assets/images/aetherloom-difference-20261212.webp"><img src="/assets/images/aetherloom-difference-20261212.webp" width="1440" height="900" alt="世界线差异窗口并排显示两条分支首次发生分歧的步骤" loading="lazy" decoding="async"></a>
+                <figcaption>世界线比较 · 找到两条分支的第一处分歧</figcaption>
+              </figure>
+            </div>
           </div>
 
         </section>
@@ -253,89 +264,91 @@
           <h3>灵感库</h3>
           <div class="guide-split">
             <div>
-              <p>灵感可以手工记录，也可以采自已提交的模拟片段。灵感库和正文侧栏都能查阅这些记录。</p>
+              <p>试演中值得保留的片段可以回到原章，和手写笔记、伏笔、批注一起整理。</p>
               <dl class="guide-facts">
                 <div>
                   <dt>记录与归位</dt>
-                  <dd>在灵感库新建手记，或在模拟的「回查原话」中把一条对白保存为灵感。从章幕发起的模拟，摘录可以直接归到该章幕，也可再分配到别处。</dd>
+                  <dd>在「回查原话」中把对白保存为灵感，分配给一个或多个章幕，再从正文侧栏打开。</dd>
                 </div>
                 <div>
                   <dt>来源与正文采用</dt>
-                  <dd>模拟灵感保留原线、原步、当时的原话和冻结出处。写作时可以把灵感关联到采用它的正文选段，之后从灵感和正文两边都能回查。</dd>
+                  <dd>亲自改好正文后，选中改写段落，关联灵感并「确认采用」。从这段文字可以追到原线、原步、对白和当时的资料版本。</dd>
                 </div>
                 <div>
                   <dt>旧审阅与历史提案</dt>
-                  <dd>从灵感库的历史入口，查阅旧候选、冻结原文和当时的裁决。正式设定在世界档案中由作者直接维护。</dd>
+                  <dd>在历史入口只读查阅早期候选、冻结原文和当时的裁决。</dd>
                 </div>
               </dl>
             </div>
             <figure class="case-figure">
-              <a href="/assets/images/aetherloom-guide-inspiration.webp"><img src="/assets/images/aetherloom-guide-inspiration.webp" width="806" height="604" loading="lazy" decoding="async" alt="章幕正文旁打开灵感侧栏，显示本幕灵感、正文采用和模拟出处"></a>
-              <figcaption>章幕侧栏可查看本幕灵感及其出处</figcaption>
+              <a href="/assets/images/aetherloom-board-20261212.webp"><img src="/assets/images/aetherloom-board-20261212.webp" width="1280" height="720" alt="灵感板分为灵感、伏笔待回收和已回收三栏" loading="lazy" decoding="async"></a>
+              <figcaption>灵感板 · 区分尚未回收与已经回收的伏笔</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="export" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="verification" tabindex="-1">导出与恢复</h3>
+          <h3 id="verification" tabindex="-1">读者稿与资料导出</h3>
           <div class="guide-split">
             <div>
-              <p>在作品页用「导出作品」，或在世界首页用「导出世界」。交付前可在目录里选内容、设置格式并查看预览。</p>
+              <p>假如试读只到第四章，正文里写了涨水，附页能否写「石桥已断」？要同时看这条设定在当时是否有效，以及选中的文字是否已经揭示。</p>
               <dl class="guide-facts">
                 <div>
-                  <dt>读者稿</dt>
-                  <dd>按卷、章、幕选出试读正文。对应版本的插图随稿导出，并在预览中列出。需要附带人物卡时可以单独勾选，随稿卡片会包含该卡的完整内容。</dd>
+                  <dt>选正文和标题</dt>
+                  <dd>在「导出作品 → 读者稿」中连续选至某章，或逐篇勾选。标题默认用编号，也可另填随稿标题。对应版本的插图随正文导出。</dd>
                 </div>
                 <div>
-                  <dt>作品与世界资料</dt>
-                  <dd>可按目录导出正文、设定和地图。整世界导出还可选择是否带灵感、模拟记录、历史版本和导入原件。</dd>
+                  <dt>逐项确认随稿字段</dt>
+                  <dd>按末篇年份或指定时点查看有效字段。所选正文中，关联对象的称呼和完整字段值必须出现在同一段标为「揭示」或「线索回收」的原文里。更改篇目或时点后要重新勾选。</dd>
                 </div>
                 <div>
-                  <dt>文件格式</dt>
-                  <dd>可选 HTML、Markdown、Word 或 PDF 等格式。HTML 读者稿用相对路径引用随稿图片；把整个导出目录交给读者或移到别处，离线打开章节仍能看到插图。</dd>
+                  <dt>检查交付目录</dt>
+                  <dd>只有洪水伏笔时，断桥信息就不能勾选。发送前仍要核对正文、标题和插图中的剧透。分享 HTML 时请带上整个目录，离线也能看到配图。</dd>
                 </div>
               </dl>
             </div>
-            <figure class="case-figure guide-reader-preview">
-              <a href="/assets/images/aetherloom-guide-reader-draft.webp"><img src="/assets/images/aetherloom-guide-reader-draft.webp" width="820" height="640" loading="lazy" decoding="async" alt="浏览器中打开导出的 HTML 正文，两句示例文字之间可见插图"></a>
-              <figcaption>导出的 HTML 读者稿保留正文和插图</figcaption>
+            <figure class="case-figure">
+              <a href="/assets/images/aetherloom-fields-20261212.webp"><img src="/assets/images/aetherloom-fields-20261212.webp" width="1280" height="720" alt="读者稿导出界面显示可随稿的角色字段与勾选状态" loading="lazy" decoding="async"></a>
+              <figcaption>读者稿 · 逐项选择可以公开的资料</figcaption>
             </figure>
           </div>
-          <p>恢复工作区时，完整备份中的数据库和原件一起进入新目录；从恢复库可重开正文、下载原件，并从灵感回到模拟原步。</p>
+          <p>给协作者交接资料时，可用「整部作品」或「导出世界」另选设定、地图、历史版本和原件。这些文件可能包含未公开内容。完整恢复工作区需要单独备份。</p>
         </section>
       </section>
 
       <section id="iteration" class="guide-section" tabindex="-1">
         <h2 id="development" tabindex="-1">公开版本</h2>
-        <p id="local-development" tabindex="-1">0.7.1 的公开源码包含世界档案、作品、文本模拟、灵感库与读者稿导出。早期审阅记录和学院世界线仍可在历史入口只读查阅。</p>
+        <p id="local-development" tabindex="-1">截至 2026 年 12 月 12 日，<code>main</code> 的前后端版本号均为 0.7.1。本次源码更新涵盖本幕核对、角色记忆与世界线比较、逐字段选择随稿资料。早期审阅记录和学院世界线仍可只读查阅。</p>
         <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/ed99911aa52bc85061317ae63b249ab6eb430194">0.7.1 公开源码</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2">12 月 12 日 · 0.7.1 源码快照</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/commit/ed99911aa52bc85061317ae63b249ab6eb430194">12 月 1 日 · 读者稿插图</a></li>
           <li><a href="https://github.com/Lelov093/Aetherloom/commit/b6117ce290d7d4926601f5b6b1dca6f2356311fe">历史只读入口的提交</a></li>
         </ul>
       </section>
 
       <section id="technical" class="guide-section deep-resources" tabindex="-1">
         <h2>运行与公开资料</h2>
-        <p>桌面端由 Electron 承载，界面使用 React 和 TypeScript，正文编辑基于 Tiptap。</p>
+        <p>写作、导入、规则试演和导出均可在本机完成，无需 API Key。首次安装需要联网。</p>
         <dl class="guide-facts">
           <div id="technical-1">
-            <dt>数据与原件</dt>
-            <dd>Python 服务管理作品、正式设定、资料版本和模拟记录。SQLite 保存工作区数据与图像，导入的文档原件也在同一工作区内保留。</dd>
+            <dt>启动与退出</dt>
+            <dd>Windows 需要 Node.js 22.12 或更高版本和 uv。双击 <code>Start.cmd</code> 启动。关窗后程序会收起到托盘，模拟可能继续。请从托盘选「暂停保存并退出」，或运行 <code>Stop.cmd</code>。</dd>
           </div>
           <div id="technical-2">
-            <dt>模拟运行时</dt>
-            <dd>文本运行时根据冻结起点和规则提交步骤。已提交的步骤可用于回放与分叉。接入模型时，服务会收到当前模拟所需的上下文。</dd>
+            <dt>可选模型与上限</dt>
+            <dd>作者先确认金额与调用次数上限。启用模型调度后，应用会向百炼北京服务发送角色人设、见闻、收到的消息、获准使用的私有资料及行动规则。原线、分支和重开共用额度，任一达到上限即停。实际费用以服务商账单为准。</dd>
           </div>
           <div id="technical-3">
-            <dt>源码运行与备份</dt>
-            <dd>Windows 源码运行需要 Node.js 22.12 或更新版本和 uv。用 <code>Start.cmd</code> 打开工作区，用托盘的「暂停保存并退出」或 <code>Stop.cmd</code> 结束。备份和恢复需一并保留数据库与导入资源。</dd>
+            <dt>工作区备份</dt>
+            <dd>先正式保存草稿并退出。工作区备份包含数据库和已确认导入的原件。桌面偏好、本机草稿、<code>.env</code> 和独立模型账本不在其中。账本含敏感请求与回执，需单独妥善保管。</dd>
           </div>
         </dl>
-        <p>默认工作区位于 <code>.data/workspace/</code>。退出后一起备份数据库和 <code>imports/</code> 原件，用恢复命令写入新目录，再通过 <code>AETHERLOOM_DB</code> 打开恢复库。规则模拟使用默认配置；接入模型还需配置服务、模型及独立用量账本。</p>
+        <p>默认工作区在 <code>.data/workspace/</code>。把备份恢复到新目录，将 <code>AETHERLOOM_DB</code> 指向恢复后的数据库文件。换目录不会重置模型额度，也不会自动接上旧账本。</p>
         <ul class="deep-links">
           <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md">公开 README</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#windows-源码运行">Windows 启动说明</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#可选模型服务">可选模型配置</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#快速开始">Windows 启动说明</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#模型配置">可选模型配置</a></li>
+          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#数据与工作区">数据与工作区</a></li>
           <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#备份与恢复工作区">备份与恢复</a></li>
         </ul>
       </section>

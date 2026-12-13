@@ -2,16 +2,24 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>生成式视觉创作 · Lelov</title>
+  <meta name="description" content="浏览 Lelov 用 ComfyUI 和 Krea 2 创作的图像，从清晨的站台、海边的日常片段到午后的窗边阅读。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="生成式视觉创作 · Lelov">
+  <meta property="og:description" content="浏览 Lelov 用 ComfyUI 和 Krea 2 创作的图像，从清晨的站台、海边的日常片段到午后的窗边阅读。">
+  <meta property="og:url" content="https://lelov093.github.io/zh/projects/aigc/">
+  <meta property="og:image" content="https://lelov093.github.io/assets/gallery/platform-bench.webp">
+  <meta property="og:image:alt" content="人物倚着木长椅，晨光落在身后的列车和站台上">
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/aigc/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aigc/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aigc/">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <link rel="stylesheet" href="/assets/gallery.css?v=featured-strip-2">
-  <script src="/assets/gallery.js?v=featured-strip-2" defer></script>
+  <link rel="stylesheet" href="/assets/gallery.css?v=share-1">
+  <script src="/assets/gallery.js?v=share-1" defer></script>
 </head>
 <body class="gallery-page">
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -188,9 +196,19 @@
         </div>
   </main>
   <dialog class="art-viewer" aria-labelledby="viewer-title">
-    <header><h2 id="viewer-title"></h2><button type="button" data-close autofocus>关闭 ×</button></header>
+    <header>
+      <h2 id="viewer-title"></h2>
+      <div class="art-controls">
+        <button type="button" data-copy>复制链接</button>
+        <button type="button" data-close autofocus>关闭 ×</button>
+      </div>
+    </header>
     <div class="viewer-stage"><img alt=""></div>
     <div class="viewer-bar">
+      <div class="viewer-share">
+        <span role="status"></span>
+        <input type="url" readonly hidden aria-label="作品链接">
+      </div>
       <button type="button" data-zoom></button>
       <div class="art-controls"><button type="button" data-prev aria-label="上一幅">←</button>
       <span class="viewer-count"></span><button type="button" data-next aria-label="下一幅">→</button></div>

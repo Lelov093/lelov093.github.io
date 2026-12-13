@@ -2,16 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>AIGC &amp; Visual Creation · Lelov</title>
+  <meta name="description" content="Explore Lelov’s images created with ComfyUI and Krea 2, from sunlit train platforms and seaside scenes to quiet afternoons spent reading.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIGC &amp; Visual Creation · Lelov">
+  <meta property="og:description" content="Explore Lelov’s images created with ComfyUI and Krea 2, from sunlit train platforms and seaside scenes to quiet afternoons spent reading.">
+  <meta property="og:url" content="https://lelov093.github.io/projects/aigc/">
+  <meta property="og:image" content="https://lelov093.github.io/assets/gallery/platform-bench.webp">
+  <meta property="og:image:alt" content="A figure leans against a wooden bench with a train on the sunlit platform behind her">
   <link rel="canonical" href="https://lelov093.github.io/projects/aigc/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aigc/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aigc/">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <link rel="stylesheet" href="/assets/gallery.css?v=featured-strip-2">
-  <script src="/assets/gallery.js?v=featured-strip-2" defer></script>
+  <link rel="stylesheet" href="/assets/gallery.css?v=share-1">
+  <script src="/assets/gallery.js?v=share-1" defer></script>
 </head>
 <body class="gallery-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -188,9 +196,19 @@
         </div>
   </main>
   <dialog class="art-viewer" aria-labelledby="viewer-title">
-    <header><h2 id="viewer-title"></h2><button type="button" data-close autofocus>Close ×</button></header>
+    <header>
+      <h2 id="viewer-title"></h2>
+      <div class="art-controls">
+        <button type="button" data-copy>Copy link</button>
+        <button type="button" data-close autofocus>Close ×</button>
+      </div>
+    </header>
     <div class="viewer-stage"><img alt=""></div>
     <div class="viewer-bar">
+      <div class="viewer-share">
+        <span role="status"></span>
+        <input type="url" readonly hidden aria-label="Artwork link">
+      </div>
       <button type="button" data-zoom></button>
       <div class="art-controls"><button type="button" data-prev aria-label="Previous artwork">←</button>
       <span class="viewer-count"></span><button type="button" data-next aria-label="Next artwork">→</button></div>

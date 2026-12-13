@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>EmotionVector · Research Deep Dive | Lelov</title>
@@ -14,8 +15,8 @@
   <meta property="og:description" content="EmotionVector studies trait representations in an instruction-tuned LLM, comparing activation steering, prompt-only controls, and QLoRA with negative and mixed findings.">
   <meta property="og:url" content="https://lelov093.github.io/projects/emotionvector/">
   <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
 </head>
 <body class="project-detail">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,7 +45,7 @@
         <div class="case-meta"><span>Qwen3-4B</span><span>Research execution closed · 2026-08-05</span></div>
       </header>
       <p class="research-finding">Negative and mixed findings. Target steering showed no credible target-specific gain. Prompt-only had the strongest descriptive task-quality result, and the QLoRA fallback was harmful. <a href="#results">Results and analysis <span aria-hidden="true">↓</span></a></p>
-      <nav class="case-directory" aria-label="Research contents">
+      <nav id="page-directory" class="case-directory" tabindex="-1" aria-label="Research contents">
         <a href="#questions" data-section-link="questions">Research questions</a>
         <a href="#methods" data-section-link="methods">Methods and implementation</a>
         <a href="#protocol" data-section-link="protocol">Experimental setup</a>

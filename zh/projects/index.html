@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>精选作品｜Lelov</title>
@@ -13,12 +14,12 @@
   <meta property="og:title" content="精选作品｜Lelov">
   <meta property="og:description" content="Lelov 的精选作品，涵盖智能体工程、AI 产品、算法研究与生成式视觉创作。">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-galaxy.webp">
-  <meta property="og:image:alt" content="Aevora 意识空间中的星图，显示相互关联的记忆节点">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-recall-replay.webp">
+  <meta property="og:image:alt" content="Aevora 意识空间的历史回放，显示记忆之间的关联、检查器与时间线">
   <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=20261208-copy">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=20261213-captures">
+  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
 </head>
 <body class="page-projects works-page">
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -51,19 +52,20 @@
         <div class="feature-heading">
           <p class="works-status">源码预览</p>
           <h3 id="aevora-title">Aevora</h3>
-          <p class="feature-subtitle">面向长期交流的桌面个人 AI</p>
+          <p class="feature-subtitle">面向长期陪伴与协作的桌面 AI 伙伴</p>
         </div>
         <figure class="feature-visual">
           <a class="feature-image feature-image-aevora" href="/zh/projects/aevora/" aria-label="Aevora · 项目深度解析">
-            <img src="/assets/images/aevora-galaxy.webp" width="1172" height="1023" alt="Aevora 意识空间中的星图，显示相互关联的记忆节点" fetchpriority="high" decoding="async">
+            <img src="/assets/images/aevora-cloud-whale.webp" width="504" height="1248" alt="云鲸航线主题侧栏下方的飞鲸与灯塔浮岛" fetchpriority="high" decoding="async">
+            <img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" alt="Aevora 意识空间的历史回放，显示记忆之间的关联、检查器与时间线" fetchpriority="high" decoding="async">
           </a>
-          <figcaption>意识空间 · 记忆与会话星图</figcaption>
+          <figcaption>界面对照 · 云鲸航线侧栏与意识空间回放</figcaption>
         </figure>
         <div class="feature-summary">
-          <p>Aevora 把文字对话、实时语音和桌面陪伴放在一个应用里。可以给伙伴设定角色，之前聊过的话题也能接着聊。</p>
+          <p>从伙伴动态回到昨天的任务，核对材料，继续委派下一步。想知道一句回复从何而来，可以在意识空间里沿着引用找到当时的记忆。</p>
           <dl class="feature-facts">
             <div><dt>项目角色</dt><dd>项目作者</dd></div>
-            <div><dt>核心能力</dt><dd>角色、记忆、上下文溯源、工具与语音</dd></div>
+            <div><dt>核心能力</dt><dd>长期记忆、请求溯源、跨天目标、方法试用</dd></div>
           </dl>
           <div class="project-tags"><span>Electron</span><span>TypeScript</span><span>Cordis</span></div>
           <div class="project-actions"><a class="action action-primary" href="/zh/projects/aevora/">项目深度解析 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
@@ -73,35 +75,46 @@
         <div class="feature-heading">
           <p class="works-status">0.7.1 · 源码预览</p>
           <h3 id="aetherloom-title">Aetherloom</h3>
-          <p class="feature-subtitle">面向小说写作与世界构建的桌面工作台</p>
+          <p class="feature-subtitle">小说写作、世界构建与角色模拟工作台</p>
         </div>
         <figure class="feature-visual">
           <a class="feature-image" href="/zh/projects/aetherloom/" aria-label="Aetherloom · 项目深度解析">
-            <img src="/assets/images/aetherloom-world-library-20261129.webp" width="1426" height="904" alt="Aetherloom 启动后的世界库，显示世界封面、搜索和创建世界入口" loading="lazy" decoding="async">
+            <img src="/assets/images/aetherloom-library-20261212.webp" width="1440" height="900" alt="Aetherloom 世界库，上方展示《雾街档案》封面，下方排列各个世界的卡片" loading="lazy" decoding="async">
           </a>
-          <figcaption>世界库 · 启动界面与示例世界</figcaption>
+          <figcaption>世界库 · 《雾街档案》与其他示例世界</figcaption>
         </figure>
         <div class="feature-summary">
-          <p>在同一个工作台里写小说，整理人物、地点和时间线。还可以试演不同的情节走向，把有用的片段留作写作灵感。</p>
+          <p>写到一场转折，核对当时发生了什么、角色知道什么、读者又看到了什么。从同一幕分出两条世界线，试演后把选中的对白带回原章。</p>
           <dl class="feature-facts">
             <div><dt>项目角色</dt><dd>项目作者</dd></div>
-            <div><dt>核心能力</dt><dd>世界档案、正文、文本模拟与灵感库</dd></div>
+            <div><dt>核心能力</dt><dd>本幕核对、角色记忆、世界线比较、读者稿</dd></div>
           </dl>
           <div class="project-tags"><span>Electron</span><span>FastAPI</span><span>SQLite</span></div>
           <div class="project-actions"><a class="action action-primary" href="/zh/projects/aetherloom/">项目深度解析 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aetherloom" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
-        <article class="works-small-project" aria-labelledby="magic-sandbox-title">
-          <a href="/zh/projects/magic-sandbox/" aria-label="《魔法沙盒》 · 查看玩法与实机画面">
-            <img src="/assets/magic-sandbox/main-menu.webp" width="1280" height="720" loading="lazy" decoding="async" alt="《魔法沙盒》的主菜单，背景是冰雪庭院">
+      <article class="featured-project" aria-labelledby="magic-sandbox-title">
+        <div class="feature-heading">
+          <p class="works-status">PC · 0.2 开发中</p>
+          <h3 id="magic-sandbox-title">《魔法沙盒》</h3>
+          <p class="feature-subtitle">第一人称 3D 魔法沙盒</p>
+        </div>
+        <figure class="feature-visual">
+          <a class="feature-image feature-image-magic" href="/zh/projects/magic-sandbox/" aria-label="《魔法沙盒》 · 查看玩法与实机画面">
+            <img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" alt="工坊的浅槽中央凝出一块可以落脚的实冰，右手握着魔杖" loading="lazy" decoding="async">
           </a>
-          <div>
-            <p class="works-status">PC · demo 0.1</p>
-            <h3 id="magic-sandbox-title">《魔法沙盒》</h3>
-            <p>第一人称 3D 沙盒。组合自己的法术，观察场景中的材料如何受热、冻结或受力。</p>
-            <div class="project-actions"><a class="action action-primary" href="/zh/projects/magic-sandbox/">查看玩法与实机画面 <span aria-hidden="true">→</span></a></div>
-          </div>
-        </article>
+          <figcaption>星拱山谷 · 工坊浅槽的凝冰试验</figcaption>
+        </figure>
+        <div class="feature-summary">
+          <p>一款以自由构筑法术为核心的单人游戏。魔法与物理模拟彼此交织，玩家的创造会在世界里留下持久的变化。</p>
+          <dl class="feature-facts">
+            <div><dt>项目角色</dt><dd>项目作者</dd></div>
+            <div><dt>核心能力</dt><dd>术式构筑、材料反应、物理模拟、世界状态保存</dd></div>
+          </dl>
+          <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
+          <div class="project-actions"><a class="action action-primary" href="/zh/projects/magic-sandbox/">查看玩法与实机画面 <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
       </section>
 
       <section id="algorithm-projects" class="works-section" tabindex="-1" aria-labelledby="algorithm-projects-title">
