@@ -1,154 +1,161 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="day" id="top">
 <head>
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <title>Selected Works | Lelov</title>
+  <meta name="theme-color" content="#fefdf9">
+  <title>Personal work | Lelov</title>
   <meta name="description" content="Selected work in agent engineering, AI products, algorithm research, and visual creation.">
   <link rel="canonical" href="https://lelov093.github.io/projects/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Selected Works | Lelov">
+  <meta property="og:title" content="Personal work | Lelov">
   <meta property="og:description" content="Selected work in agent engineering, AI products, algorithm research, and visual creation.">
   <meta property="og:url" content="https://lelov093.github.io/projects/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-recall-replay.webp">
-  <meta property="og:image:alt" content="Aevora’s Cognitive Space showing linked memories, the inspector and the replay timeline">
-  <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=20261213-captures">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-galaxy.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
 </head>
-<body class="page-projects works-page">
+<body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="read-progress" aria-hidden="true"></div>
-  <div class="site-shell">
-    <header class="page-header">
-      <div class="content nav-holder">
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/en/" class="brand">Lelov</a>
-          <div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-          <div class="languages" aria-label="Language"><a href="/projects/" lang="en" aria-current="page">EN</a><a href="/zh/projects/" lang="zh-CN">中文</a></div>
-        </nav>
+  <header class="mast">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/en/">Home</a>
+      <a aria-current="page" href="/projects/">Personal work</a>
+      <a href="/projects/aigc/"><span>Visual Works</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+    </nav>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/zh/projects/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <button class="theme" data-action="theme" hidden aria-label="Use dark theme"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="showcase" data-subject="aevora">
+      <div class="scenery" aria-hidden="true"><div class="paint"></div></div>
+      <div class="exhibit-head">
+        <h1 class="shelf-title"><span>Personal work</span><em>Works</em></h1>
+        <div class="cats" role="group" aria-label="Work categories">
+          <button data-cat="product-projects"><span>Projects</span><small>03</small></button>
+          <button data-cat="algorithm-projects"><span>Research</span><small>02</small></button>
+          <button data-cat="creative-work"><span>Fiction</span><small>01</small></button>
+        </div>
       </div>
-    </header>
-    <main id="main-content" class="content projects-main works-main" tabindex="-1">
-      <header class="works-hero">
-        <p class="eyebrow">Portfolio</p>
-        <h1>Selected Works</h1>
-      </header>
-      <nav class="project-categories" aria-label="Work by category">
-        <a href="#product-projects" data-section-link="product-projects">Featured Projects</a>
-        <a href="#algorithm-projects" data-section-link="algorithm-projects">Research &amp; Engineering</a>
-        <a id="visual-creation" href="/projects/aigc/">AIGC &amp; Visual Creation <span aria-hidden="true">↗</span></a>
-        <a href="#creative-work" data-section-link="creative-work">Original Works</a>
-      </nav>
-
-      <section id="product-projects" class="works-section" tabindex="-1" aria-labelledby="product-projects-title">
-        <h2 id="product-projects-title">Featured Projects</h2>
-      <article class="featured-project" aria-labelledby="aevora-title">
-        <div class="feature-heading">
-          <p class="works-status">Source preview</p>
-          <h3 id="aevora-title">Aevora</h3>
-          <p class="feature-subtitle">A desktop AI companion for ongoing conversations and projects</p>
-        </div>
-        <figure class="feature-visual">
-          <a class="feature-image feature-image-aevora" href="/projects/aevora/" aria-label="Aevora · Project Deep Dive">
-            <img src="/assets/images/aevora-cloud-whale.webp" width="504" height="1248" alt="The Cloud Whale Route sidebar with a flying whale and a floating island with a lighthouse" fetchpriority="high" decoding="async">
-            <img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" alt="Aevora’s Cognitive Space showing linked memories, the inspector and the replay timeline" fetchpriority="high" decoding="async">
-          </a>
-          <figcaption>Cloud Whale Route sidebar and Cognitive Space replay, shown side by side</figcaption>
-        </figure>
-        <div class="feature-summary">
-          <p>Resume yesterday’s task from the activity feed, check the materials and delegate the next step. In Cognitive Space, trace a reply back to the memories that informed it.</p>
-          <dl class="feature-facts">
-            <div><dt>Role</dt><dd>Project author</dd></div>
-            <div><dt>Capabilities</dt><dd>Long-term memory, request tracing, resumable goals, method trials</dd></div>
-          </dl>
-          <div class="project-tags"><span>Electron</span><span>TypeScript</span><span>Cordis</span></div>
-          <div class="project-actions"><a class="action action-primary" href="/projects/aevora/">Project Deep Dive <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="featured-project featured-project-alternate" aria-labelledby="aetherloom-title">
-        <div class="feature-heading">
-          <p class="works-status">0.7.1 · Source preview</p>
-          <h3 id="aetherloom-title">Aetherloom</h3>
-          <p class="feature-subtitle">A writing studio for fiction, worldbuilding and character simulation</p>
-        </div>
-        <figure class="feature-visual">
-          <a class="feature-image" href="/projects/aetherloom/" aria-label="Aetherloom · Project Deep Dive">
-            <img src="/assets/images/aetherloom-library-20261212.webp" width="1440" height="900" alt="The Aetherloom World Library with a panoramic cover and a row of world cards" loading="lazy" decoding="async">
-          </a>
-          <figcaption>World Library · Fog Street Archives and other sample worlds</figcaption>
-        </figure>
-        <div class="feature-summary">
-          <p>Check what happened, what each character knows and what readers have learned so far. Play out two branches of a scene and bring a line of dialogue back to the chapter.</p>
-          <dl class="feature-facts">
-            <div><dt>Role</dt><dd>Project author</dd></div>
-            <div><dt>Capabilities</dt><dd>Scene continuity, character memory, branch comparison, reader drafts</dd></div>
-          </dl>
-          <div class="project-tags"><span>Electron</span><span>FastAPI</span><span>SQLite</span></div>
-          <div class="project-actions"><a class="action action-primary" href="/projects/aetherloom/">Project Deep Dive <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aetherloom" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="featured-project" aria-labelledby="magic-sandbox-title">
-        <div class="feature-heading">
-          <p class="works-status">PC · 0.2 in development</p>
-          <h3 id="magic-sandbox-title">Spellwork Sandbox</h3>
-          <p class="feature-subtitle">A first-person 3D sandbox for spellcraft</p>
-        </div>
-        <figure class="feature-visual">
-          <a class="feature-image feature-image-magic" href="/projects/magic-sandbox/" aria-label="Spellwork Sandbox · Explore gameplay">
-            <img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" alt="A wand in the foreground and a patch of ice solid enough to stand on in the workshop basin" loading="lazy" decoding="async">
-          </a>
-          <figcaption>Spellwork Sandbox · Freezing water in the workshop basin</figcaption>
-        </figure>
-        <div class="feature-summary">
-          <p>A single-player game where spellcraft meets simulated physics. Spells interact with the materials around them, leaving lasting changes in the world.</p>
-          <dl class="feature-facts">
-            <div><dt>Role</dt><dd>Project author</dd></div>
-            <div><dt>Capabilities</dt><dd>Spell design, material interactions, physics, persistent world state</dd></div>
-          </dl>
-          <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
-          <div class="project-actions"><a class="action action-primary" href="/projects/magic-sandbox/">Explore gameplay <span aria-hidden="true">→</span></a></div>
-        </div>
-      </article>
-      </section>
-
-      <section id="algorithm-projects" class="works-section" tabindex="-1" aria-labelledby="algorithm-projects-title">
-        <h2 id="algorithm-projects-title">Research &amp; Engineering</h2>
-        <div class="works-research-grid">
-        <article class="works-research" aria-labelledby="gameagent-title">
-          <p class="works-status">Stage experiments complete</p>
-          <h3 id="gameagent-title">GameAgent-RL</h3>
-          <p>MiniGrid experiments on legality-only action masking and memory under partial observability, using PPO and RecurrentPPO.</p>
-          <p class="research-result">Masking eliminated illegal actions in DoorKey-5x5. In MemoryS11, only one of five recurrent seeds reliably used the cue.</p>
-          <div class="project-actions"><a class="action action-primary" href="/projects/gameagent-rl/">Research Details <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/GameAgent-RL" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="exhibit" aria-live="polite" aria-atomic="true">
+        <article data-entry="aevora">
+          <div class="kicker">01 / 03 &nbsp; · &nbsp; Desktop AI</div>
+          <h2>Aevora</h2>
+          <div class="deck">Desktop AI for companionship and collaboration</div>
+          <p>Aevora supports long-term memory, multi-day goals and trials of new working methods. Cognitive Space shows how memories enter a request and traces context back to its sources.</p>
+          <div class="row">
+            <a class="primary" href="/projects/aevora/">View project →</a>
+            <a class="quiet" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
         </article>
-        <article class="works-research" aria-labelledby="emotion-title">
-          <p class="works-status">Research concluded · Negative / mixed</p>
-          <h3 id="emotion-title">EmotionVector</h3>
-          <p>A study of trait representations in Qwen3-4B, comparing activation steering, prompt-only controls, and QLoRA.</p>
-          <p class="research-result">Target steering showed no credible gain. Prompt-only had the strongest descriptive task-quality result, and the QLoRA fallback was harmful.</p>
-          <div class="project-actions"><a class="action action-primary" href="/projects/emotionvector/">Research Details <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <article data-entry="aetherloom">
+          <div class="kicker">02 / 03 &nbsp; · &nbsp; Worldbuilding</div>
+          <h2>AetherLoom</h2>
+          <div class="deck">Fiction, worldbuilding and character simulation</div>
+          <p>AetherLoom tracks events, character knowledge and information available to readers. Authors can compare branching timelines, simulate characters and incorporate selected passages into a manuscript.</p>
+          <div class="row">
+            <a class="primary" href="/projects/aetherloom/">View project →</a>
+            <a class="quiet" href="https://github.com/Lelov093/Aetherloom" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
         </article>
-        </div>
-      </section>
-
-      <section id="creative-work" class="works-section" tabindex="-1" aria-labelledby="creative-work-title">
-        <h2 id="creative-work-title">Original Works</h2>
-        <article class="works-original">
-          <h3><span lang="zh-CN">《缄星之原》</span></h3>
-          <p>Original fantasy novel · In progress</p>
+        <article data-entry="magic-sandbox">
+          <div class="kicker">03 / 03 &nbsp; · &nbsp; Sandbox game</div>
+          <h2>Spellwork Sandbox</h2>
+          <div class="deck">Winter Thaw · First-person 3D incremental game</div>
+          <p>Begin by melting ice with your bare hand. Earn coins, improve your gear and learn magic as you uncover the valley and bring life back to a frozen world.</p>
+          <div class="row">
+            <a class="primary" href="/projects/magic-sandbox/">View project →</a>
+          </div>
         </article>
-      </section>
-      <footer class="page-bottom works-footer">
-        <a href="/en/"><span aria-hidden="true">←</span> Home</a>
-        <a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">More work on GitHub <span aria-hidden="true">↗</span></a>
-      </footer>
-    </main>
-  </div>
+        <article data-entry="gameagent-rl">
+          <div class="kicker">01 / 02 &nbsp; · &nbsp; Reinforcement learning</div>
+          <h2>GameAgent-RL</h2>
+          <div class="deck">Action masking and cue memory</div>
+          <p>A MiniGrid study of PPO and RecurrentPPO. Action masking eliminated invalid moves in DoorKey-5x5. Only one of five recurrent runs reliably used the cue in MemoryS11.</p>
+          <div class="row">
+            <a class="primary" href="/projects/gameagent-rl/">View project →</a>
+            <a class="quiet" href="https://github.com/Lelov093/GameAgent-RL" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article data-entry="emotionvector">
+          <div class="kicker">02 / 02 &nbsp; · &nbsp; Language models</div>
+          <h2>EmotionVector</h2>
+          <div class="deck">Trait representations and activation steering</div>
+          <p>A study of trait signals and response style in Qwen3-4B. Prompting alone gave the best task quality in this evaluation. Steering showed no reliable gain, and the tested QLoRA configuration reduced performance.</p>
+          <div class="row">
+            <a class="primary" href="/projects/emotionvector/">View project →</a>
+            <a class="quiet" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article data-entry="silastra">
+          <div class="kicker">01 / 01 &nbsp; · &nbsp; Original fiction</div>
+          <h2>Silastra</h2>
+          <div class="deck">Original fantasy novel</div>
+          <p>In progress</p>
+          <div class="row">
+            <a class="primary" href="/projects/silastra/">Explore the novel →</a>
+          </div>
+        </article>
+      </div>
+      <div class="rail" data-group="product-projects" role="group" aria-label="Select work">
+        <button data-work="aevora"><span class="thumb galaxy"></span><span><small>01 / AI</small><b>Aevora</b></span></button>
+        <button data-work="aetherloom"><span class="thumb library"></span><span><small>02 / Worlds</small><b>AetherLoom</b></span></button>
+        <button data-work="magic-sandbox"><span class="thumb magic"></span><span><small>03 / Game</small><b>Spellwork Sandbox</b></span></button>
+      </div>
+      <div class="rail" data-group="algorithm-projects" role="group" aria-label="Select work">
+        <button data-work="gameagent-rl"><span class="thumb grid"></span><span><small>01 / RL</small><b>GameAgent-RL</b></span></button>
+        <button data-work="emotionvector"><span class="thumb vector"></span><span><small>02 / LLM</small><b>EmotionVector</b></span></button>
+      </div>
+      <div class="rail" data-group="creative-work" role="group" aria-label="Select work">
+        <button data-work="silastra" disabled><span class="thumb story"></span><span><small>01 / Fiction</small><b>Silastra</b></span></button>
+      </div>
+    </section>
+    <section class="record pad">
+      <div class="kicker">Project notes</div>
+      <dl data-facts="aevora">
+        <div><dt>Status</dt><dd>Source preview</dd></div>
+        <div><dt>Platform</dt><dd>Windows x64</dd></div>
+        <div><dt>Technology</dt><dd>Electron · TypeScript · Cordis</dd></div>
+      </dl>
+      <dl data-facts="aetherloom">
+        <div><dt>Status</dt><dd>0.7.1 · Source build</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Technology</dt><dd>Electron · FastAPI · SQLite</dd></div>
+      </dl>
+      <dl data-facts="magic-sandbox">
+        <div><dt>Status</dt><dd>In development</dd></div>
+        <div><dt>Platform</dt><dd>PC · Windows</dd></div>
+        <div><dt>Technology</dt><dd>Godot 4 · GDScript · Jolt</dd></div>
+      </dl>
+      <dl data-facts="gameagent-rl">
+        <div><dt>Status</dt><dd>Experiments complete</dd></div>
+        <div><dt>Environment</dt><dd>MiniGrid</dd></div>
+        <div><dt>Technology</dt><dd>PPO · RecurrentPPO</dd></div>
+      </dl>
+      <dl data-facts="emotionvector">
+        <div><dt>Status</dt><dd>Completed</dd></div>
+        <div><dt>Environment</dt><dd>Qwen3-4B</dd></div>
+        <div><dt>Methods</dt><dd>Prompting · Activation steering · QLoRA</dd></div>
+      </dl>
+      <dl data-facts="silastra">
+        <div><dt>Status</dt><dd>In progress</dd></div>
+        <div><dt>Language</dt><dd>Chinese</dd></div>
+        <div><dt>Form</dt><dd>Fantasy</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/en/">Home</a><a href="/projects/">Personal work</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="Back to top"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

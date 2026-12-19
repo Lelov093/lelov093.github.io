@@ -1,145 +1,167 @@
 <!doctype html>
-<html lang="zh-CN" class="page-magic-sandbox">
+<html lang="zh-CN" data-mode="day" id="top">
 <head>
-  <meta name="theme-color" content="#faf9f6">
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《魔法沙盒》是一款以自由构筑法术为核心的第一人称 3D 单人沙盒游戏。魔法与物理模拟相结合，材料和环境会对法术产生反应，玩家留下的改变也会延续到下一次探索。">
-  <title>《魔法沙盒》 | Lelov</title>
-  <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/magic-sandbox.css?v=20261213-valley">
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <meta name="theme-color" content="#fefdf9">
+  <title>永冬消融 · 魔法沙盒｜Lelov</title>
+  <meta name="description" content="《永冬消融》是一款开发中的第一人称 3D 增量式魔法沙盒游戏。从徒手融冰开始，改良装备、学习魔法，探索晨光冰谷。">
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/magic-sandbox/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/magic-sandbox/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/magic-sandbox/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="《魔法沙盒》 | Lelov">
-  <meta property="og:description" content="《魔法沙盒》是一款以自由构筑法术为核心的第一人称 3D 单人沙盒游戏。魔法与物理模拟相结合，材料和环境会对法术产生反应，玩家留下的改变也会延续到下一次探索。">
+  <meta property="og:title" content="永冬消融 · 魔法沙盒｜Lelov">
+  <meta property="og:description" content="《永冬消融》是一款开发中的第一人称 3D 增量式魔法沙盒游戏。从徒手融冰开始，改良装备、学习魔法，探索晨光冰谷。">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/magic-sandbox/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/magic-sandbox/workshop-ice.webp">
-  <meta property="og:image:alt" content="手杖指向工坊浅槽，水面上凝出一片淡蓝色的冰，旁边显示温度读数">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/winter-dawn.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <link rel="stylesheet" href="/assets/magic-sandbox.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
+  <script src="/assets/magic-sandbox.js" defer></script>
 </head>
-<body class="project-detail">
-<a class="skip-link" href="#main-content">跳到正文</a>
-<div id="read-progress" aria-hidden="true"></div>
-<div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="语言"><a href="/projects/magic-sandbox/" lang="en">EN</a><a href="/zh/projects/magic-sandbox/" lang="zh-CN" aria-current="page">中文</a></div></nav></div></header>
-<main id="main-content" class="content case-main" tabindex="-1">
-  <nav class="breadcrumb" aria-label="面包屑导航"><a href="/zh/projects/">个人成果</a><span aria-hidden="true">/</span><span aria-current="page">《魔法沙盒》</span></nav>
-  <header class="case-heading magic-hero">
-    <div>
-      <h1>《魔法沙盒》</h1>
-      <p class="project-subtitle">第一人称 3D 沙盒 · Windows · 0.2 开发中</p>
-      <p class="case-lead">《魔法沙盒》是一款以自由构筑法术为核心的第一人称 3D 单人沙盒游戏。魔法与物理模拟相结合，材料和环境会对法术产生反应，玩家留下的改变也会延续到下一次探索。</p>
-      <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
-      <a class="magic-jump" href="#start">浏览开发版实机画面 <span aria-hidden="true">↓</span></a>
-    </div>
-    <figure class="case-figure">
-      <a href="/assets/magic-sandbox/workshop-ice.webp"><img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="手杖指向工坊浅槽，水面上凝出一片淡蓝色的冰，旁边显示温度读数"></a>
-      <figcaption>工坊浅槽 · 第一次凝冰，冰面温度降至 −12 °C</figcaption>
-    </figure>
-  </header>
-
-  <div class="magic-layout">
-    <nav id="page-directory" class="magic-directory" tabindex="-1" aria-label="本页目录">
-      <p aria-hidden="true">本页目录</p>
-      <ul>
-        <li><a href="#start" data-section-link="start">初入山谷</a></li>
-        <li><a href="#spellcraft" data-section-link="spellcraft">术式构筑</a></li>
-        <li><a href="#training" data-section-link="training">三种渡渠方式</a></li>
-        <li><a href="#controls" data-section-link="controls">试验与存档</a></li>
-      </ul>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="mast">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="/zh/">首页</a>
+      <a aria-current="page" href="/zh/projects/#magic-sandbox">个人成果</a>
+      <a href="/zh/projects/aigc/"><span>视觉创作</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
     </nav>
-
-    <div class="magic-article">
-      <section id="start" class="magic-section" tabindex="-1">
-        <h2>从工坊走进星拱山谷</h2>
-        <div id="workshop" class="magic-pair" tabindex="-1">
-          <div>
-            <p>对准浅槽按 <kbd>I</kbd> 记下水温，选中「凝冰」再按 <kbd>E</kbd> 施法。踏上刚结出的冰，试试它能否承重。换成「化冰」，脚下的路又会变回水面。</p>
-            <p>穿过北拱门，左边的石路通向冰水庭，右边的木路通向维修场。按 <kbd>M</kbd> 展开山谷图，选中目的地后按 <kbd>Enter</kbd>，沿金线就能找到路。</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/north-arcade.webp"><img src="/assets/magic-sandbox/north-arcade.webp" width="1280" height="800" loading="lazy" decoding="async" alt="从工坊的石拱门望向雪林，岔路两侧的路牌分别指向冰水庭与维修场"></a>
-            <figcaption>北廊试院 · 沿西侧的青旗前往冰水庭</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="spellcraft" class="magic-section" tabindex="-1">
-        <h2>把一次凝冰写成自己的术式</h2>
-        <div class="magic-pair">
-          <div>
-            <p>按 <kbd>Tab</kbd> 进入构筑，选择「自定义」里的「冷却」。图中的「晨雾」只有一步，等待 0.65 秒，在 0.83 米半径内移走 37.5 Q 的热量。静态预览里，水温从 18 °C 降到 −12 °C。</p>
-            <p>保存后可以继续调整半径，把新旧两个版本装进不同的快捷槽，再到同一片水面上比较每次能冻出多宽的冰。</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/spell-editor.webp"><img src="/assets/magic-sandbox/spell-editor.webp" width="1440" height="900" loading="lazy" decoding="async" alt="「晨雾」的术式构筑面板，左侧是冷却步骤，中间可调整热量、半径和等待时间，右侧显示预览"></a>
-            <figcaption>术式构筑 · 静态预览只计算材料变化，运动和碰撞要到场景中试</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="training" class="magic-section" tabindex="-1">
-        <h2>同一道断渠，三种走法</h2>
-        <div class="magic-topic magic-pair">
-          <div>
-            <h3>凝冰渡渠</h3>
-            <p>先在两岸附近各冻出一片冰，再沿同一条线向中间接。两片冰看起来快连上了，接缝却可能窄得走不过去。翻开图志找到最窄处，朝那里补一次凝冰。</p>
-            <p>走到对岸并站稳 0.3 秒，图志就会记下这次渡渠。即使后来冰面化开，这条记录也会保留。</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/canal-ice.webp"><img src="/assets/magic-sandbox/canal-ice.webp" width="1280" height="800" loading="lazy" decoding="async" alt="断渠两段蓝色冰面在中央接起，冰路延伸到金色小星仪所在的石岸"></a>
-            <figcaption>补冰后的步道 · 图志测得可通行宽度为 1.68 米</figcaption>
-          </figure>
-        </div>
-
-        <div class="magic-topic magic-pair">
-          <div>
-            <h3>架起断渠木桥</h3>
-            <p>在南岸西侧用绞车送出木板。按 <kbd>V</kbd> 标记其中一块，对另一块施放「固定」，让两块木板连成一座桥。再转动绞车，把桥推到对岸的支座上。</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/canal-bridge.webp"><img src="/assets/magic-sandbox/canal-bridge.webp" width="1600" height="900" loading="lazy" decoding="async" alt="两块相连的木板从绞车一侧横跨水面，另一端搭上北岸"></a>
-            <figcaption>断渠木桥 · 两块木板固定后一起落座</figcaption>
-          </figure>
-        </div>
-
-        <div class="magic-topic magic-pair">
-          <div>
-            <h3>搭浮台过水</h3>
-            <p>走上东侧浮台，朝对岸越过蓝色菱形半步。回头瞄准台心施放「引物」，或者直接朝对岸推动浮台。台面会沿轨道载着你前进，靠岸后就能走下来。</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/canal-float.webp"><img src="/assets/magic-sandbox/canal-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="玩家站在驶向北岸的木浮台上，脚下可见蓝色菱形和水面两侧的轨道"></a>
-            <figcaption>浮台渡渠途中 · 能载人过水，地图上仍不算固定步道</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="controls" class="magic-section" tabindex="-1">
-        <h2>试验与存档</h2>
-        <div class="magic-topic magic-pair">
-          <div id="experiments" tabindex="-1">
-            <h3>在副本里拆一次桥</h3>
-            <p>按 <kbd>F6</kbd> 复制当前现场，试着拆开木桥，或融掉一段冰路。按 <kbd>F7</kbd> 复位，再按 <kbd>F6</kbd> 返回。新术式和观察记录会留下，材料、位置和资源消耗只影响副本。</p>
-          </div>
-          <div>
-            <h3>回到原来的山谷</h3>
-            <p>按 <kbd>F5</kbd> 手动保存，按 <kbd>F9</kbd> 读回手动档。图志分别记录是否渡过断渠、现在还有没有路，以及北岸小星仪是否恢复供热。</p>
-          </div>
-        </div>
-        <div id="fire-spells" class="magic-topic" tabindex="-1">
-          <h3>关于版本</h3>
-          <p>本页六张实机图均来自 0.2 开发版的「断渠与冰水庭」阶段。当前版本使用 Godot 4.7.2，在 Windows 上离线运行。早期的火魔法专项训练属于 0.1 网页原型。</p>
-        </div>
-      </section>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/projects/magic-sandbox/" hreflang="en" lang="en">EN</a>
+      <button class="theme" data-action="theme" hidden aria-label="切换至星夜主题"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
     </div>
-  </div>
-  <footer class="page-bottom"><a href="/zh/projects/#product-projects">← 返回产品与项目</a></footer>
-</main>
-</div>
+  </header>
+  <main id="main-content" class="winter" tabindex="-1">
+    <header class="hero">
+      <a class="return project-return" href="/zh/projects/#magic-sandbox"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>返回个人成果</span></a>
+      <div class="intro-copy">
+        <div class="series"><span>魔法沙盒</span><b></b><small>Spellwork Sandbox</small></div>
+        <h1>
+           <span class="word-title">永冬消融</span>
+           <svg class="mark" viewBox="0 0 480 134" aria-hidden="true">
+            <defs><linearGradient id="thaw-ink" x1="0" x2=".95" y1="0" y2="1"><stop stop-color="var(--deep)"/><stop offset=".58" stop-color="var(--title)"/><stop offset="1" stop-color="var(--teal)"/></linearGradient></defs>
+            <use href="/assets/winter-thaw.svg#title-zh" fill="url(#thaw-ink)"/>
+           </svg>
+        </h1>
+        <div class="genre">第一人称 3D 增量式魔法沙盒游戏</div>
+        <p>永冬笼罩了这片世界，山谷、河流与昔日的道路都被冰雪覆盖。玩家将从徒手融冰开始，积累金币、改良装备、学习魔法，一步步让冰封的世界重现生机。</p>
+        <div class="line cta"><a class="primary" href="#wt-valley"><span>探索游戏</span><svg class="i" aria-hidden="true" style="transform:rotate(180deg)"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a><span class="meta">Windows · 开发中</span></div>
+      </div>
+      <small class="credit">场景概念图</small>
+    </header>
+    <nav class="chapters" id="page-directory" aria-label="本页目录">
+      <a href="#wt-valley">游戏介绍</a>
+      <a href="#wt-growth">装备与成长</a>
+      <a href="#wt-camp">营地复苏</a>
+      <a href="#wt-status">开发进展</a>
+    </nav>
+    <section class="block over" id="wt-valley">
+      <article>
+        <div class="kicker">01　 Game overview</div>
+        <h2>冰封的山谷</h2>
+        <p>在晨光冰谷的避风营地，一间亮着炉火的雪松木屋是探索的起点。屋外的石阶、道路和门扉都被厚冰覆盖。</p>
+        <p>冰层会随着热量的传入逐渐消融。沿着石阶清出一条小路，或是融开封住门锁的冰，探索的路线由玩家自己决定。</p>
+      </article>
+      <figure>
+        <button class="snap" data-shot="0"><img src="/assets/magic-sandbox/arrival.webp" width="1440" height="810" loading="lazy" decoding="async" alt="晨光冰谷 · 初入营地"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+        <figcaption class="figline"><span>晨光冰谷 · 开发版实机</span><button class="more" data-shot="0"><span>浏览实机画面</span> <svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button></figcaption>
+      </figure>
+    </section>
+    <section class="block growth" id="wt-growth">
+      <svg class="tracery" viewBox="-60 -60 120 120" aria-hidden="true"><use href="/assets/winter-thaw.svg#wt-insignia" transform="rotate(14)"/></svg>
+      <div class="kicker">02　 Equipment &amp; growth</div>
+      <h2>从掌心开始</h2>
+      <p>融化冰层可以获得金币。在营地购置新的工具和防寒装备，学习技能，逐渐提高融冰效率，延长在野外探索的时间。</p>
+      <div class="gear">
+        <div class="pick" role="group" aria-label="融冰工具">
+          <button data-tool="0" aria-controls="gear-0" aria-pressed="true" style="--tint:var(--tone1);--accent-ink:var(--sea)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 8-9 9-13 4l-5-7c-.7-1.6 1-2.5 2.5-1.4L8 14Z"/></svg><span>徒手融冰</span></button>
+          <button data-tool="1" aria-controls="gear-1" aria-pressed="false" style="--tint:var(--tone2);--accent-ink:var(--gold)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 18 2 11c-1-2.5 1-4 3-2l2 2V7a6 6 0 0 1 12 0v6l-2 5M7 18h11v4H7ZM13 6v8m-3-6 6 4m0-4-6 4"/></svg><span>暖绒手套</span></button>
+          <button data-tool="2" aria-controls="gear-2" aria-pressed="false" style="--tint:var(--tone3);--accent-ink:var(--red)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 22-2-2L13 9l2 2Zm7-11 2 2M14 6l4-4 1 3 3 1-4 4-4-1ZM6 2v6M3 5h6m10 10v5m-2.5-2.5h5"/></svg><span>火种棒</span></button>
+        </div>
+        <div aria-live="polite">
+          <article id="gear-0">
+            <figure>
+              <button class="snap" data-shot="2"><img src="/assets/magic-sandbox/palm.webp" width="1440" height="810" loading="lazy" decoding="async" alt="徒手融冰"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+              <figcaption class="figline"><span>开发版实机</span><span class="counter">01 / 03</span></figcaption>
+            </figure>
+            <h3>徒手融冰</h3>
+            <p>将掌心贴近冰面，利用自身的热量融化薄冰。寒冷会逐渐带走体温，需要适时返回木屋取暖。</p>
+          </article>
+          <article id="gear-1">
+            <figure>
+              <button class="snap" data-shot="3"><img src="/assets/magic-sandbox/mitt.webp" width="1440" height="810" loading="lazy" decoding="async" alt="暖绒手套"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+              <figcaption class="figline"><span>早期营地 · 开发版实机</span><span class="counter">02 / 03</span></figcaption>
+            </figure>
+            <h3>暖绒手套</h3>
+            <p>戴上暖绒手套，能够更快地融开冰层，减少持续融冰时的体温消耗。</p>
+          </article>
+          <article id="gear-2">
+            <figure>
+              <button class="snap" data-shot="4"><img src="/assets/magic-sandbox/lock-rod.webp" width="1440" height="810" loading="lazy" decoding="async" alt="火种棒"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+              <figcaption class="figline"><span>开发版实机</span><span class="counter">03 / 03</span></figcaption>
+            </figure>
+            <h3>火种棒</h3>
+            <p>火种棒能够将热量集中到杖尖，从一定距离持续融冰。能量耗尽后，可以回到营地补充。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="block reveal" id="wt-camp">
+      <div class="kicker">03　 Camp restoration</div>
+      <h2>营地的变化</h2>
+      <p>冰层下埋藏着道路、门锁和未曾开启的铜匣。清理阻塞的冰层，打开背风门，重新点燃营地的火塘。</p>
+      <p>再次回到山谷时，先前留下的融痕、清出的道路和已经打开的门，依然保留在原处。</p>
+      <figure class="comparison">
+        <div class="compare" style="--at:50%">
+          <img src="/assets/magic-sandbox/cleared.webp" width="1440" height="810" loading="lazy" decoding="async" alt="避风营地 · 局部复苏">
+          <img class="old" src="/assets/magic-sandbox/valley.webp" width="1440" height="810" loading="lazy" decoding="async" alt="避风营地 · 冰封状态">
+          <span class="bar"></span><span class="knob"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+          <span class="tag before">冰封状态</span><span class="tag after">局部复苏</span>
+          <input type="range" min="0" max="100" value="50" aria-label="拖动对比营地复苏前后">
+        </div>
+        <figcaption class="figline">
+          <div class="statepick"><button data-at="100">冰封状态</button><button data-at="50" aria-pressed="true">滑动对照</button><button data-at="0">局部复苏</button></div>
+          <button class="more" id="wt-expand" data-shot="5"><span>避风营地 · 查看实机</span><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="block status" id="wt-status">
+      <article>
+        <div class="kicker">04　 Development</div>
+        <h2>开发进展</h2>
+        <p>《永冬消融》是魔法沙盒项目中正在开发的第一人称增量游戏。当前版本已实现基础融冰、装备购买、技能学习、营地探索与进度保存。</p>
+        <p>后续计划扩展可探索区域，丰富魔法与装备体系，并逐步加入更大规模的环境恢复和自动化玩法。</p>
+        <div class="tech-list"><span>开发中</span><span>Windows</span><span>Godot 4</span><span>GDScript · Jolt</span></div>
+      </article>
+      <small class="credit">石路重现 · 场景概念图</small>
+    </section>
+    <div class="foot"><a class="return" href="/zh/projects/#magic-sandbox"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>返回个人成果</span></a></div>
+    <dialog class="viewer" aria-label="实机画面">
+      <section class="viewer-box">
+        <div class="vbar line"><div class="line"><button data-step="-1" aria-label="上一张"><svg class="i" aria-hidden="true" style="transform:rotate(180deg)"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button><span class="index"></span><button data-step="1" aria-label="下一张"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button></div><div class="line"><button data-zoom="-1" aria-label="缩小">−</button><span class="scale">100%</span><button data-zoom="1" aria-label="放大">＋</button><button class="fit" aria-label="适应窗口"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></button><button class="dismiss" aria-label="关闭"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div>
+        <div class="vstage"><img alt="" draggable="false"></div>
+        <div class="vbar line"><span class="label" aria-live="polite"></span><span class="build"></span></div>
+        <div class="thumbs">
+          <button aria-label="晨光冰谷 · 初入营地"><img src="/assets/magic-sandbox/arrival.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="雪松木屋"><img src="/assets/magic-sandbox/lodge.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="徒手融冰"><img src="/assets/magic-sandbox/palm.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="暖绒手套"><img src="/assets/magic-sandbox/mitt.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="火种棒"><img src="/assets/magic-sandbox/lock-rod.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="避风营地 · 冰封状态"><img src="/assets/magic-sandbox/valley.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="避风营地 · 局部复苏"><img src="/assets/magic-sandbox/cleared.webp" alt="" width="1440" height="810" loading="lazy"></button>
+        </div>
+      </section>
+    </dialog>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/zh/">首页</a><a href="/zh/projects/#magic-sandbox">个人成果</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="返回顶部"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

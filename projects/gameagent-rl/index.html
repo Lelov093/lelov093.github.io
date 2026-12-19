@@ -1,15 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="day" id="top">
 <head>
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="This MiniGrid study compares PPO with and without action masking, then tests how reliably a recurrent policy remembers an earlier cue.">
+  <meta name="theme-color" content="#fefdf9">
   <title>GameAgent-RL | Lelov</title>
-  <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <meta name="description" content="This MiniGrid study compares PPO with and without action masking, then tests how reliably a recurrent policy remembers an earlier cue.">
   <link rel="canonical" href="https://lelov093.github.io/projects/gameagent-rl/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/gameagent-rl/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/gameagent-rl/">
@@ -17,25 +13,138 @@
   <meta property="og:title" content="GameAgent-RL | Lelov">
   <meta property="og:description" content="This MiniGrid study compares PPO with and without action masking, then tests how reliably a recurrent policy remembers an earlier cue.">
   <meta property="og:url" content="https://lelov093.github.io/projects/gameagent-rl/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/gameagent-track-b-seeds.png">
-  <meta property="og:image:alt" content="Memory accuracy for each of five training seeds">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/maze-observer.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
 </head>
-<body class="project-detail page-gameagent-rl">
-<a class="skip-link" href="#main-content">Skip to content</a>
-<div id="read-progress" aria-hidden="true"></div>
-<div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/projects/gameagent-rl/" lang="en" aria-current="page">EN</a><a href="/zh/projects/gameagent-rl/" lang="zh-CN">中文</a></div></nav></div></header>
-<main id="main-content" class="content case-main" tabindex="-1"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/#algorithm-projects">Algorithms & research</a><span aria-hidden="true">/</span><span>GameAgent-RL</span></nav><header class="case-heading"><p class="eyebrow">Research Deep Dive · Reinforcement Learning</p><h1>GameAgent-RL</h1><p class="case-lead">This MiniGrid study compares PPO with and without action masking, then tests how reliably a recurrent policy remembers an earlier cue.</p><div class="case-meta"><span>MiniGrid</span><span>PyTorch</span><span>V1 · Study completed</span></div></header><p class="research-finding">Across five training seeds, one recurrent policy’s memory accuracy fell from 100% to 49% when its state was reset. <a href="#results">See results by seed ↓</a></p>
-<nav id="page-directory" class="case-directory" tabindex="-1" aria-label="Research contents"><a href="#questions" data-section-link="questions">Questions</a><a href="#methods" data-section-link="methods">Methods</a><a href="#protocol" data-section-link="protocol">Protocol</a><a href="#results" data-section-link="results">Results</a><a href="#conclusions" data-section-link="conclusions">Conclusions & reproduction</a></nav><section id="questions" class="case-section" tabindex="-1"><div><span class="case-index">01</span><h2>Questions</h2></div><div class="case-body"><p>Track A measures how action masking affects PPO’s learning speed and final performance. The mask marks legal actions without revealing a route or the goal.</p><p>Track B tests whether a recurrent policy uses a cue it saw at the start to choose a branch after the cue has disappeared.</p></div></section>
-<section id="methods" class="case-section" tabindex="-1"><div><span class="case-index">02</span><h2>Methods</h2></div><div class="case-body"><p>Track A implements PPO and Masked PPO in PyTorch, including rollouts, GAE, clipped objectives, entropy and value losses, gradient clipping, and checkpoints. Both runs use the same network, optimizer, and training budget. The mask changes which actions the policy can sample.</p><p>Track B uses SB3 PPO and SB3-Contrib RecurrentPPO. B2-R resets hidden and cell states in the same checkpoint when the cue leaves view, testing whether decisions depend on recurrent state.</p><dl class="module-list">
-<div><dt><a href="https://github.com/Lelov093/GameAgent-RL/tree/main/src/gameagent_rl/envs">Environment and observations</a></dt><dd>DoorKey exposes five actions: turn left, turn right, move forward, pick up, and toggle. The mask reports current legality. In MemoryS11 the initial cue is visible at reset and must be recalled at a later junction.</dd></div>
-<div><dt><a href="https://github.com/Lelov093/GameAgent-RL/tree/main/src/gameagent_rl/ppo">PPO / Masked PPO</a></dt><dd>Track A changes the policy distribution while keeping the actor–critic, rollout, and update pipeline shared, isolating the effect of masking on invalid actions and learning speed.</dd></div>
-<div><dt><a href="https://github.com/Lelov093/GameAgent-RL/tree/main/experiments">Training and evaluation</a></dt><dd>Each training seed produces a final checkpoint. Development curves describe learning over time, while the frozen environments provide a common final comparison.</dd></div>
-</dl></div></section>
-<section id="protocol" class="case-section" tabindex="-1"><div><span class="case-index">03</span><h2>Protocol</h2></div><div class="case-body"><div class="table-scroll" role="region" tabindex="0" aria-label="Experimental protocol"><table class="case-table"><caption>Experimental protocol</caption><thead><tr><th scope="col">Item</th><th scope="col">Track A</th><th scope="col">Track B</th></tr></thead><tbody><tr><th scope="row">Environment</th><td>DoorKey-5x5</td><td>MemoryS11 + Research Change 001</td></tr><tr><th scope="row">Training seeds</th><td>1001–1005</td><td>1001–1005</td></tr><tr><th scope="row">Steps per training seed</th><td>100,000</td><td>500,000</td></tr><tr><th scope="row">Frozen environment seeds</th><td>3001–3100</td><td>3001–3100</td></tr><tr><th scope="row">Policy evaluation</th><td>Final checkpoint · deterministic</td><td>Final checkpoint · deterministic</td></tr></tbody></table></div><p>Inputs use deterministic one-hot local categorical observations and direction, excluding mission text. Track B only fixes the initial pose so the cue is visible, retaining native maps, cue randomness, and rewards. Frozen evaluation is not used for checkpoint selection, tuning, or extra training; learning efficiency comes from separate Development curves.</p></div></section>
-<section id="results" class="case-section" tabindex="-1"><div><span class="case-index">04</span><h2>Results</h2></div><div class="case-body"><div class="table-scroll" role="region" tabindex="0" aria-label="Track A · Frozen evaluation"><table class="case-table"><caption>Track A · Frozen evaluation</caption><thead><tr><th scope="col">Condition</th><th scope="col">Success</th><th scope="col">Mean return</th><th scope="col">Invalid actions</th></tr></thead><tbody><tr><th scope="row">A0 Random</th><td>25.4%</td><td>0.1115</td><td>53.16%</td></tr><tr><th scope="row">A0-M Masked Random</th><td>55.0%</td><td>0.2829</td><td>0.00%</td></tr><tr><th scope="row">A1 Own PPO</th><td>95.6%</td><td>0.9219</td><td>53.56%</td></tr><tr><th scope="row">A2 Own Masked PPO</th><td>100.0%</td><td>0.9641</td><td>0.00%</td></tr></tbody></table></div><p>Each of the five training seeds was evaluated over 100 frozen episodes. A2 matched or exceeded A1’s success rate for every seed. On the separate Development panel, A2 reached 80% success after 25,000 steps. A1 needed 50,000.</p><figure class="case-figure research-figure"><img src="/assets/images/gameagent-track-a-frozen.png" width="1962" height="784" alt="Frozen performance across Track A conditions; exact values are in the preceding table" loading="lazy" decoding="async"><figcaption>Source: GameAgent-RL public experiment figures</figcaption></figure><div class="table-scroll" role="region" tabindex="0" aria-label="Track B · Frozen memory accuracy"><table class="case-table"><caption>Track B · Frozen memory accuracy</caption><thead><tr><th scope="col">Condition</th><th scope="col">Five-seed mean</th><th scope="col">Seed 1002</th><th scope="col">Other four seeds</th></tr></thead><tbody><tr><th scope="row">B1 Feed-forward PPO</th><td>45.0%</td><td>45.0%</td><td>45.0%</td></tr><tr><th scope="row">B2 RecurrentPPO</th><td>56.0%</td><td>100.0%</td><td>45.0%</td></tr><tr><th scope="row">B2-R State reset</th><td>45.8%</td><td>49.0%</td><td>45.0%</td></tr></tbody></table></div><p>Seed 1002 accounts for the entire increase in B2’s mean accuracy. Clearing its recurrent state reduced accuracy from 100% to 49%. The other four policies always took the same branch and scored 45%.</p><figure class="case-figure research-figure"><img src="/assets/images/gameagent-track-b-seeds.png" width="1457" height="808" alt="Track B memory across training seeds; only B2 seed 1002 reaches 100%" loading="lazy" decoding="async"><figcaption>Memory accuracy for each of the five training seeds.</figcaption></figure></div></section>
-<section id="conclusions" class="case-section" tabindex="-1"><div><span class="case-index">05</span><h2>Conclusions &amp; reproduction</h2></div><div class="case-body"><p>On DoorKey-5x5, masking eliminated invalid actions and reduced the number of steps needed to learn the task. Results on MemoryS11 depended on the training seed. Only one of the five runs produced a policy that reliably used the cue. These findings cover the tasks and training budgets tested here.</p><p>The repository includes code, configurations, summary data, figures, and representative replays. Repeating the frozen evaluation requires final checkpoints from a new training run or another local copy. The public release omits checkpoints and raw training logs.</p><p>The two replays use the same checkpoint from seed 1002. With its recurrent state intact, the policy chose correctly in all 100 frozen episodes. Clearing that state changed 51 of those choices from correct to incorrect. The replays show what this looked like at the junction.</p><div class="project-actions"><a class="action" href="https://github.com/Lelov093/GameAgent-RL/blob/main/assets/replays/track-b-b2-success.gif">Replay with memory ↗</a><a class="action" href="https://github.com/Lelov093/GameAgent-RL/blob/main/assets/replays/track-b-b2r-failure.gif">Replay after state reset ↗</a></div><div class="project-actions"><a class="action" href="https://github.com/Lelov093/GameAgent-RL/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Full results <span aria-hidden="true">↗</span></a><a class="action" href="https://github.com/Lelov093/GameAgent-RL/blob/main/README.md" target="_blank" rel="noopener noreferrer">Code, reproduction &amp; replays <span aria-hidden="true">↗</span></a></div></div></section>
-<footer class="page-bottom"><a href="/projects/#algorithm-projects">← Back to algorithms & research</a><a href="https://github.com/Lelov093/GameAgent-RL" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer></main>
-</div>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="mast">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/en/">Home</a>
+      <a aria-current="page" href="/projects/#gameagent-rl">Personal work</a>
+      <a href="/projects/aigc/"><span>Visual Works</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+    </nav>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/zh/projects/gameagent-rl/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <button class="theme" data-action="theme" hidden aria-label="Use dark theme"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <header class="rl-intro">
+      <a class="return project-return" href="/projects/#gameagent-rl"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>Back to projects</span></a>
+      <div class="rl-art"><img src="/assets/images/maze-observer.webp" width="1760" height="990" alt="An observer looking down at a glass maze with diverging paths" fetchpriority="high" decoding="async"></div>
+      <div class="rl-copy">
+        <div class="kicker">MiniGrid / Reinforcement learning</div>
+        <h1>GameAgent-RL</h1>
+        <h3>Action masking and cue memory</h3>
+        <p>Two MiniGrid studies examine how action masks constrain an agent’s choices and how recurrent policies use earlier cues to make later decisions.</p>
+        <div class="row">
+          <a href="#rl-studies" class="primary"><span>Experiments</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-down"/></svg></a>
+          <a class="quiet" href="https://github.com/Lelov093/GameAgent-RL" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <section class="pad rl-studies" id="rl-studies">
+      <div id="page-directory" class="kicker">01 &nbsp; Experiments</div>
+      <h2>Experiments and findings</h2>
+      <div class="rl-pair" id="questions">
+        <article>
+          <div class="rl-meta"><span>Track A · DoorKey-5x5</span><span>PPO</span></div>
+          <h3>Action masking</h3>
+          <p>Track A measures how action masking affects PPO’s learning speed and final performance. The mask marks legal actions without revealing a route or the goal.</p>
+          <div class="rl-finding"><span>Finding</span><b>With masking, PPO’s invalid action rate fell from 53.56% to zero and success rose from 95.6% to 100%.</b></div>
+        </article>
+        <article>
+          <div class="rl-meta"><span>Track B · MemoryS11</span><span>RecurrentPPO</span></div>
+          <h3>Cue memory</h3>
+          <p>Track B tests whether a recurrent policy uses a cue it saw at the start to choose a branch after the cue has disappeared.</p>
+          <div class="rl-finding"><span>Finding</span><b>Only one of five runs reliably used the cue. Resetting its recurrent state reduced accuracy from 100% to 49%.</b></div>
+        </article>
+      </div>
+      <div class="research-notes">
+        <details id="methods" class="research-detail">
+          <summary>Training methods and code</summary>
+          <div class="research-content">
+            <p>Track A implements PPO and Masked PPO in PyTorch, including rollouts, GAE, clipped objectives, entropy and value losses, gradient clipping, and checkpoints. Both runs use the same network, optimizer, and training budget. The mask changes which actions the policy can sample.</p>
+            <p>Track B uses SB3 PPO and SB3-Contrib RecurrentPPO. B2-R resets hidden and cell states in the same checkpoint when the cue leaves view, testing whether decisions depend on recurrent state.</p>
+            <dl class="module-list"><div><dt><a href="https://github.com/Lelov093/GameAgent-RL/tree/main/src/gameagent_rl/envs" target="_blank" rel="noopener noreferrer">Environment and observations</a></dt><dd>DoorKey exposes five actions: turn left, turn right, move forward, pick up, and toggle. The mask reports current legality. In MemoryS11 the initial cue is visible at reset and must be recalled at a later junction.</dd></div>
+            <div><dt><a href="https://github.com/Lelov093/GameAgent-RL/tree/main/src/gameagent_rl/ppo" target="_blank" rel="noopener noreferrer">PPO / Masked PPO</a></dt><dd>Track A changes the policy distribution while keeping the actor–critic, rollout, and update pipeline shared, isolating the effect of masking on invalid actions and learning speed.</dd></div>
+            <div><dt><a href="https://github.com/Lelov093/GameAgent-RL/tree/main/experiments" target="_blank" rel="noopener noreferrer">Training and evaluation</a></dt><dd>Each training seed produces a final checkpoint. Development curves describe learning over time, while the frozen environments provide a common final comparison.</dd></div>
+            </dl>
+          </div>
+        </details>
+        <details id="protocol" class="research-detail">
+          <summary>Protocol and training budget</summary>
+          <div class="research-content">
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Experimental protocol"><table class="case-table"><caption>Experimental protocol</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Track A</th><th scope="col">Track B</th></tr>
+            </thead>
+            <tbody><tr><th scope="row">Environment</th><td data-label="Track A">DoorKey-5x5</td><td data-label="Track B">MemoryS11 + Research Change 001</td></tr>
+            <tr><th scope="row">Training seeds</th><td data-label="Track A">1001–1005</td><td data-label="Track B">1001–1005</td></tr>
+            <tr><th scope="row">Steps per training seed</th><td data-label="Track A">100,000</td><td data-label="Track B">500,000</td></tr>
+            <tr><th scope="row">Frozen environment seeds</th><td data-label="Track A">3001–3100</td><td data-label="Track B">3001–3100</td></tr>
+            <tr><th scope="row">Policy evaluation</th><td data-label="Track A">Final checkpoint · deterministic</td><td data-label="Track B">Final checkpoint · deterministic</td></tr>
+            </tbody>
+            </table></div>
+            <p>Inputs use deterministic one-hot local categorical observations and direction, excluding mission text. Track B only fixes the initial pose so the cue is visible, retaining native maps, cue randomness, and rewards. Frozen evaluation is not used for checkpoint selection, tuning, or extra training; learning efficiency comes from separate Development curves.</p>
+          </div>
+        </details>
+        <details id="results" class="research-detail">
+          <summary>Evaluation tables and per-seed charts</summary>
+          <div class="research-content">
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Track A · Frozen evaluation"><table class="case-table"><caption>Track A · Frozen evaluation</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Success</th><th scope="col">Mean return</th><th scope="col">Invalid actions</th></tr>
+            </thead>
+            <tbody><tr><th scope="row">A0 Random</th><td data-label="Success">25.4%</td><td data-label="Mean return">0.1115</td><td data-label="Invalid actions">53.16%</td></tr>
+            <tr><th scope="row">A0-M Masked Random</th><td data-label="Success">55.0%</td><td data-label="Mean return">0.2829</td><td data-label="Invalid actions">0.00%</td></tr>
+            <tr><th scope="row">A1 Own PPO</th><td data-label="Success">95.6%</td><td data-label="Mean return">0.9219</td><td data-label="Invalid actions">53.56%</td></tr>
+            <tr><th scope="row">A2 Own Masked PPO</th><td data-label="Success">100.0%</td><td data-label="Mean return">0.9641</td><td data-label="Invalid actions">0.00%</td></tr>
+            </tbody>
+            </table></div>
+            <p>Each of the five training seeds was evaluated over 100 frozen episodes. A2 matched or exceeded A1’s success rate for every seed. On the separate Development panel, A2 reached 80% success after 25,000 steps. A1 needed 50,000.</p>
+            <figure class="case-figure research-figure"><img src="/assets/images/gameagent-track-a-frozen.png" width="1962" height="784" alt="Frozen performance across Track A conditions; exact values are in the preceding table" loading="lazy" decoding="async"><figcaption>Source: GameAgent-RL public experiment figures</figcaption></figure>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Track B · Frozen memory accuracy"><table class="case-table"><caption>Track B · Frozen memory accuracy</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Five-seed mean</th><th scope="col">Seed 1002</th><th scope="col">Other four seeds</th></tr>
+            </thead>
+            <tbody><tr><th scope="row">B1 Feed-forward PPO</th><td data-label="Five-seed mean">45.0%</td><td data-label="Seed 1002">45.0%</td><td data-label="Other four seeds">45.0%</td></tr>
+            <tr><th scope="row">B2 RecurrentPPO</th><td data-label="Five-seed mean">56.0%</td><td data-label="Seed 1002">100.0%</td><td data-label="Other four seeds">45.0%</td></tr>
+            <tr><th scope="row">B2-R State reset</th><td data-label="Five-seed mean">45.8%</td><td data-label="Seed 1002">49.0%</td><td data-label="Other four seeds">45.0%</td></tr>
+            </tbody>
+            </table></div>
+            <p>Seed 1002 accounts for the entire increase in B2’s mean accuracy. Clearing its recurrent state reduced accuracy from 100% to 49%. The other four policies always took the same branch and scored 45%.</p>
+            <figure class="case-figure research-figure"><img src="/assets/images/gameagent-track-b-seeds.png" width="1457" height="808" alt="Track B memory across training seeds; only B2 seed 1002 reaches 100%" loading="lazy" decoding="async"><figcaption>Memory accuracy for each of the five training seeds.</figcaption></figure>
+          </div>
+        </details>
+        <details id="reproduce" class="research-detail">
+          <summary>Reproduction and policy replays</summary>
+          <div class="research-content">
+            <p>The V1 experiments are complete. The repository includes code, configurations, summary data, figures, and representative replays. Repeating the frozen evaluation requires final checkpoints from a new training run or another local copy. The public release omits checkpoints and raw training logs.</p>
+            <p>The two replays use the same checkpoint from seed 1002. With its recurrent state intact, the policy chose correctly in all 100 frozen episodes. Clearing that state changed 51 of those choices from correct to incorrect. The replays show what this looked like at the junction.</p>
+            <div class="row"><a href="https://github.com/Lelov093/GameAgent-RL/blob/main/assets/replays/track-b-b2-success.gif" target="_blank" rel="noopener noreferrer">Replay with memory ↗</a><a href="https://github.com/Lelov093/GameAgent-RL/blob/main/assets/replays/track-b-b2r-failure.gif" target="_blank" rel="noopener noreferrer">Replay after state reset ↗</a></div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="pad rl-note" id="conclusions">
+      <div class="kicker">02 &nbsp; Interpretation</div>
+      <h2>Scope of the results</h2>
+      <p>On DoorKey-5x5, masking eliminated invalid actions and reduced the number of steps needed to learn the task. Results on MemoryS11 depended on the training seed. Only one of the five runs produced a policy that reliably used the cue. These findings cover the tasks and training budgets tested here.</p>
+      <div class="row">
+        <a class="quiet" href="https://github.com/Lelov093/GameAgent-RL/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Published results <span aria-hidden="true">↗</span></a>
+        <a class="quiet" href="https://github.com/Lelov093/GameAgent-RL/blob/main/README.md" target="_blank" rel="noopener noreferrer">Code and setup <span aria-hidden="true">↗</span></a>
+        <a class="quiet" href="/projects/#gameagent-rl"><span>Back to research</span> →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/en/">Home</a><a href="/projects/#gameagent-rl">Personal work</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="Back to top"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

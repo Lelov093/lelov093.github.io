@@ -1,154 +1,161 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mode="day" id="top">
 <head>
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <title>精选作品｜Lelov</title>
+  <meta name="theme-color" content="#fefdf9">
+  <title>个人成果｜Lelov</title>
   <meta name="description" content="Lelov 的精选作品，涵盖智能体工程、AI 产品、算法研究与生成式视觉创作。">
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="精选作品｜Lelov">
+  <meta property="og:title" content="个人成果｜Lelov">
   <meta property="og:description" content="Lelov 的精选作品，涵盖智能体工程、AI 产品、算法研究与生成式视觉创作。">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-recall-replay.webp">
-  <meta property="og:image:alt" content="Aevora 意识空间的历史回放，显示记忆之间的关联、检查器与时间线">
-  <link rel="stylesheet" href="/assets/site.css?v=20261208-projects">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=20261213-captures">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/aevora-galaxy.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
 </head>
-<body class="page-projects works-page">
+<body>
   <a class="skip-link" href="#main-content">跳到正文</a>
-  <div id="read-progress" aria-hidden="true"></div>
-  <div class="site-shell">
-    <header class="page-header">
-      <div class="content nav-holder">
-        <nav class="nav" aria-label="主导航">
-          <a href="/zh/" class="brand">Lelov</a>
-          <div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-          <div class="languages" aria-label="语言"><a href="/projects/" lang="en">EN</a><a href="/zh/projects/" lang="zh-CN" aria-current="page">中文</a></div>
-        </nav>
+  <header class="mast">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="/zh/">首页</a>
+      <a aria-current="page" href="/zh/projects/">个人成果</a>
+      <a href="/zh/projects/aigc/"><span>视觉创作</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+    </nav>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/projects/" hreflang="en" lang="en">EN</a>
+      <button class="theme" data-action="theme" hidden aria-label="切换至星夜主题"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="showcase" data-subject="aevora">
+      <div class="scenery" aria-hidden="true"><div class="paint"></div></div>
+      <div class="exhibit-head">
+        <h1 class="shelf-title"><span>个人成果</span><em>Works</em></h1>
+        <div class="cats" role="group" aria-label="成果分类">
+          <button data-cat="product-projects"><span>产品与项目</span><small>03</small></button>
+          <button data-cat="algorithm-projects"><span>算法与研究</span><small>02</small></button>
+          <button data-cat="creative-work"><span>原创作品</span><small>01</small></button>
+        </div>
       </div>
-    </header>
-    <main id="main-content" class="content projects-main works-main" tabindex="-1">
-      <header class="works-hero">
-        <p class="eyebrow">个人作品集</p>
-        <h1>精选作品</h1>
-      </header>
-      <nav class="project-categories" aria-label="成果分类">
-        <a href="#product-projects" data-section-link="product-projects">产品与项目</a>
-        <a href="#algorithm-projects" data-section-link="algorithm-projects">算法与研究</a>
-        <a id="visual-creation" href="/zh/projects/aigc/">生成式视觉创作 <span aria-hidden="true">↗</span></a>
-        <a href="#creative-work" data-section-link="creative-work">原创作品</a>
-      </nav>
-
-      <section id="product-projects" class="works-section" tabindex="-1" aria-labelledby="product-projects-title">
-        <h2 id="product-projects-title">产品与项目</h2>
-      <article class="featured-project" aria-labelledby="aevora-title">
-        <div class="feature-heading">
-          <p class="works-status">源码预览</p>
-          <h3 id="aevora-title">Aevora</h3>
-          <p class="feature-subtitle">面向长期陪伴与协作的桌面 AI 伙伴</p>
-        </div>
-        <figure class="feature-visual">
-          <a class="feature-image feature-image-aevora" href="/zh/projects/aevora/" aria-label="Aevora · 项目深度解析">
-            <img src="/assets/images/aevora-cloud-whale.webp" width="504" height="1248" alt="云鲸航线主题侧栏下方的飞鲸与灯塔浮岛" fetchpriority="high" decoding="async">
-            <img src="/assets/images/aevora-recall-replay.webp" width="1416" height="1116" alt="Aevora 意识空间的历史回放，显示记忆之间的关联、检查器与时间线" fetchpriority="high" decoding="async">
-          </a>
-          <figcaption>界面对照 · 云鲸航线侧栏与意识空间回放</figcaption>
-        </figure>
-        <div class="feature-summary">
-          <p>从伙伴动态回到昨天的任务，核对材料，继续委派下一步。想知道一句回复从何而来，可以在意识空间里沿着引用找到当时的记忆。</p>
-          <dl class="feature-facts">
-            <div><dt>项目角色</dt><dd>项目作者</dd></div>
-            <div><dt>核心能力</dt><dd>长期记忆、请求溯源、跨天目标、方法试用</dd></div>
-          </dl>
-          <div class="project-tags"><span>Electron</span><span>TypeScript</span><span>Cordis</span></div>
-          <div class="project-actions"><a class="action action-primary" href="/zh/projects/aevora/">项目深度解析 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="featured-project featured-project-alternate" aria-labelledby="aetherloom-title">
-        <div class="feature-heading">
-          <p class="works-status">0.7.1 · 源码预览</p>
-          <h3 id="aetherloom-title">Aetherloom</h3>
-          <p class="feature-subtitle">小说写作、世界构建与角色模拟工作台</p>
-        </div>
-        <figure class="feature-visual">
-          <a class="feature-image" href="/zh/projects/aetherloom/" aria-label="Aetherloom · 项目深度解析">
-            <img src="/assets/images/aetherloom-library-20261212.webp" width="1440" height="900" alt="Aetherloom 世界库，上方展示《雾街档案》封面，下方排列各个世界的卡片" loading="lazy" decoding="async">
-          </a>
-          <figcaption>世界库 · 《雾街档案》与其他示例世界</figcaption>
-        </figure>
-        <div class="feature-summary">
-          <p>写到一场转折，核对当时发生了什么、角色知道什么、读者又看到了什么。从同一幕分出两条世界线，试演后把选中的对白带回原章。</p>
-          <dl class="feature-facts">
-            <div><dt>项目角色</dt><dd>项目作者</dd></div>
-            <div><dt>核心能力</dt><dd>本幕核对、角色记忆、世界线比较、读者稿</dd></div>
-          </dl>
-          <div class="project-tags"><span>Electron</span><span>FastAPI</span><span>SQLite</span></div>
-          <div class="project-actions"><a class="action action-primary" href="/zh/projects/aetherloom/">项目深度解析 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/Aetherloom" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="featured-project" aria-labelledby="magic-sandbox-title">
-        <div class="feature-heading">
-          <p class="works-status">PC · 0.2 开发中</p>
-          <h3 id="magic-sandbox-title">《魔法沙盒》</h3>
-          <p class="feature-subtitle">第一人称 3D 魔法沙盒</p>
-        </div>
-        <figure class="feature-visual">
-          <a class="feature-image feature-image-magic" href="/zh/projects/magic-sandbox/" aria-label="《魔法沙盒》 · 查看玩法与实机画面">
-            <img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" alt="工坊的浅槽中央凝出一块可以落脚的实冰，右手握着魔杖" loading="lazy" decoding="async">
-          </a>
-          <figcaption>星拱山谷 · 工坊浅槽的凝冰试验</figcaption>
-        </figure>
-        <div class="feature-summary">
-          <p>一款以自由构筑法术为核心的单人游戏。魔法与物理模拟彼此交织，玩家的创造会在世界里留下持久的变化。</p>
-          <dl class="feature-facts">
-            <div><dt>项目角色</dt><dd>项目作者</dd></div>
-            <div><dt>核心能力</dt><dd>术式构筑、材料反应、物理模拟、世界状态保存</dd></div>
-          </dl>
-          <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
-          <div class="project-actions"><a class="action action-primary" href="/zh/projects/magic-sandbox/">查看玩法与实机画面 <span aria-hidden="true">→</span></a></div>
-        </div>
-      </article>
-      </section>
-
-      <section id="algorithm-projects" class="works-section" tabindex="-1" aria-labelledby="algorithm-projects-title">
-        <h2 id="algorithm-projects-title">算法与研究</h2>
-        <div class="works-research-grid">
-        <article class="works-research" aria-labelledby="gameagent-title">
-          <p class="works-status">阶段实验完成</p>
-          <h3 id="gameagent-title">GameAgent-RL</h3>
-          <p>在 MiniGrid 中用 PPO 和 RecurrentPPO 比较动作合法性掩码，并检验部分可观测条件下的线索记忆。</p>
-          <p class="research-result">掩码在 DoorKey-5x5 中消除了非法动作。MemoryS11 的五次循环策略训练中，只有一次稳定利用了线索。</p>
-          <div class="project-actions"><a class="action action-primary" href="/zh/projects/gameagent-rl/">研究详情 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/GameAgent-RL" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="exhibit" aria-live="polite" aria-atomic="true">
+        <article data-entry="aevora">
+          <div class="kicker">01 / 03 &nbsp; · &nbsp; Desktop AI</div>
+          <h2>Aevora</h2>
+          <div class="deck">面向长期陪伴与协作的桌面 AI 伙伴</div>
+          <p>Aevora 支持长期记忆、跨天目标管理与工作方法试用。意识空间记录每次请求中的记忆筛选过程，并提供上下文溯源与历史回放。</p>
+          <div class="row">
+            <a class="primary" href="/zh/projects/aevora/">查看详情 →</a>
+            <a class="quiet" href="https://github.com/Lelov093/Aevora" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
         </article>
-        <article class="works-research" aria-labelledby="emotion-title">
-          <p class="works-status">研究已结束 · 负向与混合结果</p>
-          <h3 id="emotion-title">EmotionVector</h3>
-          <p>研究 Qwen3-4B 的特质表征，比较激活引导、纯提示和 QLoRA 后训练。</p>
-          <p class="research-result">目标激活引导没有可信增益。纯提示的任务质量表现相对最好，QLoRA 备选方案则损害了表现。</p>
-          <div class="project-actions"><a class="action action-primary" href="/zh/projects/emotionvector/">研究详情 <span aria-hidden="true">→</span></a><a class="action" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <article data-entry="aetherloom">
+          <div class="kicker">02 / 03 &nbsp; · &nbsp; Worldbuilding</div>
+          <h2>AetherLoom</h2>
+          <div class="deck">小说写作、世界构建与角色模拟工作台</div>
+          <p>AetherLoom 按场景整理事件、角色记忆与读者可见信息，支持世界线分支、角色模拟与版本比较，并可将选定内容整合到章节和读者稿中。</p>
+          <div class="row">
+            <a class="primary" href="/zh/projects/aetherloom/">查看详情 →</a>
+            <a class="quiet" href="https://github.com/Lelov093/Aetherloom" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
         </article>
-        </div>
-      </section>
-
-      <section id="creative-work" class="works-section" tabindex="-1" aria-labelledby="creative-work-title">
-        <h2 id="creative-work-title">原创作品</h2>
-        <article class="works-original">
-          <h3>《缄星之原》</h3>
-          <p>原创西幻长篇小说 · 创作中</p>
+        <article data-entry="magic-sandbox">
+          <div class="kicker">03 / 03 &nbsp; · &nbsp; Sandbox game</div>
+          <h2>魔法沙盒</h2>
+          <div class="deck">永冬消融 · 第一人称 3D 增量游戏</div>
+          <p>从徒手融冰开始，积累金币、改良装备、学习魔法，探索冰层下的山谷，让被永冬笼罩的世界逐渐重现生机。</p>
+          <div class="row">
+            <a class="primary" href="/zh/projects/magic-sandbox/">查看详情 →</a>
+          </div>
         </article>
-      </section>
-      <footer class="page-bottom works-footer">
-        <a href="/zh/"><span aria-hidden="true">←</span> 首页</a>
-        <a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub 上的更多项目 <span aria-hidden="true">↗</span></a>
-      </footer>
-    </main>
-  </div>
+        <article data-entry="gameagent-rl">
+          <div class="kicker">01 / 02 &nbsp; · &nbsp; Reinforcement learning</div>
+          <h2>GameAgent-RL</h2>
+          <div class="deck">动作合法性掩码与线索记忆</div>
+          <p>在 MiniGrid 中使用 PPO 与 RecurrentPPO 比较动作掩码的效果。掩码消除了 DoorKey-5x5 中的非法动作。MemoryS11 的五次循环策略训练中，仅一次稳定利用了线索。</p>
+          <div class="row">
+            <a class="primary" href="/zh/projects/gameagent-rl/">查看详情 →</a>
+            <a class="quiet" href="https://github.com/Lelov093/GameAgent-RL" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article data-entry="emotionvector">
+          <div class="kicker">02 / 02 &nbsp; · &nbsp; Language models</div>
+          <h2>EmotionVector</h2>
+          <div class="deck">大语言模型的特质表征与激活引导</div>
+          <p>基于 Qwen3-4B 研究模型内部的特质信号与回答风格之间的关系。本次评估中，纯提示的任务质量最好，目标激活引导未显示可靠增益，QLoRA 配置下的任务表现有所下降。</p>
+          <div class="row">
+            <a class="primary" href="/zh/projects/emotionvector/">查看详情 →</a>
+            <a class="quiet" href="https://github.com/Lelov093/EmotionVector" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article data-entry="silastra">
+          <div class="kicker">01 / 01 &nbsp; · &nbsp; Original fiction</div>
+          <h2>缄星之原</h2>
+          <div class="deck">原创西方奇幻长篇小说</div>
+          <p>创作中</p>
+          <div class="row">
+            <a class="primary" href="/zh/projects/silastra/">进入小说专区 →</a>
+          </div>
+        </article>
+      </div>
+      <div class="rail" data-group="product-projects" role="group" aria-label="切换作品">
+        <button data-work="aevora"><span class="thumb galaxy"></span><span><small>01 / AI</small><b>Aevora</b></span></button>
+        <button data-work="aetherloom"><span class="thumb library"></span><span><small>02 / Worlds</small><b>AetherLoom</b></span></button>
+        <button data-work="magic-sandbox"><span class="thumb magic"></span><span><small>03 / Game</small><b>魔法沙盒</b></span></button>
+      </div>
+      <div class="rail" data-group="algorithm-projects" role="group" aria-label="切换作品">
+        <button data-work="gameagent-rl"><span class="thumb grid"></span><span><small>01 / RL</small><b>GameAgent-RL</b></span></button>
+        <button data-work="emotionvector"><span class="thumb vector"></span><span><small>02 / LLM</small><b>EmotionVector</b></span></button>
+      </div>
+      <div class="rail" data-group="creative-work" role="group" aria-label="切换作品">
+        <button data-work="silastra" disabled><span class="thumb story"></span><span><small>01 / Fiction</small><b>缄星之原</b></span></button>
+      </div>
+    </section>
+    <section class="record pad">
+      <div class="kicker">作品档案</div>
+      <dl data-facts="aevora">
+        <div><dt>当前进度</dt><dd>源码预览</dd></div>
+        <div><dt>运行平台</dt><dd>Windows x64</dd></div>
+        <div><dt>技术与方法</dt><dd>Electron · TypeScript · Cordis</dd></div>
+      </dl>
+      <dl data-facts="aetherloom">
+        <div><dt>当前进度</dt><dd>0.7.1 · 源码运行版</dd></div>
+        <div><dt>运行平台</dt><dd>Windows</dd></div>
+        <div><dt>技术与方法</dt><dd>Electron · FastAPI · SQLite</dd></div>
+      </dl>
+      <dl data-facts="magic-sandbox">
+        <div><dt>当前进度</dt><dd>开发中</dd></div>
+        <div><dt>运行平台</dt><dd>PC · Windows</dd></div>
+        <div><dt>技术与方法</dt><dd>Godot 4 · GDScript · Jolt</dd></div>
+      </dl>
+      <dl data-facts="gameagent-rl">
+        <div><dt>当前进度</dt><dd>阶段实验完成</dd></div>
+        <div><dt>实验环境</dt><dd>MiniGrid</dd></div>
+        <div><dt>技术与方法</dt><dd>PPO · RecurrentPPO</dd></div>
+      </dl>
+      <dl data-facts="emotionvector">
+        <div><dt>当前进度</dt><dd>研究已结束</dd></div>
+        <div><dt>实验环境</dt><dd>Qwen3-4B</dd></div>
+        <div><dt>技术与方法</dt><dd>纯提示 · 激活引导 · QLoRA</dd></div>
+      </dl>
+      <dl data-facts="silastra">
+        <div><dt>当前进度</dt><dd>创作中</dd></div>
+        <div><dt>语言</dt><dd>中文</dd></div>
+        <div><dt>体裁</dt><dd>西方奇幻</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/zh/">首页</a><a href="/zh/projects/">个人成果</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="返回顶部"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

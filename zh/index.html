@@ -1,34 +1,121 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mode="day" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="探索长期运行、持续学习的智能体与 AI 原生世界。">
+  <meta name="theme-color" content="#fefdf9">
   <title>Lelov｜个人介绍</title>
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js?v=20261018-personalwork" defer></script>
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=home-starlit-1">
+  <meta name="description" content="探索长期运行、持续学习的智能体与 AI 原生世界。">
+  <link rel="canonical" href="https://lelov093.github.io/zh/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://lelov093.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lelov｜个人介绍">
+  <meta property="og:description" content="探索长期运行、持续学习的智能体与 AI 原生世界。">
+  <meta property="og:url" content="https://lelov093.github.io/zh/">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/sky-city.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
   <script type="module" src="/assets/starlit/entry.js"></script>
 </head>
-<body class="page-home">
-<a class="skip-link" href="#main-content">跳到正文</a>
-<div id="read-progress" aria-hidden="true"></div>
-<div class="site-shell">
-
-  <header class="hero" id="home"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/" class="active" aria-current="page">首页</a><a href="/zh/projects/">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-CN" aria-current="page">中文</a></div></nav></div>
-    <div class="content hero-inner"><div><h1 class="hero-title">Lelov</h1><p class="hero-intro">探索能够持续学习、自我演化，并与人类及其他智能体长期交互的智能体。</p><button class="starlit-entry" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">✧</span> 开启一份星光礼物</button></div><a class="home-art" href="/zh/projects/aigc/?work=platform-bench">
-        <img src="/assets/gallery/platform-bench-preview.webp" width="900" height="506" alt="人物倚着木长椅，晨光落在身后的列车和站台上">
-        <span class="home-art-caption"><span>生成式视觉创作<small>站台一刻</small></span><span class="entry-arrow" aria-hidden="true">↗</span></span>
-      </a></div>
+<body class="home">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="mast">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="主导航">
+      <a aria-current="page" href="/zh/">首页</a>
+      <a href="/zh/projects/">个人成果</a>
+      <a href="/zh/projects/aigc/"><span>视觉创作</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+    </nav>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
+      <button class="theme" data-action="theme" hidden aria-label="切换至星夜主题"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
   </header>
-  <main id="main-content" tabindex="-1"><section class="about" id="about" aria-labelledby="about-heading"><div class="content"><div class="about-grid"><div class="about-intro"><h2 id="about-heading">关于我</h2><div class="accent-rule"></div><p>我目前主要关注 <strong>LLM-based Agent / Agentic AI</strong>，希望探索能够长期运行、持续学习、不断适应并自我演化的智能体，以及多个智能体之间更加复杂的交互、协作与社会智能。</p></div><article class="research-card" aria-labelledby="interest-1"><div class="card-inside"><div class="card-number" aria-hidden="true">01</div><h3 class="card-title" id="interest-1"><span class="cn">自进化智能体与持续学习</span><span class="en" lang="en">Self-Evolving Agents &amp; Continual Learning</span></h3><p>从经验中学习新技能，保留已有能力。</p></div></article>
-<article class="research-card" aria-labelledby="interest-2"><div class="card-inside"><div class="card-number" aria-hidden="true">02</div><h3 class="card-title" id="interest-2"><span class="cn">AI 情感陪伴与长期人机交互</span><span class="en" lang="en">AI Companionship &amp; Long-Term Human–AI Interaction</span></h3><p>长期相处中的情感回应与主动陪伴。</p></div></article>
-<article class="research-card" aria-labelledby="interest-3"><div class="card-inside"><div class="card-number" aria-hidden="true">03</div><h3 class="card-title" id="interest-3"><span class="cn">多智能体系统与社会智能</span><span class="en" lang="en">Multi-Agent Systems &amp; Social Intelligence</span></h3><p>多个智能体如何形成关系、协作与竞争。</p></div></article></div><div class="interest-row" id="interests"><div class="interest-label">同时，我也对一些相关 AI 方向保持兴趣：</div><div class="tags"><span class="tag tag-sage">RSI</span><span class="tag tag-apricot">AIGC</span><span class="tag tag-rose">情感计算</span><span class="tag tag-plum">多模态</span><span class="tag tag-sage">世界模型</span><span class="tag tag-blue">强化学习</span><span class="tag tag-plum">大模型后训练</span><span class="tag tag-blue">机器学习</span><span class="tag tag-blue">深度学习</span></div></div></div></section>
-  <section class="vision" id="vision" aria-labelledby="vision-heading"><div class="content"><h2 id="vision-heading">长期愿景</h2><div class="accent-rule"></div><div class="vision-grid"><article class="vision-card personal"><div class="vision-image"><picture><source type="image/webp" srcset="/assets/images/vision-personal-ai-1x.webp 1072w, /assets/images/vision-personal-ai-2x.webp 2144w" sizes="(max-width: 700px) 100vw, 850px"><img src="/assets/images/vision-personal-ai-2x.webp" alt="智能工作室主题画面" width="2144" height="1200" loading="lazy" decoding="async"></picture></div><div class="vision-text"><h3>类 JARVIS / FRIDAY 的个人 AI</h3><p>我的长期目标之一，是探索像电影《钢铁侠》中的 <strong>JARVIS / FRIDAY</strong> 那样的个人 AI。我希望它不仅能够回答问题、使用工具和处理日常事务，还能在长期相处中逐渐理解用户，积累记忆，感知情境，在适当的时候主动提供帮助，并从一次次交互与协作中不断学习和成长。</p></div></article>
-<article class="vision-card world"><div class="vision-image"><picture><source type="image/webp" srcset="/assets/images/vision-ai-world-1x.webp 1072w, /assets/images/vision-ai-world-2x.webp 2144w" sizes="(max-width: 700px) 100vw, 850px"><img src="/assets/images/vision-ai-world-2x.webp" alt="浮游城虚拟世界主题画面" width="2144" height="1200" loading="lazy" decoding="async"></picture></div><div class="vision-text"><h3>类 SAO 的 AI-Native 虚拟世界</h3><p>另一个长期梦想，是参与构建像 <strong>《刀剑神域》（Sword Art Online，SAO）</strong> 中那样高度沉浸的虚拟世界。</p><p>我所期待的 AI-Native 世界，不只是拥有广阔的场景与丰富的交互，更是一个能够持续运转、不断演化的世界。其中的角色不再只是按照固定脚本行动的 NPC，而是能够记住经历、建立关系、做出自己的选择，在与玩家、其他角色和世界的交互中不断学习、成长，共同书写属于这个世界的故事。</p></div></article></div></div></section></main>
-  <footer class="footer"><div class="content footer-content"><div class="footer-label">关于 AGI</div><div><p class="footer-description">我也持续关注并期待 <strong>AGI</strong> 的发展。现阶段，从 Agent 的记忆、学习、规划、决策与交互等具体问题出发，探索智能体如何在长期运行中积累经验、不断成长，并逐步走向更加自主、通用的智能。</p><div class="footer-links"><a href="/zh/projects/">浏览个人成果</a><a href="https://github.com/Lelov093">GitHub ↗</a></div></div><div class="footer-motto">Where starry strings ripple the mind.</div></div></footer>
-
-</div>
+  <main id="main-content" tabindex="-1">
+    <section class="horizon">
+      <div class="vista" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="kicker">Agentic AI &nbsp; / &nbsp; Virtual Worlds</div>
+        <h1 class="signature">Lelov<span>.</span></h1>
+        <p><span>探索能够持续学习、自我演化，</span><span>并与人类及其他智能体长期交互的智能体。</span></p>
+        <div class="row hero-links">
+          <a class="jump" href="#about"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-down"/></svg><span>个人介绍</span></a>
+          <a class="jump" href="#research"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#orbit"/></svg><span>研究方向</span></a>
+          <a class="starlit-entry" href="/zh/christmas-gift/" hidden>
+            <svg width="26" height="26" aria-hidden="true"><use href="/assets/atlas-icons.svg#gift"/></svg>
+            圣诞礼物
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="bio pad" id="about">
+      <div>
+        <div class="kicker">01 &nbsp; Profile</div>
+        <h2>个人介绍</h2>
+        <p>Lelov 主要关注 LLM-based Agent 与 Agentic AI，研究智能体在长期运行中的持续学习、环境适应与自我演化。</p>
+        <p>在多智能体系统中，关注智能体之间的交互、协作与竞争，以及由此形成的社会关系和社会智能。</p>
+      </div>
+      <a class="postcard" href="/zh/projects/aigc/?work=platform-bench">
+        <img src="/assets/gallery/platform-bench-preview.webp" width="900" height="506" alt="人物倚着木长椅，晨光落在身后的列车和站台上" loading="lazy" decoding="async">
+        <div><span><b>站台一刻</b><small>视觉创作</small></span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></div>
+      </a>
+    </section>
+    <section class="focus pad" id="research">
+      <div class="kicker">02 &nbsp; Research interests</div>
+      <h2>研究方向</h2>
+      <div class="interests">
+        <article>
+          <img src="/assets/images/memory-library.webp" width="960" height="540" alt="图书馆里，窗光照亮了书桌上方的记忆片段" loading="lazy" decoding="async">
+          <h3>自进化智能体与持续学习</h3>
+          <p>从经验中学习新技能，保留已有能力。</p>
+        </article>
+        <article>
+          <img src="/assets/images/ai-companion.webp" width="960" height="540" alt="雨夜，人与平板上浮现的虚拟伙伴相对而坐" loading="lazy" decoding="async">
+          <h3>AI 情感陪伴与长期人机交互</h3>
+          <p>长期人机交互中的情感回应与主动陪伴。</p>
+        </article>
+        <article>
+          <img src="/assets/images/canal-council.webp" width="960" height="540" alt="运河旁，团队围坐在地图前讨论路线" loading="lazy" decoding="async">
+          <h3>多智能体系统与社会智能</h3>
+          <p>多个智能体之间的关系、协作与竞争。</p>
+        </article>
+      </div>
+      <div class="related" id="interests">
+        <h3>相关兴趣</h3>
+        <ul class="interest-tags">
+          <li class="sage">RSI</li>
+          <li class="apricot">AIGC</li>
+          <li class="rose">情感计算</li>
+          <li class="plum">多模态</li>
+          <li class="sage">世界模型</li>
+          <li class="blue">强化学习</li>
+          <li class="plum">大模型后训练</li>
+          <li class="blue">机器学习</li>
+          <li class="blue">深度学习</li>
+        </ul>
+      </div>
+    </section>
+    <section class="nightfall pad" id="vision">
+      <div class="kicker">03 &nbsp; Long-term vision</div>
+      <h2>长期愿景</h2>
+      <div class="dreams">
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#orbit"/></svg><h3>类 JARVIS / FRIDAY 的个人 AI</h3>
+          <p>个人 AI 能够回答问题、使用工具和处理日常事务。在长期协作中逐步了解用户、积累记忆，结合当前情境主动提供适当的帮助，并从交互中持续学习。</p></article>
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#telescope"/></svg><h3>类 SAO 的 AI 原生虚拟世界</h3>
+          <p>探索持续运行、不断演化的沉浸式虚拟世界。角色能够记住经历、建立关系、自主选择，在与玩家、其他角色和环境的交互中学习与成长，共同影响世界的发展。</p></article>
+      </div>
+      <div class="related"><h3>关于 AGI</h3><p>持续关注通用人工智能的发展。现阶段从智能体的记忆、学习、规划、决策与交互出发，探索长期经验积累与自主能力的发展。</p></div>
+      <a class="browse" href="/zh/projects/"><span>浏览个人成果</span> →</a>
+    </section>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/zh/">首页</a><a href="/zh/projects/">个人成果</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="返回顶部"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

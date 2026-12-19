@@ -6,6 +6,9 @@
 @font-face {font-family:"Sl Kai";src:url(./fonts/wenkai.woff2) format("woff2");font-display:swap;}
 /* Subset of the site wordmark. See ../fonts/OFL.txt. */
 @font-face {font-family:"Sl Fraunces";src:url(./fonts/lelov.woff2) format("woff2");font-style:italic;font-display:swap;}
+html:has(.sl-loading) { scrollbar-gutter: auto; background: #101e32; }
+.sl-loading { min-height: 100dvh; display: grid; place-content: center; text-align: center; gap: 16px; }
+.sl-loading h1 { font: 24px/1.5 Georgia,"Sl Song",serif; color: #ead5af; }
 .sl-scene {
   position: fixed; inset: 0; margin: 0; border: 0; padding: 0;
   width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none;
@@ -246,8 +249,12 @@
 .sl-kept {position:absolute;left:50%;top:50%;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;}
 .sl-gift,.sl-orbit,.sl-wave {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
 .sl-gift {padding:0;border:0;background:transparent;cursor:pointer;transition:filter .35s;}
-.sl-gift:not(:disabled):hover { filter:brightness(1.18) drop-shadow(0 0 23px #ffcb754f); }
-.sl-gift:not(:disabled):hover span { filter:drop-shadow(0 0 14px #ffe7b530); }
+.sl-scene .sl-gift:focus-visible { outline:none; }
+.sl-gift:not(:disabled):is(:hover,:focus-visible) { filter:brightness(1.18) drop-shadow(0 0 23px #ffcb754f); }
+.sl-gift:not(:disabled):is(:hover,:focus-visible) span { filter:drop-shadow(0 0 14px #ffe7b530); }
+@media (forced-colors:active) {
+  .sl-scene .sl-gift:focus-visible { outline:2px solid Highlight; }
+}
 .sl-gift:disabled {pointer-events:none;}
 .sl-gift span,.sl-gift svg { display:block; width:100%; overflow:visible; }
 .sl-gift span { filter:drop-shadow(0 21px 21px #06102280); }

@@ -1,362 +1,357 @@
 <!doctype html>
-<html lang="en" class="page-aetherloom deep-dive">
+<html lang="en" data-mode="day" id="top">
 <head>
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102c55'/%3E%3Cpath d='M9 7h4v16h11v4H9z' fill='white'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="A broken bridge in Aetherloom 0.7.1 shows how writers check story facts, compare what characters know across branches and choose what to share with readers.">
-  <meta property="og:title" content="Aetherloom · Project Deep Dive | Lelov">
-  <meta property="og:description" content="A broken bridge in Aetherloom 0.7.1 shows how writers check story facts, compare what characters know across branches and choose what to share with readers.">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aetherloom-home-20261212.webp">
-  <title>Aetherloom · Project Deep Dive | Lelov</title>
+  <meta name="theme-color" content="#fefdf9">
+  <title>AetherLoom · Fiction and worldbuilding | Lelov</title>
+  <meta name="description" content="A local desktop workspace for long-form fiction, worldbuilding, character simulation, branching timelines and manuscript editing.">
   <link rel="canonical" href="https://lelov093.github.io/projects/aetherloom/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aetherloom/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aetherloom/">
   <meta property="og:type" content="article">
+  <meta property="og:title" content="AetherLoom · Fiction and worldbuilding | Lelov">
+  <meta property="og:description" content="A local desktop workspace for long-form fiction, worldbuilding, character simulation, branching timelines and manuscript editing.">
   <meta property="og:url" content="https://lelov093.github.io/projects/aetherloom/">
-  <meta property="og:image:alt" content="The Fog Street Archives home page with a cover, works and recently edited records">
-  <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/project-guide.css?v=20261213-captures">
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/loom-sky-archive.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <link rel="stylesheet" href="/assets/aetherloom.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
 </head>
-<body class="project-detail">
-<a class="skip-link" href="#main-content">Skip to content</a>
-<div id="read-progress" aria-hidden="true"></div>
-<div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-        <div class="languages" aria-label="Language"><a href="/projects/aetherloom/" lang="en" aria-current="page">EN</a><a href="/zh/projects/aetherloom/" lang="zh-CN">中文</a></div></nav></div></header>
-<main id="main-content" class="content case-main deep-main" tabindex="-1">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Personal Work</a><span aria-hidden="true">/</span><span aria-current="page">Aetherloom</span></nav>
-  <header id="overview" class="case-heading deep-heading" tabindex="-1">
-    <div>
-      <p class="eyebrow">Project Deep Dive</p>
-      <h1>Aetherloom</h1>
-      <p class="case-lead">Aetherloom is a local Windows app for novelists and worldbuilders. Several stories can share one world archive. While drafting a scene, writers can check a source, try different outcomes and bring a line of dialogue back to the chapter. They choose which details to share with readers when they export.</p>
-      <dl class="deep-meta">
-        <div><dt>Project type</dt><dd>Fiction and worldbuilding workspace</dd></div>
-        <div><dt>Public status</dt><dd>0.7.1 · Runs from source</dd></div>
-        <div><dt>Role</dt><dd>Project author</dd></div>
-        <div><dt>Core stack</dt><dd>Electron · FastAPI · SQLite</dd></div>
-      </dl>
-      <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aetherloom/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source and setup <span aria-hidden="true">↗</span></a><a class="action" href="#capabilities">Core capabilities <span aria-hidden="true">↓</span></a></div>
-    </div>
-    <figure class="case-figure deep-cover">
-      <a href="/assets/images/aetherloom-home-20261212.webp"><img src="/assets/images/aetherloom-home-20261212.webp" width="1440" height="900" alt="The Fog Street Archives home page with a cover, works and recently edited records" fetchpriority="high" decoding="async"></a>
-      <figcaption>Fog Street Archives · Works and reference material in a sample world</figcaption>
-    </figure>
-  </header>
-
-  <div class="guide-layout">
-    <nav id="page-directory" class="guide-directory" tabindex="-1" aria-label="On this page">
-      <p aria-hidden="true">On this page</p>
-      <ul>
-        <li><a href="#overview" data-section-link="overview">Overview</a></li>
-        <li><a href="#discovery" data-section-link="discovery">Design rationale</a></li>
-        <li><a href="#product-design" data-section-link="product-design">Product design and information architecture</a></li>
-        <li><a href="#architecture" data-section-link="architecture">Architecture and data model</a></li>
-        <li><a href="#capabilities" data-section-link="capabilities">Core capabilities</a></li>
-        <li><a href="#iteration" data-section-link="iteration">Public releases</a></li>
-        <li><a href="#technical" data-section-link="technical">Running Aetherloom and public resources</a></li>
-      </ul>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="mast">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/en/">Home</a>
+      <a aria-current="page" href="/projects/#aetherloom">Personal work</a>
+      <a href="/projects/aigc/"><span>Visual Works</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
     </nav>
-
-    <div id="product" class="guide-content">
-      <section id="discovery" class="guide-section" tabindex="-1">
-        <h2>Design rationale</h2>
-        <p>Suppose readers see a flood in chapter one. By chapter three the stone bridge has collapsed, but a courier hears the news in chapter five. Would he still take the road to the bridge in chapter four? Would an appendix for early readers give the collapse away?</p>
-        <p>To answer those questions, I wanted writers to be able to trace a passage back to its sources. Three tools informed the design.</p>
-        <dl class="guide-facts">
-          <div><dt>World Anvil</dt><dd>Its approach to organizing world entries, plots and manuscripts inspired separate places for confirmed facts, outlines and drafts.</dd></div>
-          <div><dt>Campfire</dt><dd>Its manuscript links inspired a way to look up a character or place directly from a passage.</dd></div>
-          <div><dt>Obsidian</dt><dd>Its backlinks inspired explicit links between a passage and a particular record. Each link keeps the source version, even when two characters share a name.</dd></div>
-        </dl>
-        <ul class="deep-links">
-          <li><a href="https://www.worldanvil.com/learn/workflows/writer-workflow">World Anvil</a></li>
-          <li><a href="https://campfirewriting.com/worldbuilding-tools">Campfire</a></li>
-          <li><a href="https://obsidian.md/help/plugins/backlinks">Obsidian Backlinks</a></li>
-        </ul>
-      </section>
-
-      <section id="product-design" class="guide-section" tabindex="-1">
-        <h2>Product design and information architecture</h2>
-        <figure class="path-diagram">
-          <figcaption>The writing path within a world</figcaption>
-          <ol class="deep-flow">
-            <li><strong>World Library → Archive and Works</strong>Characters, places and events belong to the world. Each work has its own chapters, scenes, originals and references.</li>
-            <li><strong>Passage → Simulation</strong>Choose the opening and what each character knows. A separate worldline keeps a copy of the starting source versions.</li>
-            <li><strong>Inspiration → Revision → Export</strong>Save a line of dialogue, revise the chapter and choose reference material for the point readers have reached.</li>
-          </ol>
-        </figure>
-        <dl class="guide-facts">
-          <div><dt>World facts</dt><dd>Can anyone cross? The archive records when the bridge fell. The scene check shows which facts apply before or after that event.</dd></div>
-          <div><dt>Character knowledge</dt><dd>Does the courier know? His simulation history distinguishes what he heard, what he witnessed and what he concluded before setting out.</dd></div>
-          <div><dt>Reader knowledge</dt><dd>By the end of chapter four, readers may only have seen the flood. The manuscript lists marked passages in reading order. Only explicit reveals and payoffs count as disclosed.</dd></div>
-        </dl>
-      </section>
-
-      <section id="architecture" class="guide-section" tabindex="-1">
-        <h2 id="technical-title">Architecture and data model</h2>
-        <figure class="path-diagram">
-          <figcaption>Desktop, local service and workspace</figcaption>
-          <ol class="deep-flow">
-            <li><strong>Electron / React</strong>The shell owns the tray, file dialogs and save-on-exit flow. The React workspace uses Tiptap for manuscript editing.</li>
-            <li><strong>FastAPI / Uvicorn</strong>Electron starts a loopback service. Edits and simulation commands reach the writing service and text runtime, which check revisions and commit conditions.</li>
-            <li><strong>SQLite and originals</strong>The workspace database holds canon, manuscript revisions, images and worldline records. The imports directory beside it keeps the original documents.</li>
-          </ol>
-        </figure>
-        <figure class="path-diagram">
-          <figcaption>How a worldline step is committed</figcaption>
-          <ol class="deep-flow">
-            <li><strong>Versioned source → frozen start</strong>Choose source revisions and passages. Opening checks resolve positions and rules before the line’s starting manifest is saved.</li>
-            <li><strong>Character knowledge → proposed action</strong>Each character receives their own evidence and delivered messages. Authors can submit actions or use rule-based progression. An enabled model adapter can propose an action.</li>
-            <li><strong>Rule resolution → committed step</strong>The runtime checks position, permissions and state, then records allowed changes or the reason for refusal. Replay, forks and inspiration references point to committed steps.</li>
-          </ol>
-        </figure>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/electron" target="_blank" rel="noopener noreferrer">Electron desktop source <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime source <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">World Archive source <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </section>
-
-      <section id="capabilities" class="guide-section" tabindex="-1">
-        <h2 id="product-title">Core capabilities</h2>
-        <p>The courier’s departure illustrates how writers can check a source, try out a scene and prepare a draft for readers.</p>
-        <ul class="deep-links deep-capability-links">
-          <li><a href="#world-library">World Library and covers</a></li>
-          <li><a href="#world-archive">World Archive, maps and timeline</a></li>
-          <li><a href="#works">Scene lookup and checks</a></li>
-          <li><a href="#simulation">Character memory and branches</a></li>
-          <li><a href="#inspirations">Inspiration Library</a></li>
-          <li><a href="#export">Reader drafts and exports</a></li>
-        </ul>
-        <section id="world-library" class="guide-section deep-capability" tabindex="-1">
-          <h3>World Library and covers</h3>
-          <p>Covers and favorite categories help authors return to the world they are writing in.</p>
-          <dl class="guide-facts">
-            <div>
-              <dt>Create and find worlds</dt>
-              <dd>Create a world or search by name or description. Filter the library to active or archived worlds.</dd>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/zh/projects/aetherloom/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <button class="theme" data-action="theme" hidden aria-label="Use dark theme"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main-content" class="loom" tabindex="-1">
+    <header class="library-intro pad" id="overview">
+      <a class="return project-return" href="/projects/#aetherloom"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>Back to projects</span></a>
+      <div class="intro-copy">
+        <div class="kicker">Worldbuilding &amp; Writing</div>
+        <h1 id="product">AetherLoom</h1>
+        <div class="deck">A workspace for fiction, worldbuilding and character simulation</div>
+        <p>A local desktop app for long-form fiction. Manage world lore, relationships, events and chapters together. Simulate characters, compare timelines and export a reader’s edition.</p>
+        <div class="row">
+          <a class="primary" href="#loom-tour"><span>Explore features</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-down"/></svg></a>
+          <a class="quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/Lelov093/Aetherloom">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <div id="page-directory" class="subnav">
+      <a href="#loom-tour">Workspace</a>
+      <a href="#loom-lines">Timelines</a>
+      <a href="#loom-writing">Writing</a>
+      <a href="#loom-info">Architecture</a>
+    </div>
+    <section class="pad tour" id="loom-tour">
+      <div class="kicker">01　 Workspace</div>
+      <h2 id="product-title">A workspace for each world</h2>
+      <div class="browser-layout" id="capabilities">
+        <div class="screen-picker" role="group" aria-label="Workspace views">
+          <button data-feature="home" aria-controls="screen-home"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#library-big"/></svg>Overview</button>
+          <button data-feature="archive" aria-controls="screen-archive"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#contact"/></svg>Characters</button>
+          <button data-feature="world" aria-controls="screen-world"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#map"/></svg>Scene notes</button>
+          <button data-feature="writing" aria-controls="screen-writing"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#feather"/></svg>Editor</button>
+          <button data-feature="checks" aria-controls="screen-checks"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#list-checks"/></svg>Checks</button>
+          <button data-feature="scene" aria-controls="screen-scene"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#messages-square"/></svg>Simulation</button>
+          <button data-feature="difference" aria-controls="screen-difference"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#git-branch"/></svg>Timelines</button>
+          <button data-feature="board" aria-controls="screen-board"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#layout-dashboard"/></svg>Idea board</button>
+          <button data-feature="fields" aria-controls="screen-fields"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#book-open"/></svg>Export</button>
+        </div>
+        <div class="screens" aria-live="polite">
+          <article class="function-body" id="screen-home" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-home-20261212.webp" width="1440" height="900" alt="AetherLoom · World overview" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>World overview</h3><p>The world overview brings together core settings and writing progress, with direct access to archives, scenes and chapters.</p></div>
+              <small>01 / 09</small>
             </div>
-            <div>
-              <dt>Browse covers</dt>
-              <dd>Drag a cover or focus the browser and use the arrow keys. Select Open to enter that world.</dd>
+            <details class="project-note" id="world-library">
+              <summary>World Library and covers</summary>
+              <dl>
+                <div><dt>Create and find worlds</dt><dd>Create a world or search by name or description. Filter the library to active or archived worlds.</dd></div>
+                <div><dt>Browse covers</dt><dd>Drag a cover or focus the browser and use the arrow keys. Select Open to enter that world.</dd></div>
+                <div><dt>World home and cover</dt><dd>Change the cover in the world settings to update both the library and the world home.</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-archive" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-archive-20261212.webp" width="1440" height="900" alt="AetherLoom · Characters and relationships" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Characters and relationships</h3><p>Review character profiles and relationships alongside experiences and memories from different scenes.</p></div>
+              <small>02 / 09</small>
             </div>
-            <div>
-              <dt>World home and cover</dt>
-              <dd>Change the cover in the world settings to update both the library and the world home.</dd>
+            <details class="project-note" id="world-archive">
+              <summary id="problem">Character categories, canon and sources</summary>
+              <p>The World Archive opens on a gallery of characters. Writers can trace a fact to its source or explore maps, relationships and the timeline.</p>
+              <dl>
+                <div><dt>Cards and categories</dt><dd>Search by name or alias, filter by category or status, check duplicate names and choose which fields appear on a card. One card can appear in several categories.</dd></div>
+                <div id="evidence"><dt>Canon and sources</dt><dd>Edit and save facts, events, and relationships in the object details. Attach an entire document or a selected passage as a source. An existing citation keeps pointing to the version it originally referenced.</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-world" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-world-20261212.webp" width="1440" height="900" alt="AetherLoom · Scenes and timelines" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Scenes and timelines</h3><p>Check when and where a scene takes place and who is present. Follow changes to the world in event order.</p></div>
+              <small>03 / 09</small>
             </div>
-          </dl>
-        </section>
-
-        <section id="world-archive" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="problem">World Archive, maps and timeline</h3>
-          <p>The World Archive opens on a gallery of characters. Writers can trace a fact to its source or explore maps, relationships and the timeline.</p>
-          <dl class="guide-facts">
-            <div>
-              <dt>Cards and categories</dt>
-              <dd>Search by name or alias, filter by category or status, check duplicate names and choose which fields appear on a card. One card can appear in several categories.</dd>
+            <details class="project-note" id="maps">
+              <summary>Maps, relationships and timelines</summary>
+              <dl>
+                <div><dt>Maps and locations</dt><dd>Import a base map or start from a blank canvas. Add regions, location markers, and nested maps. A marker opens its location card, which can also show where the location appears on other maps.</dd></div>
+                <div><dt>Relationships and timelines</dt><dd>Browse relationships across the world or start from one character’s direct connections. The timeline orders events by when they happened in the world. Select a period to see the cards, relationships, and maps for that time.</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-writing" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-writing-20261212.webp" width="1440" height="900" alt="AetherLoom · Chapter editor" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Chapter editor</h3><p>Move between the chapter outline, manuscript and references. Consult scene records and established facts while writing.</p></div>
+              <small>04 / 09</small>
             </div>
-            <div id="evidence">
-              <dt>Canon and sources</dt>
-              <dd>Edit and save facts, events, and relationships in the object details. Attach an entire document or a selected passage as a source. An existing citation keeps pointing to the version it originally referenced.</dd>
-            </div>
-            <div>
-              <dt>Maps and locations</dt>
-              <dd>Import a base map or start from a blank canvas. Add regions, location markers, and nested maps. A marker opens its location card, which can also show where the location appears on other maps.</dd>
-            </div>
-            <div>
-              <dt>Relationships and timelines</dt>
-              <dd>Browse relationships across the world or start from one character’s direct connections. The timeline orders events by when they happened in the world. Select a period to see the cards, relationships, and maps for that time.</dd>
-            </div>
-          </dl>
-          <div class="guide-gallery">
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-archive-20261212.webp"><img src="/assets/images/aetherloom-archive-20261212.webp" width="1440" height="900" alt="Character cards in the world archive with a preview of Eve on the right" loading="lazy" decoding="async"></a>
-              <figcaption>Character archive · Distinguish namesakes by ID and alias</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-world-20261212.webp"><img src="/assets/images/aetherloom-world-20261212.webp" width="1440" height="900" alt="The scene check lists characters, places, relationships and recent events at a point in story time" loading="lazy" decoding="async"></a>
-              <figcaption>Scene check · Facts in effect at this point in the story</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="works" class="guide-section deep-capability" tabindex="-1">
-          <h3>Scene lookup and checks</h3>
-          <div class="guide-split">
-            <div>
+            <details class="project-note" id="works">
+              <summary>Source lookup, notes and revisions</summary>
               <p>Organize the manuscript and outline by volume, chapter and scene. Imports retain the original TXT, Markdown, DOCX or PDF file. Moving unassigned material into a work preserves its versions and references.</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>Look up a passage</dt>
-                  <dd>Select “stone bridge” and press <code>Ctrl+K</code> to open the scene lookup. Follow a backlink on the location card to the original passage, then return to the sentence you were editing.</dd>
-                </div>
-                <div>
-                  <dt>Check the scene</dt>
-                  <dd>Pick a year or look just before or after an event to check people, places and relationships. This leaves the scene date and the reader’s place in the story unchanged.</dd>
-                </div>
-                <div>
-                  <dt>Reveals and continuity</dt>
-                  <dd>Review clues and reveals through this scene. If the app flags a location, age or overlapping dates, trace the issue to the source or record why an omission or misdirection is intentional.</dd>
-                </div>
-                <div>
-                  <dt>Notes, revisions and illustrations</dt>
-                  <dd>Add inline notes and preview matches across chapters before replacing text. If versions still match, undo the last replacement. PNG, JPEG and WebP illustrations stay with the manuscript version.</dd>
-                </div>
+              <dl>
+                <div><dt>Look up a passage</dt><dd>Select text and press <code>Ctrl+K</code> to open the scene lookup. Follow a backlink on the record to the cited passage, then return to the sentence being edited.</dd></div>
+                <div><dt>Notes, revisions and illustrations</dt><dd>Add inline notes and preview matches across chapters before replacing text. If versions still match, undo the last replacement. PNG, JPEG and WebP illustrations stay with the manuscript version.</dd></div>
               </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-checks" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-checks-20261212.webp" width="1280" height="720" alt="AetherLoom · Consistency checks" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Consistency checks</h3><p>Review potential conflicts between the draft and existing records. The author decides which changes to make.</p></div>
+              <small>05 / 09</small>
             </div>
-            <div class="capture-stack">
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-writing-20261212.webp"><img src="/assets/images/aetherloom-writing-20261212.webp" width="1440" height="900" alt="The writing workspace with the outline on the left, manuscript in the centre and references on the right" loading="lazy" decoding="async"></a>
-                <figcaption>Writing workspace · Outline, draft and references</figcaption>
-              </figure>
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-checks-20261212.webp"><img src="/assets/images/aetherloom-checks-20261212.webp" width="1280" height="720" alt="A consistency check compares records of a character’s location and age with their sources" loading="lazy" decoding="async"></a>
-                <figcaption>Consistency check · Compare both records and their sources</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <section id="simulation" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="experience">Character memory and branches</h3>
-          <div class="guide-split">
-            <div>
-              <p>Select the passage where the courier sets out and start a simulation. Its events stay on a separate worldline. The author decides what becomes canon.</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>Check the opening</dt>
-                  <dd>Set each character’s location, goals, voice and knowledge. Preview what each will see before saving the starting point and its source versions.</dd>
-                </div>
-                <div>
-                  <dt>Actions and rulings</dt>
-                  <dd>Play the courier yourself or let rules or an optional model suggest actions. The simulation checks routes before a move and verifies presence and ownership before a handover.</dd>
-                </div>
-                <div>
-                  <dt>Trace memories and relationships</dt>
-                  <dd>Check who told the courier what. Separate firsthand experience from hearsay and follow a belief or relationship back to the step that shaped it. Spoiler protection hides private and directed messages.</dd>
-                </div>
-                <div id="decisions">
-                  <dt id="challenges" tabindex="-1">Compare branches and restart</dt>
-                  <dd>Branch just before departure and warn the courier on one branch. Compare his location, plans and beliefs across the two lines. After a rewrite, restart with the revised text while retaining the original line and its sources.</dd>
-                </div>
+            <details class="project-note" id="scene-checks">
+              <summary>Scene dates and reader disclosures</summary>
+              <dl>
+                <div><dt>Check the scene</dt><dd>Pick a year or look just before or after an event to check people, places and relationships. This leaves the scene date and the reader’s place in the story unchanged.</dd></div>
+                <div><dt>Reveals and continuity</dt><dd>Review clues and reveals through this scene. If the app flags a location, age or overlapping dates, trace the issue to the source or record why an omission or misdirection is intentional.</dd></div>
               </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-scene" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-scene-20261212.webp" width="1440" height="900" alt="AetherLoom · Character simulation" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Character simulation</h3><p>Simulate interactions using character profiles, individual memories and the current scene. Review dialogue and actions in context.</p></div>
+              <small>06 / 09</small>
             </div>
-            <div class="capture-stack">
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-scene-20261212.webp"><img src="/assets/images/aetherloom-scene-20261212.webp" width="1440" height="900" alt="The simulation view with world log, character dialogue and inspector" loading="lazy" decoding="async"></a>
-                <figcaption>Simulation · Character dialogue alongside the world log</figcaption>
-              </figure>
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-difference-20261212.webp"><img src="/assets/images/aetherloom-difference-20261212.webp" width="1440" height="900" alt="The worldline comparison shows the first point where the branches diverge" loading="lazy" decoding="async"></a>
-                <figcaption>Worldline comparison · The first divergence</figcaption>
-              </figure>
+            <details class="project-note" id="simulation">
+              <summary id="experience">Starting conditions, actions and memory</summary>
+              <p>Start a simulation from a selected passage. The rehearsal stays on a separate worldline. The author decides what becomes canon.</p>
+              <dl>
+                <div><dt>Check the opening</dt><dd>Set each character’s location, goals, voice and knowledge. Preview what each will see before saving the starting point and its source versions.</dd></div>
+                <div><dt>Actions and rulings</dt><dd>The author can play a character or use rules or an optional model to suggest actions. The simulation checks routes for movement and verifies presence and ownership for transfers.</dd></div>
+                <div><dt>Trace memories and relationships</dt><dd>Memory records distinguish direct experience, reported information and personal judgments. Follow a belief or relationship back to the step that shaped it. Spoiler protection hides private and directed messages.</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-difference" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-difference-20261212.webp" width="1440" height="900" alt="AetherLoom · Comparing branches" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Comparing branches</h3><p>Compare event histories, locate the first point of divergence and inspect the changes that follow.</p></div>
+              <small>07 / 09</small>
             </div>
-          </div>
-
-        </section>
-
-        <section id="inspirations" class="guide-section deep-capability" tabindex="-1">
-          <h3>Inspiration Library</h3>
-          <div class="guide-split">
-            <div>
+            <details class="project-note" id="decisions">
+              <summary id="challenges">Compare branches and restart</summary>
+              <p>Branch from a committed step and compare character locations, plans and beliefs across timelines. After a revision, restart from the updated text while retaining the original worldline and its sources.</p>
+            </details>
+          </article>
+          <article class="function-body" id="screen-board" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-board-20261212.webp" width="1280" height="720" alt="AetherLoom · Idea board" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Idea board</h3><p>Organize notes as cards by stage of development and keep track of ideas alongside the manuscript.</p></div>
+              <small>08 / 09</small>
+            </div>
+            <details class="project-note" id="inspirations">
+              <summary>Organizing and citing inspiration</summary>
               <p>Keep useful excerpts alongside notes, clues and annotations in the chapter that prompted the simulation.</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>Capture and assign</dt>
-                  <dd>Save a line of dialogue as inspiration, assign it to one or more scenes and open it in the manuscript sidebar.</dd>
-                </div>
-                <div>
-                  <dt>Sources and adoption</dt>
-                  <dd>After revising a passage, link it to the excerpt and confirm its use. The passage now leads back to the worldline, step, dialogue and source versions.</dd>
-                </div>
-                <div>
-                  <dt>Legacy review and proposals</dt>
-                  <dd>The history view preserves earlier proposals, original text and decisions for read-only reference.</dd>
-                </div>
+              <dl>
+                <div><dt>Capture and assign</dt><dd>Save a line of dialogue as inspiration, assign it to one or more scenes and open it in the manuscript sidebar.</dd></div>
+                <div><dt>Sources and adoption</dt><dd>After revising a passage, link it to the excerpt and confirm its use. The passage now leads back to the worldline, step, dialogue and source versions.</dd></div>
+                <div><dt>Legacy review and proposals</dt><dd>The history view preserves earlier proposals, original text and decisions for read-only reference.</dd></div>
               </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-fields" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="Enlarge image">
+              <img src="/assets/images/aetherloom-fields-20261212.webp" width="1280" height="720" alt="AetherLoom · Reader edition" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>Reader edition</h3><p>Review the chapters and fields selected for export and control what appears in the reader’s edition.</p></div>
+              <small>09 / 09</small>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-board-20261212.webp"><img src="/assets/images/aetherloom-board-20261212.webp" width="1280" height="720" alt="The inspiration board groups ideas, open plot threads and resolved threads in three columns" loading="lazy" decoding="async"></a>
-              <figcaption>Inspiration board · Track which plot threads still need a payoff</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="export" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="verification" tabindex="-1">Reader drafts and exports</h3>
-          <div class="guide-split">
-            <div>
-              <p>If the sample ends at chapter four and mentions only rising water, can the appendix say the bridge has collapsed? The answer depends on both the story date and the passages readers have seen.</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>Choose chapters and titles</dt>
-                  <dd>In the reader draft, select everything up to a chapter or pick individual sections. Headings use numbers unless you supply public titles. Illustrations come from the selected manuscript versions.</dd>
-                </div>
-                <div>
-                  <dt>Approve individual fields</dt>
-                  <dd>Use the final section’s year or choose a year or a point before or after an event. Only fields valid then are eligible. A marked reveal or payoff in the sample must contain both the linked name and the full value. Changing the selection or date clears field choices.</dd>
-                </div>
-                <div>
-                  <dt>Review the files</dt>
-                  <dd>A hint about flooding alone leaves the collapse out of the appendix. Check the prose, titles and pictures for spoilers. Share the entire HTML folder so readers can view the illustrations offline.</dd>
-                </div>
+            <details class="project-note" id="export">
+              <summary id="verification">Reader drafts and exports</summary>
+              <dl>
+                <div><dt>Choose chapters and titles</dt><dd>In the reader draft, select everything up to a chapter or pick individual sections. Headings use numbers unless you supply public titles. Illustrations come from the selected manuscript versions.</dd></div>
+                <div><dt>Approve individual fields</dt><dd>Use the final section’s year or choose a year or a point before or after an event. Only fields valid then are eligible. A marked reveal or payoff in the sample must contain both the linked name and the full value. Changing the selection or date clears field choices.</dd></div>
+                <div><dt>Review the files</dt><dd>A hint alone does not qualify a field for export. Check the prose, titles and illustrations for spoilers. Share the entire HTML folder to keep illustrations available offline.</dd></div>
               </dl>
-            </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-fields-20261212.webp"><img src="/assets/images/aetherloom-fields-20261212.webp" width="1280" height="720" alt="The reader draft export panel with individual character fields selected for inclusion" loading="lazy" decoding="async"></a>
-              <figcaption>Reader draft · Choose which details to share</figcaption>
-            </figure>
+              <p>For collaborators, a full work or world export can include unpublished material such as maps, prior versions and originals. Restoring the workspace requires a separate backup.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+      <details class="project-note" id="discovery">
+        <summary>Writing workflow and design references</summary>
+        <p id="product-design">Lelov designed AetherLoom so several works can share a world archive. The workspace tracks confirmed facts, character knowledge and reader disclosures separately, with links back to the source versions used during drafting and export.</p>
+        <dl>
+          <div><dt>World Library → Archive and Works</dt><dd>Characters, places and events belong to the world. Each work has its own chapters, scenes, originals and references.</dd></div>
+          <div><dt>Passage → Simulation</dt><dd>Choose the opening and what each character knows. A separate worldline keeps a copy of the starting source versions.</dd></div>
+          <div><dt>Inspiration → Revision → Export</dt><dd>Save a line of dialogue, revise the chapter and choose reference material for the point readers have reached.</dd></div>
+        </dl>
+        <dl>
+          <div><dt><a href="https://www.worldanvil.com/learn/workflows/writer-workflow" target="_blank" rel="noopener noreferrer">World Anvil</a></dt><dd>Its approach to organizing world entries, plots and manuscripts inspired separate places for confirmed facts, outlines and drafts.</dd></div>
+          <div><dt><a href="https://campfirewriting.com/worldbuilding-tools" target="_blank" rel="noopener noreferrer">Campfire</a></dt><dd>Its manuscript links inspired a way to look up a character or place directly from a passage.</dd></div>
+          <div><dt><a href="https://obsidian.md/help/plugins/backlinks" target="_blank" rel="noopener noreferrer">Obsidian Backlinks</a></dt><dd>Its backlinks inspired explicit links between a passage and a particular record. Each link keeps the source version, even when two characters share a name.</dd></div>
+        </dl>
+      </details>
+    </section>
+    <section class="lines" id="loom-lines">
+      <div class="threads pad">
+        <div class="kicker">02　 Worldlines</div>
+        <h2>Timelines and perspectives</h2>
+        <p>Branch from the same point in a story and keep both continuations. Compare their shared history and find the first event that differs.</p>
+        <a class="quiet" href="#screen-difference"><span>Compare timelines</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      </div>
+      <div class="perspective pad">
+        <div class="trajectory" role="img" aria-label="The shared history splits into the original timeline and a new branch.">
+          <svg viewBox="0 0 360 130" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">
+            <path d="M4 65H100C165 65 149 26 214 26H270" fill="none" stroke="currentColor"/>
+            <path d="M100 65C165 65 149 104 214 104H270" fill="none" stroke="var(--glint)" stroke-dasharray="5 4"/>
+            <g fill="currentColor"><circle cx="4" cy="65" r="3"/><circle cx="208" cy="26" r="3"/><circle cx="268" cy="26" r="4"/></g>
+            <g fill="var(--glint)"><circle cx="208" cy="104" r="3"/><circle cx="268" cy="104" r="4"/><path d="M100 55L108 65L100 75L92 65Z"/></g>
+            <circle cx="100" cy="65" r="17" fill="none" stroke="var(--glint)" opacity=".4"/>
+          </svg>
+          <span>Shared history</span><span>Fork</span><span>Original</span><span>Branch</span>
+        </div>
+        <div>
+          <div class="lenses" role="group" aria-label="Narrative perspective">
+            <button data-view="0" aria-controls="view-0">World facts</button>
+            <button data-view="1" aria-controls="view-1">Character</button>
+            <button data-view="2" aria-controls="view-2">Reader</button>
           </div>
-          <p>For collaborators, a full work or world export can include unpublished material such as maps, prior versions and originals. Restoring the workspace requires a separate backup.</p>
-        </section>
-      </section>
-
-      <section id="iteration" class="guide-section" tabindex="-1">
-        <h2 id="development" tabindex="-1">Public releases</h2>
+          <div aria-live="polite">
+            <p id="view-0">Follow the current timeline to see events, locations and relationships in order. Character knowledge and reader disclosures are tracked separately.</p>
+            <p id="view-1">Characters act on their experiences and the information available to them. Two characters on the same timeline may know different things.</p>
+            <p id="view-2">The disclosure view lists annotated passages in reading order. Only explicit reveals and payoffs count as reader knowledge, keeping private notes separate during export.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pad writing" id="loom-writing">
+      <figure><img src="/assets/images/loom-atelier.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div>
+        <div class="kicker">03　 Manuscript</div>
+        <h2>Writing and export</h2>
+        <div class="workflow">
+          <a href="#screen-board"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#layers"/></svg><span>Organize ideas</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          <p>Collect notes and plot ideas on the board, then choose material for each chapter.</p>
+          <a href="#screen-writing"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#feather"/></svg><span>Write and review</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          <p>Write alongside scene references. Check the draft against established facts and what each character knows.</p>
+          <a href="#screen-fields"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#book-open"/></svg><span>Export a reader’s edition</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          <p>Choose chapters and visible fields. Review the selection before exporting a copy for readers.</p>
+        </div>
+      </div>
+    </section>
+    <section class="pad tech" id="loom-info">
+      <div class="kicker">04　 Architecture</div>
+      <h2 id="technical-title">Architecture and version</h2>
+      <div class="layers" id="architecture">
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#panels-top-left"/></svg><h3>Desktop editor</h3><b>Electron · React · Tiptap</b><p>The shell owns the tray, file dialogs and save-on-exit flow. The React workspace uses Tiptap for manuscript editing.</p></article>
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#network"/></svg><h3>Local service</h3><b>FastAPI · Uvicorn</b><p>Electron starts a loopback service. Edits and simulation commands reach the writing service and text runtime, which check revisions and commit conditions.</p></article>
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#database"/></svg><h3>Local storage</h3><b>SQLite</b><p>The workspace database holds canon, manuscript revisions, images and worldline records. The imports directory beside it keeps the original documents.</p></article>
+      </div>
+      <details class="project-note" id="runtime">
+        <summary>Worldline steps and decisions</summary>
+        <dl>
+          <div><dt>Versioned source → frozen start</dt><dd>Choose source revisions and passages. Opening checks resolve positions and rules before the line’s starting manifest is saved.</dd></div>
+          <div><dt>Character knowledge → proposed action</dt><dd>Each character receives their own evidence and delivered messages. Authors can submit actions or use rule-based progression. An enabled model adapter can propose an action.</dd></div>
+          <div><dt>Rule resolution → committed step</dt><dd>The runtime checks position, permissions and state, then records allowed changes or the reason for refusal. Replay, forks and inspiration references point to committed steps.</dd></div>
+        </dl>
+        <div class="reference-links">
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/electron" target="_blank" rel="noopener noreferrer">Electron desktop source <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime source <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">World Archive source <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <details class="project-note" id="iteration">
+        <summary id="development">Public releases</summary>
         <p id="local-development" tabindex="-1">On 12 December 2026, the desktop and Python packages on <code>main</code> both reported 0.7.1. This snapshot includes scene checks, character memory, branch comparisons and field selection for reader drafts. Earlier reviews and academy worldlines remain available as read-only history.</p>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2">12 Dec · 0.7.1 source snapshot</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/commit/ed99911aa52bc85061317ae63b249ab6eb430194">1 Dec · Reader draft illustrations</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/commit/b6117ce290d7d4926601f5b6b1dca6f2356311fe">Read-only history change</a></li>
-        </ul>
-      </section>
-
-      <section id="technical" class="guide-section deep-resources" tabindex="-1">
-        <h2>Running Aetherloom and public resources</h2>
+        <div class="reference-links">
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2" target="_blank" rel="noopener noreferrer">12 Dec · 0.7.1 source snapshot</a>
+          <a href="https://github.com/Lelov093/Aetherloom/commit/ed99911aa52bc85061317ae63b249ab6eb430194" target="_blank" rel="noopener noreferrer">1 Dec · Reader draft illustrations</a>
+          <a href="https://github.com/Lelov093/Aetherloom/commit/b6117ce290d7d4926601f5b6b1dca6f2356311fe" target="_blank" rel="noopener noreferrer">Read-only history change</a>
+        </div>
+      </details>
+      <details class="project-note" id="technical">
+        <summary>Local setup, model limits and backups</summary>
         <p>Writing, imports, rule-based simulation and export run locally without an API key. The first installation needs an internet connection.</p>
-        <dl class="guide-facts">
-          <div id="technical-1">
-            <dt>Start and quit</dt>
-            <dd>On Windows, install Node.js 22.12 or later and uv. Run <code>Start.cmd</code> to launch. Closing the window sends the app to the tray, where simulations can continue. Use the tray’s save-and-exit command or <code>Stop.cmd</code> to quit the app.</dd>
-          </div>
-          <div id="technical-2">
-            <dt>Optional model and limits</dt>
-            <dd>Authors first confirm spending and call limits. Model scheduling sends character profiles, observations, received messages, authorized private material and action rules to Alibaba Cloud Model Studio in Beijing. The original line, branches and restarts share both limits. Reaching either stops model calls. The provider determines actual charges.</dd>
-          </div>
-          <div id="technical-3">
-            <dt>Workspace backup</dt>
-            <dd>Save drafts to the manuscript and quit first. The backup includes the database and confirmed import originals. It excludes desktop preferences, local drafts, <code>.env</code> and the separate model ledger. Keep the ledger secure as it contains sensitive requests and receipts.</dd>
-          </div>
+        <dl>
+          <div id="technical-1"><dt>Start and quit</dt><dd>On Windows, install Node.js 22.12 or later and uv. Run <code>Start.cmd</code> to launch. Closing the window sends the app to the tray, where simulations can continue. Use the tray’s save-and-exit command or <code>Stop.cmd</code> to quit the app.</dd></div>
+          <div id="technical-2"><dt>Optional model and limits</dt><dd>Authors first confirm spending and call limits. Model scheduling sends character profiles, observations, received messages, authorized private material and action rules to Alibaba Cloud Model Studio in Beijing. The original line, branches and restarts share both limits. Reaching either stops model calls. The provider determines actual charges.</dd></div>
+          <div id="technical-3"><dt>Workspace backup</dt><dd>Save drafts to the manuscript and quit first. The backup includes the database and confirmed import originals. It excludes desktop preferences, local drafts, <code>.env</code> and the separate model ledger. Keep the ledger secure as it contains sensitive requests and receipts.</dd></div>
         </dl>
         <p>The default workspace is <code>.data/workspace/</code>. Restore to a new directory and point <code>AETHERLOOM_DB</code> to the restored database file. Moving the workspace preserves usage limits. The old ledger stays tied to its original path.</p>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md">Public README</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#快速开始">Windows setup</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#模型配置">Optional model configuration</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#数据与工作区">Data and workspace</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#备份与恢复工作区">Backup and restore</a></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-
-  <footer class="page-bottom"><a href="/projects/">← Back to personal work</a><a href="/projects/aevora/">Previous project · Aevora →</a></footer>
-</main>
-</div>
+        <div class="reference-links">
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#快速开始" target="_blank" rel="noopener noreferrer">Windows setup</a>
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#模型配置" target="_blank" rel="noopener noreferrer">Optional model configuration</a>
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#数据与工作区" target="_blank" rel="noopener noreferrer">Data and workspace</a>
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#备份与恢复工作区" target="_blank" rel="noopener noreferrer">Backup and restore</a>
+        </div>
+      </details>
+      <div class="release row">
+        <strong>v0.7.1　/　Windows · Run from source</strong>
+        <a class="quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/Lelov093/Aetherloom/blob/main/README.md"><span>Setup guide</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+        <a class="quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/Lelov093/Aetherloom">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      </div>
+    </section>
+    <div class="back row"><a class="return" href="/projects/#aetherloom"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>All projects</span></a></div>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/en/">Home</a><a href="/projects/#aetherloom">Personal work</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="Back to top"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

@@ -74,7 +74,7 @@ const icons = {
 };
 const glyph=path=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">${path}</svg>`;
 
-export function openExperience(entry) {
+export function openExperience(returnHome) {
   if(document.querySelector('.sl-scene')) return;
   const lang=document.documentElement.lang.startsWith('zh')?'zh':'en', c=copy[lang];
   const dialog=document.createElement('dialog');
@@ -128,9 +128,7 @@ export function openExperience(entry) {
   const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
   const compact=matchMedia('(max-width: 700px), (pointer: coarse)').matches;
   const signalController=new AbortController(), opts={signal:signalController.signal};
-  const priorOverflow=document.documentElement.style.overflow;
-  const scroll={left:scrollX,top:scrollY};
-  document.documentElement.style.overflow='hidden'; document.body.append(dialog);
+  document.body.append(dialog);
   $('[data-action=close]').hidden=false;
   dialog.showModal();
 
@@ -299,13 +297,11 @@ export function openExperience(entry) {
     drag=null;hoverTarget=0;
     wake();
   }
-  function close() {
+  function dispose() {
     if(state==='closed'||state==='closing') return;
     change('closing'); cancelAnimationFrame(frame); clearTimeout(hideTimer); observer.disconnect(); signalController.abort();
     picker.hide();picker.forget();keepsakes.reset();
     collection.dispose();sound.close(); tree.dispose(); dialog.close(); dialog.remove(); change('closed');
-    document.documentElement.style.overflow=priorOverflow;
-    window.scrollTo({...scroll,behavior:'instant'}); entry.focus({preventScroll:true});
   }
   function directWish(s,t,dt) {
     // Preserve the user's viewing angle and return to it after the overhead shot.
@@ -554,19 +550,19 @@ export function openExperience(entry) {
     if(voyage.flying){voyage.skip();wake();return;}
     if(picker.passing) picker.hide();
     else if(immersive) toggleView();
-    else close();
+    else returnHome();
   },opts);
   dialog.addEventListener('cancel',e=>{
     e.preventDefault();
     if(voyage.flying){voyage.skip();wake();return;}
     if(immersive && e.cancelable) toggleView();
-    else close();
+    else returnHome();
   },opts);
   for(const event of ['pointerdown','pointermove','keydown']) dialog.addEventListener(event,activity,opts);
   dialog.addEventListener('click',e=>{
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='immerse') {toggleView();return;}
-    if(action==='close') close();
+    if(action==='close') returnHome();
     if(action==='sound') sound.toggle();
     if(['open','unwrap','skip','revisit','replay'].includes(action)) sound.unlock();
     if(action==='open'||action==='unwrap') start();
@@ -627,7 +623,7 @@ export function openExperience(entry) {
   stage.addEventListener('lostpointercapture',()=>{drag=null;},opts);
   document.addEventListener('visibilitychange',visibility,opts);
   motionQuery.addEventListener('change',()=>{ if(motionQuery.matches) {velocity=0;scene.hover=0;hoverTarget=0;} wake(); },opts);
-  window.addEventListener('pagehide',close,opts);
+  window.addEventListener('pagehide',dispose,opts);
   const observer=new ResizeObserver(resize);
   reset();resize();observer.observe(stage);visibility();
   gift.focus({preventScroll:true});

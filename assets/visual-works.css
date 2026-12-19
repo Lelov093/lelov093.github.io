@@ -1,0 +1,183 @@
+/* Visual Works — shared heading and section switch */
+[data-gallery=images] #vw-cinema, [data-gallery=films] #vw-art { display: none; }
+.vw-lead, #vw-cinema {
+  --sea: var(--ocean);
+  --rose: light-dark(#994461,#f7b9d2);
+  --sky: light-dark(#d9edff,#1d3056);
+  --soft: light-dark(#f4f1f4,#222742);
+  --hair: var(--line);
+  --wash: light-dark(#f2f6fa,#17293c);
+  --side: 5.5%;
+  --gar: Georgia,"Times New Roman",serif;
+  --sans: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.vw-lead { overflow: clip; }
+.vw-tabs button { position: relative; }
+:where(#vw-cinema) h2 { margin: 0; letter-spacing: normal; }
+#vw-cinema img { user-select: none; -webkit-user-drag: none; }
+.vw-replay { width: 38px; height: 38px; border-radius: 50%; }
+.vw-scape img:not(:first-child) { opacity: 0; }
+.film-still { scroll-margin-block: 12px; }
+.vw-tile { height: 100%; }
+.vw-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+.vw-lead { position: relative; background: linear-gradient(90deg,var(--sky),var(--paper) 98%); text-align: center; padding: clamp(22px,3.2cqw,38px) 0 0; isolation: isolate; }
+.vw-sky { position: absolute; inset: 0; width: 100%; height: 85%; color: var(--sea); z-index: -1; pointer-events: none; }
+.vw-eyebrow,.vw-kicker { color: var(--sea); font: 500 11px/1.4 var(--gar); letter-spacing: .21em; display: flex; align-items: center; gap: 10px; }
+.vw-eyebrow { justify-content: center; }
+.vw-eyebrow:before,.vw-eyebrow:after,.vw-kicker:before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .55; }
+.vw-lead h1 { font-size: clamp(30px,4.5cqw,48px); letter-spacing: .14em; text-indent: .14em; margin: 6px 0 11px; line-height: 1.25; }
+:root[lang=en] .vw-lead h1 { letter-spacing: -.045em; text-indent: 0; }
+.vw-tabs { display: flex; align-items: center; justify-content: center; gap: clamp(20px,4.5cqw,55px); }
+.vw-tabs button { font-size: 15px; letter-spacing: .08em; gap: 9px; color: var(--mut); min-height: 46px; width: 94px; padding-bottom: 5px; }
+:root[lang=en] .vw-tabs button { letter-spacing: 0; }
+.vw-tabs button[aria-pressed=true] { color: var(--sea); -webkit-text-stroke: .4px currentColor; }
+.vw-tabs button[aria-pressed=true]:after { content: ""; height: 3px; background: currentColor; width: 78%; position: absolute; bottom: 0; border-radius: 3px 3px 0 0; }
+
+/* When Stars Fall into Bloom */
+.vw-poster { --ink: #fffaf0; --gold: #ffdf9f; --flourish: #ffbad6; aspect-ratio: 1.64; position: relative; isolation: isolate; color: var(--ink); background: #121735; overflow: hidden; }
+.vw-cover { position: absolute; inset: 0; width: 100%; aspect-ratio: 16/9; background: center/cover no-repeat url("sakura/174-1920.webp"); z-index: -2; mask-image: linear-gradient(black 74%,transparent); }
+:root[data-mode=night] .vw-cover { background-image: url("sakura/1998-1920.webp"); }
+@media (max-width: 640px) and (max-resolution: 2dppx), (max-width: 960px) and (max-resolution: 1dppx) {
+  .vw-cover { background-image: url("sakura/174-960.webp"); }
+  :root[data-mode=night] .vw-cover { background-image: url("sakura/1998-960.webp"); }
+}
+.vw-poster:before { position: absolute; content: ""; inset: 0; z-index: -1; background: linear-gradient(0deg,#121735 1%,#121735e8 9%,#17214590 27%,transparent 49%),radial-gradient(ellipse 64% 65% at 3% 100%,#191738de,transparent); }
+.vw-sig { width: 47%; position: absolute; left: 4%; bottom: 6.6%; text-align: center; filter: drop-shadow(0 1px 5px #120d29a3); }
+.vw-mark { display: block; width: 100%; aspect-ratio: 520/167; overflow: visible; }
+.vw-sig span { font: clamp(11px,1.45cqw,16px)/1.4 var(--gar); letter-spacing: .17em; display: block; white-space: nowrap; }
+.vw-verse { position: absolute; right: var(--side); bottom: 12%; text-align: right; font: clamp(13px,1.85cqw,21px)/1.85 var(--ser); letter-spacing: .13em; text-shadow: 0 1px 4px #141326; }
+:root[lang=en] .vw-verse { letter-spacing: .015em; font-style: italic; }
+.vw-verse span { display: block; }
+.vw-spec { position: absolute; right: var(--side); bottom: 6%; font: clamp(11px,1.36cqw,15px) var(--gar); letter-spacing: .13em; color: #f7edf2; }
+.vw-replay { position: absolute; right: 3%; top: 5%; background: #10163570; border: 1px solid #ffffff68; backdrop-filter: blur(10px); color: white; }
+.vw-replay:hover { background: #131536a8; color: white; }
+.vw-watch { --platform-bg: #1e2445; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px var(--side) 26px; background: linear-gradient(105deg,#121735,#202443); color: #fffbfc; box-shadow: inset 0 1px #ffedf126; }
+.vw-watch h2 { font-size: clamp(16px,2.05cqw,22px); font-weight: 500; }
+.vw-services { display: flex; flex-wrap: wrap; gap: 12px; }
+.vw-services a { gap: 9px; font-size: 13px; background: #ffffff0a; border: 1px solid #ffffff45; border-radius: 25px; min-height: 43px; padding: 0 clamp(13px,2.2cqw,25px); }
+.vw-services a:is(:hover,:focus-visible) { color: white; background: #ffffff20; border-color: #ffffff91; }
+.vw-services a:focus-visible { outline-color: #ffdf9f; outline-offset: 3px; }
+.vw-services .vw-ico { width: 21px; height: 21px; }
+.vw-services [data-platform=bilibili] svg { color: #8fdafa; }
+.vw-services [data-platform=xiaohongshu] svg { color: #ffb4bb; width: 26px; height: 26px; }
+
+/* From day to night */
+.vw-lake { background: linear-gradient(var(--soft),var(--paper) 55%,var(--wash)); padding: 0 var(--side) 3cqw; }
+.vw-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: clamp(28px,5.1cqw,55px) 0 clamp(16px,2.4cqw,26px); }
+.vw-kicker { color: var(--rose); letter-spacing: .18em; margin-bottom: 8px; }
+.vw-head h2 { font-size: clamp(23px,3.4cqw,37px); letter-spacing: .09em; }
+:root[lang=en] .vw-head h2 { letter-spacing: -.035em; }
+.vw-time { display: flex; gap: 12px; align-items: baseline; font: 14px var(--gar); font-variant-numeric: tabular-nums; color: var(--mut); padding-bottom: 4px; }
+.vw-time b { font: 500 16px var(--ser); color: var(--ink); }
+.vw-scape { position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: 18px; box-shadow: 0 14px 35px -12px #1524473d; }
+.vw-scape img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vw-clock { width: 94%; margin: 20px auto 0; }
+.vw-rail { position: relative; width: 80%; margin: 0 auto; height: 38px; }
+.vw-line { height: 4px; position: absolute; top: 17px; left: 0; right: 0; background: linear-gradient(90deg,#7eb3e1,#f2bf93,#e48180,#af7ab4,#5569a6); border-radius: 6px; }
+.vw-line i { position: absolute; width: 7px; height: 7px; transform: translate(-50%,-50%) rotate(45deg); background: var(--ink); top: 50%; }
+.vw-line b { position: absolute; width: 25px; height: 25px; transform: translate(-50%,-50%); top: 50%; color: var(--paper); background: var(--ink); border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--paper),0 3px 12px #341e5340; }
+.vw-line svg { width: 16px; }
+.vw-rail input { appearance: none; position: absolute; top: -3px; left: -10px; width: calc(100% + 20px); background: transparent; margin: 0; height: 44px; border: 0; touch-action: pan-y; opacity: .001; cursor: ew-resize; }
+.vw-rail input::-webkit-slider-thumb { appearance: none; width: 20px; height: 28px; }
+.vw-rail input::-moz-range-thumb { width: 20px; height: 28px; border: 0; }
+.vw-rail:focus-within .vw-line b { outline: 2px solid var(--rose); outline-offset: 3px; }
+.vw-hours { display: grid; grid-template-columns: repeat(5,1fr); }
+.vw-hours button { height: 44px; color: var(--mut); }
+.vw-hours button[aria-pressed=true] { color: var(--rose); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+
+/* Film stills */
+.vw-stills { padding: 0 var(--side); }
+.vw-sprig { width: 110px; color: var(--rose); }
+.vw-mosaic { --g: clamp(8px,1.35cqw,16px); display: grid; gap: var(--g); }
+.vw-seq { display: grid; grid-template-columns: calc(66.6667% - .07407 * var(--g)) 1fr; gap: var(--g); }
+.vw-seq:last-child { grid-template-columns: 1fr calc(66.6667% - .07407 * var(--g)); }
+.vw-seq:nth-child(2) { grid-template-columns: 1fr 1fr; }
+.vw-seq:first-child .film-still:first-child { grid-row: span 2; }
+.vw-seq:last-child .film-still:nth-child(2) { grid-column: 2; grid-row: 1/span 2; }
+.vw-tile { position: relative; display: block; width: 100%; overflow: hidden; border-radius: calc(18px * .7); background: var(--wash); text-align: left; }
+.vw-seq .film-still { aspect-ratio: 16/9; }
+.vw-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+.vw-tile span { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; color: white; gap: 4px; font: 14px/1.4 var(--ser); background: linear-gradient(transparent,#0c1425cb); padding: 26px 6% 12px; text-shadow: 0 1px 4px #182441; }
+.vw-tile small { font: 12px var(--gar); letter-spacing: .04em; }
+.vw-tile:is(:hover,:focus-visible) img { transform: scale(1.038); }
+.vw-credits { margin: clamp(24px,4cqw,48px) var(--side); display: flex; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; border-top: 1px solid var(--hair); padding-top: 22px; font-size: 13px; }
+.vw-credits div>span:first-child { color: var(--mut); margin-right: 14px; }
+
+@container (max-width:770px) {
+  #vw-cinema { --side: 4%; }
+  .vw-tile span { font-size: 12px; padding-bottom: 8px; }
+  .vw-tile small { font-size: 11px; }
+  .vw-services { gap: 7px; }
+  .vw-services a { font-size: 12px; gap: 6px; padding-inline: 12px; }
+  .vw-sig span { letter-spacing: .08em; }
+  .vw-verse { letter-spacing: .06em; }
+  .vw-poster { aspect-ratio: 1.58; }
+  .vw-credits { font-size: 12px; }
+}
+@container (max-width:655px) {
+  .vw-watch { display: block; padding: 14px 4% 20px; }
+  .vw-watch h2 { padding: 0 1% 13px; }
+  .vw-services { display: grid; grid-template-columns: repeat(3,1fr); }
+  .vw-services a { padding-inline: 2px; }
+  .vw-sky { width: 128%; left: -14%; }
+  .vw-sig { width: 51%; }
+  .vw-credits { gap: 8px; flex-direction: column; }
+  .vw-hours button { font-size: 12px; }
+  .vw-mosaic { display: grid; grid-template-columns: 1fr 1fr; }
+  .vw-seq { display: contents; }
+  .vw-mosaic .vw-seq .film-still:nth-child(n) { grid-area: auto; aspect-ratio: auto; padding-bottom: 6px; }
+  .vw-seq .vw-tile { background: none; display: flex; flex-direction: column; gap: 6px; border-radius: 0; }
+  .vw-seq .vw-tile img { height: auto; aspect-ratio: 16/9; border-radius: 10px; }
+  .vw-seq .vw-tile span { position: static; font: 12px var(--sans); color: var(--ink); background: none; text-shadow: none; padding: 0 2px; width: 100%; }
+  .vw-seq small { color: var(--mut); }
+}
+
+@container (max-width:510px) {
+  #vw-cinema { --side: 5%; }
+  .vw-eyebrow,.vw-kicker { font-size: 10px; }
+  .vw-tabs button { font-size: 14px; }
+  .vw-poster { aspect-ratio: auto; height: calc(56.25cqw + 183px); }
+  .vw-poster:before { background: linear-gradient(#11163200 37cqw,#121735 56cqw); }
+  .vw-sig { width: min(74%,284px); left: 50%; transform: translateX(-50%); bottom: 89px; }
+  .vw-verse { right: 0; left: 0; text-align: center; bottom: 40px; letter-spacing: .05em; }
+  .vw-verse span { display: inline; }
+  :root[lang=en] .vw-verse { line-height: 1.3; bottom: 35px; }
+  :root[lang=en] .vw-verse span { display: block; }
+  .vw-spec { text-align: center; bottom: 12px; left: 0; right: 0; }
+  .vw-replay { top: 10px; right: 10px; }
+  .vw-time { flex-direction: column; align-items: end; gap: 3px; padding: 0; font-size: 12px; }
+  .vw-time b { font-size: 14px; }
+  .vw-clock { width: 100%; margin-top: 10px; }
+  .vw-sprig { width: 75px; }
+  .vw-seq .vw-tile span { display: block; }
+  .vw-seq small { display: block; margin-top: 3px; }
+  .vw-credits div>span:first-child { display: block; margin-bottom: 3px; }
+  :root[lang=en] .vw-hours button { font-size: 11px; }
+  :root[lang=en] .vw-watch h2 { font-size: 15px; }
+  :root[lang=en] .vw-services a { gap: 3px; font-size: 11px; }
+}
+
+@container (max-width: 410px) {
+  :root[lang=en] .vw-sky { width: 160%; left: -30%; }
+}
+/* Keep the controls on the same row for every film still, even with longer English titles. */
+@media (max-width: 500px) {
+  [data-gallery=films] .art-viewer header .art-controls:first-child { width: 100%; }
+}
+@media (max-width: 760px) {
+  [data-gallery=films] .viewer-bar { flex-wrap: nowrap; }
+  [data-gallery=films] .magnify { order: 0; width: auto; margin-inline: auto; }
+  [data-gallery=films] .viewer-count { white-space: nowrap; }
+}
+@media (scripting: none) {
+  .vw-tabs, .vw-clock, .vw-time { display: none; }
+}
+@media (pointer: coarse) {
+  .vw-replay, .vw-services a { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw-tile img { transition: none; }
+  .vw-tile:is(:hover,:focus-visible) img { transform: none; }
+}

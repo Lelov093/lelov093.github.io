@@ -1,0 +1,1224 @@
+.silastra {
+  --day: url("images/silastra-dawn.webp");
+  --night: url("images/silastra-night.webp");
+  --wood: url("images/silastra-hall.webp");
+  --home: url("images/silastra-manor.webp");
+  --film: url("images/silastra-window.webp");
+  --cn: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --lat: "Baskerville", "Palatino Linotype", "Times New Roman", serif;
+  font:
+    14px/1.6 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  container-type: inline-size;
+  width: 100%;
+  isolation: isolate;
+  position: relative;
+}
+:root[data-mode="day"] .silastra {
+  color-scheme: light;
+  --ink: #203552;
+  --dim: #526580;
+  --gilt: #906529;
+  --bar: #fffdf7;
+  --line: #b7afa071;
+  --tint: #e9eff5;
+  --plain: #fffcf6;
+  --sky: var(--day);
+  --mist: 255, 252, 242;
+  --shine: #fff8ec;
+  --floor: #e5edf4;
+  --veil: #ffffffab;
+  --edge: #d8bb83;
+}
+:root[data-mode="night"] .silastra {
+  color-scheme: dark;
+  --ink: #f7f4ec;
+  --dim: #bcc9de;
+  --gilt: #ebc887;
+  --bar: #121e33;
+  --line: #819ab54f;
+  --tint: #283959;
+  --plain: #172743;
+  --sky: var(--night);
+  --mist: 10, 23, 46;
+  --shine: #10203a;
+  --floor: #0b1629;
+  --veil: #162846b5;
+  --edge: #ddbd80;
+}
+.silastra {
+  color: var(--ink);
+}
+.silastra button {
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  transition:
+    background 0.25s,
+    box-shadow 0.3s,
+    color 0.3s,
+    transform 0.35s;
+}
+.silastra button:focus-visible {
+  outline: 2px solid var(--gilt);
+  outline-offset: 3px;
+}
+.silastra svg {
+  display: block;
+  flex: none;
+}
+.silastra svg:not([stroke-width]) {
+  stroke-width: 1;
+}
+.silastra button, .silastra .word {
+  text-align: center;
+}
+.silastra p {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.silastra h2,
+.silastra p {
+  margin: 0;
+}
+.silastra .row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: center;
+}
+/* Shared controls */
+.silastra .seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  border-radius: 28px;
+  background: var(--tint);
+}
+.silastra .seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 35px;
+  padding: 6px 14px;
+  border-radius: 24px;
+  color: var(--dim);
+}
+.silastra .seg button[aria-pressed="true"] {
+  background: var(--bar);
+  color: var(--ink);
+  box-shadow: 0 1px 5px #16284320;
+}
+.silastra .seg button svg {
+  width: 16px;
+  height: 16px;
+}
+.silastra .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 9px 19px;
+  font-size: 14px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--bar);
+  min-height: 42px;
+}
+.silastra .pill {
+  background: var(--ink);
+  color: var(--bar);
+  border-color: transparent;
+}
+.silastra .chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px #0c253620;
+}
+/* Panoramic title */
+.silastra .scenic {
+  background-color: var(--floor);
+  background-image: var(--sky);
+  background-position: 57% center;
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 54px;
+  isolation: isolate;
+  transition: background-color 0.5s;
+  display: flex;
+  align-items: center;
+}
+.silastra .scenic .lock {
+  position: relative;
+  width: min(54%, 660px);
+  margin-left: max(1.35%, 29% - 340px);
+  text-align: center;
+
+  container-type: inline-size;
+}
+.silastra .lock .letters {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.silastra .lock .credit {
+  font: italic clamp(19px, 5.3cqw, 30px) var(--lat);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  margin-top: 2%;
+}
+.silastra .lock .kind {
+  font: 500 clamp(12px, 3.1cqw, 17px) var(--cn);
+  letter-spacing: 0.11em;
+  margin-top: 4%;
+  text-shadow: 0 0 6px var(--shine);
+}
+.silastra .wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--gilt);
+  opacity: 0.34;
+  mask-image: linear-gradient(transparent 2%, #000 26%, #000 76%, transparent 94%);
+}
+.silastra .kicker {
+  font: 13px var(--lat);
+  color: var(--gilt);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.silastra h2 {
+  font: 600 clamp(23px, 3cqw, 32px) / 1.45 var(--cn);
+  letter-spacing: 0.1em;
+}
+/* Cloth binding and paper edges */
+.silastra .book {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  isolation: isolate;
+  transform: perspective(1400px) rotateY(-13deg) rotateX(4deg) rotateZ(-3deg);
+  transform-origin: 50% 70%;
+  transition: transform 0.55s ease;
+  --fabric: #122947;
+  --cloth: #213e63;
+  --type: #fff1d5;
+  --foil: #e7bd79;
+  --secondary: #bfddec;
+  --spine: #0a1a32;
+  --ribbon: #793046;
+  --threads: #9bd5ff1a;
+  --shade: #03152745;
+}
+.silastra .book.ivory {
+  --fabric: #f3eddc;
+  --cloth: #fffdf4;
+  --type: #213f64;
+  --foil: #a27d3d;
+  --secondary: #53769b;
+  --spine: #cfc8b7;
+  --ribbon: #18304d;
+  --threads: #927a4914;
+  --shade: #76674523;
+}
+.silastra .pick:hover .book {
+  transform: perspective(1400px) translateY(-6px) rotateY(-5deg) rotateX(1deg) rotateZ(-1deg);
+}
+.silastra .cover {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3.5% 1.7% 1.7% 3.5% / 2% 1.2% 1.2% 2%;
+  background: radial-gradient(ellipse at 52% 28%, var(--cloth), var(--fabric) 76%);
+  box-shadow:
+    inset 0 0 0 1px var(--shade),
+    inset 1px 1px 2px #fff5,
+    inset -1px -2px 3px #0b101b40;
+  isolation: isolate;
+}
+.silastra .cover:before,
+.silastra .cover:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.silastra .cover:before {
+  background: repeating-linear-gradient(0deg, transparent 0 1px, var(--threads) 1px 2px),
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--shade) 2px 3px);
+  opacity: 0.47;
+}
+.silastra .cover:after {
+  background: linear-gradient(
+    90deg,
+    #0004,
+    transparent 1.4%,
+    #fff2 2%,
+    transparent 4.4%,
+    #0003 5.2%,
+    #fff2 5.8%,
+    transparent 6.7%,
+    transparent 96%,
+    #0001
+  );
+  mix-blend-mode: normal;
+}
+.silastra .cover svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--foil);
+}
+.silastra .book .pages {
+  position: absolute;
+  inset: 1% -5.7% -1.05% 2%;
+  border-radius: 3% 2% 2% 3%;
+  background: repeating-linear-gradient(90deg, #d0b892, #f4e8d4 1px, #fff9e5 2px, #c5b190 3px);
+  box-shadow:
+    inset -3px 2px 4px #54412452,
+    2px 1px 0 2px var(--spine),
+    6px 14px 16px #0a192933,
+    12px 22px 32px #10214035;
+}
+.silastra .book .pages:after {
+  content: "";
+  position: absolute;
+  inset: auto 1% 0 1%;
+  height: 2.5%;
+  background: repeating-linear-gradient(#c7b394, #fff3d9 1px, #b3a284 2px);
+  transform: skewX(38deg);
+}
+.silastra .book .tail {
+  position: absolute;
+  width: 7%;
+  height: 12%;
+  bottom: -7%;
+  left: 15%;
+  background: linear-gradient(90deg, #0003, transparent, #0003), var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+.silastra .book.flat {
+  transform: none !important;
+  box-shadow: 0 12px 30px #03112630;
+}
+.silastra .book.flat .cover {
+  border-radius: 2px;
+}
+.silastra .book.flat .pages,
+.silastra .book.flat .tail,
+.silastra .book.flat .cover:after {
+  display: none;
+}
+@media (pointer: coarse) {
+  .silastra .seg button,
+  .silastra .chip {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .silastra *,
+  .silastra .book {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.silastra .scenic:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      ellipse 52% 73% at 28% 46%,
+      rgba(var(--mist), 0.99) 5%,
+      rgba(var(--mist), 0.86) 39%,
+      rgba(var(--mist), 0.41) 70%,
+      transparent 98%
+    ),
+    linear-gradient(90deg, rgba(var(--mist), 0.54), transparent 72%);
+}
+.silastra .tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.silastra .tools .chip {
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.silastra .bound {
+  display: flex;
+  width: min(34%, 331px);
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  margin: 0 2% 3% 0;
+  cursor: zoom-in;
+}
+.silastra .bound .book {
+  transform: rotateZ(-4deg) rotateY(-16deg) rotateX(4deg);
+  transform-style: preserve-3d;
+  transition: transform 0.54s ease;
+}
+.silastra .bound:hover .book {
+  transform: rotateZ(-2deg) rotateY(-8deg) translateY(-3px);
+}
+.silastra .bound .book.spinal {
+  isolation: auto;
+  transform: rotateZ(-3deg) rotateY(44deg) rotateX(3deg);
+}
+.silastra .bound .spinal .pages {
+  inset: 1% 0 0 0;
+  background: var(--spine);
+  box-shadow: -14px 16px 23px #09152a55;
+}
+.silastra .book .spine {
+  display: block;
+  position: absolute;
+  right: 99.5%;
+  width: 15%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--spine), var(--cloth) 34%, var(--fabric) 75%, var(--spine));
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  border-radius: 4px 0 0 4px;
+  color: var(--type);
+  box-shadow: -8px 12px 20px #18203c22;
+}
+.silastra .spine svg {
+  width: 100%;
+  height: 100%;
+}
+.silastra .bound .book:not(.spinal) .spine {
+  display: none;
+}
+.silastra .bound .book {
+  --cut: var(--fabric);
+  --illume: var(--foil);
+}
+.silastra .bound .book.ivory {
+  --illume: #856125;
+}
+.silastra .cover {
+  animation: sifoliate 0.55s ease-out;
+}
+@keyframes sifoliate {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Character palettes and collectible cards */
+.silastra .heroine {
+  --hue: #a4c7eb;
+  --detail: #8b334c;
+  --mistcard: #e1ecfa;
+  --cardink: #1b395e;
+  --gold: #937140;
+  --grain: #f8fcff;
+  --trim: #6387a8;
+}
+.silastra .heroine.rose {
+  --hue: #ebb4cd;
+  --detail: #92416e;
+  --mistcard: #f2dbea;
+  --cardink: #66374f;
+  --gold: #a07842;
+  --grain: #fff9f4;
+  --trim: #b66a86;
+}
+:root[data-mode="night"] .silastra .heroine {
+  --detail: #f3b1be;
+}
+:root[data-mode="night"] .silastra .heroine.rose {
+  --detail: #f1beda;
+}
+.silastra .description {
+  text-align: left;
+  padding-right: 6%;
+}
+.silastra .description .role {
+  color: var(--detail);
+  letter-spacing: 0.2em;
+  font: 600 14px var(--cn);
+  margin-bottom: 10px;
+}
+.silastra .description h3 {
+  letter-spacing: 0.04em;
+  font-size: clamp(23px, 3.3cqw, 37px);
+}
+.silastra .description .note {
+  font: 500 clamp(14px, 1.7cqw, 18px) / 1.7 var(--cn);
+  margin: 9px 0 20px;
+  color: var(--detail);
+}
+.silastra .paragraphs p {
+  font-size: clamp(14px, 1.5cqw, 16px);
+  line-height: 1.98;
+  margin-bottom: 10px;
+  letter-spacing: 0.017em;
+}
+.silastra .description .chip {
+  margin-top: 12px;
+}
+.silastra .deck {
+  width: min(94%, 353px);
+  margin: 22px auto;
+  display: block;
+  perspective: 1350px;
+  border-radius: 18px;
+  aspect-ratio: 2/3;
+  container-type: inline-size;
+}
+.silastra .deck .turn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: rotateY(var(--angle, 0deg)) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+}
+.silastra .deck.back .turn {
+  --angle: 180deg;
+}
+.silastra .deck .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 5% / 3.4%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 11% 10%;
+  box-shadow:
+    0 9px 28px #111f3433,
+    0 1px 3px #16264166,
+    inset 0 0 0 1px #fff9;
+  background: radial-gradient(ellipse at 55% 30%, var(--grain), var(--mistcard) 66%, var(--grain));
+  color: var(--cardink);
+  font-family: var(--cn);
+}
+.silastra .deck .face:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(120deg, transparent 25%, #ffffff2e, transparent 60%);
+  pointer-events: none;
+}
+.silastra .deck .face svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--gold);
+}
+.silastra .deck .face .stamp {
+  font: 500 4.2cqw var(--lat);
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+}
+.silastra .deck .face .cn {
+  font: 600 7.3cqw/1.6 var(--cn);
+  letter-spacing: 0.04em;
+}
+.silastra .deck .face .id {
+  font-size: 4.45cqw;
+  letter-spacing: 0.18em;
+  display: block;
+  margin: 1.4cqw auto 6.4cqw;
+}
+.silastra .deck .face .imprint {
+  font: 600 4.15cqw var(--cn);
+  letter-spacing: 0.26em;
+}
+.silastra .deck .reverse {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, var(--mistcard), var(--grain) 32% 68%, var(--mistcard));
+  padding: 12% 10% 10%;
+}
+.silastra .deck .motto {
+  display: block;
+  font: 500 4.16cqw/1.65 var(--cn);
+  color: var(--cardink);
+  letter-spacing: 0;
+  margin-top: 2cqw;
+}
+.silastra .deck .facts {
+  width: 95%;
+  display: grid;
+  grid-template-columns: 28% auto;
+  text-align: left;
+  font:
+    4.35cqw/2.1 "Microsoft YaHei",
+    sans-serif;
+  border-block: 1px solid #b79b6959;
+  padding: 3.1cqw 1cqw;
+}
+.silastra .deck .facts span:nth-child(odd) {
+  font-family: var(--cn);
+  letter-spacing: 0.15em;
+}
+.silastra .deck .facts span:nth-child(even) {
+  text-align: right;
+}
+.silastra .deck .short {
+  font-size: 4.26cqw;
+  text-align: justify;
+  line-height: 1.8;
+  width: 94%;
+}
+.silastra .appear {
+  animation: sifade 0.42s ease both;
+}
+@keyframes sifade {
+  from {
+    opacity: 0.16;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.silastra {
+  --cut: var(--plain);
+  --illume: var(--gilt);
+  background: var(--bar);
+  color: var(--ink);
+  --pad: var(--w);
+  --read: clamp(14px, 1.57cqw, 16px);
+}
+.silastra a:not(.project-return) {
+  color: inherit;
+  text-decoration: none;
+}
+.silastra a:not(.project-return):hover {
+  color: var(--gilt);
+}
+.silastra .chip {
+  gap: 8px;
+  font-weight: 500;
+}
+.silastra .chip svg {
+  width: 17px;
+  height: 17px;
+}
+.silastra .chip.pill {
+  background: var(--ink);
+  color: var(--bar);
+}
+.silastra h2 {
+  font-size: clamp(26px, 3.7cqw, 41px);
+  font-weight: 560;
+  letter-spacing: 0.08em;
+}
+.silastra h3 {
+  margin: 0;
+  font: 600 clamp(21px, 2.7cqw, 32px) / 1.55 var(--cn);
+  letter-spacing: 0.04em;
+}
+.silastra .kicker {
+  font: 500 12px var(--lat);
+  line-height: 1.5;
+  letter-spacing: 0.23em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.silastra .kicker:before {
+  content: "";
+  background: currentColor;
+  width: 42px;
+  height: 13px;
+  clip-path: polygon(0 47%, 69% 45%, 81% 0, 88% 42%, 100% 50%, 88% 58%, 81% 100%, 69% 55%, 0 53%);
+}
+.silastra .copy {
+  font:
+    var(--read) / 2.02 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.silastra .copy p + p {
+  margin-top: 0.83em;
+}
+.silastra .scenic:after {
+  position: absolute;
+  content: "";
+  inset: 85% 0 0;
+  background: linear-gradient(transparent, var(--bar));
+  pointer-events: none;
+  opacity: 0.87;
+  z-index: -1;
+}
+.silastra .word {
+  font-size: 0;
+  letter-spacing: normal;
+  margin: 0;
+  filter: drop-shadow(0 1px 5px var(--shine));
+  font-weight: 400;
+}
+.silastra .credit {
+  margin: 2.6% 0 2%;
+  font: italic clamp(21px, 5.4cqw, 32px) var(--lat);
+  letter-spacing: 0.06em;
+}
+.silastra .kind {
+  font-weight: 570;
+  letter-spacing: 0.06em;
+  margin-top: 2%;
+}
+.silastra .about {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(51px, 7cqw, 80px) var(--pad);
+  background: radial-gradient(ellipse at 8% 70%, var(--floor), transparent 62%), var(--bar);
+  overflow: hidden;
+}
+.silastra .about .copy {
+  margin-top: 21px;
+}
+.silastra .about .wash {
+  width: 90%;
+  height: 100%;
+  left: -29%;
+  opacity: 0.23;
+}
+.silastra .library {
+  text-align: center;
+  position: relative;
+}
+.silastra .bound {
+  width: 84%;
+  max-width: 315px;
+  margin: 0 auto 44px;
+  display: block;
+  perspective: 1200px;
+}
+.silastra .open-cover {
+  color: var(--dim);
+  font: 500 14px var(--cn);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 41px;
+}
+.silastra .open-cover svg {
+  width: 16px;
+}
+.silastra .open-cover:hover {
+  color: var(--gilt);
+}
+.silastra .viewer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px auto;
+}
+.silastra .viewer button {
+  font-size: 13px;
+  padding: 7px 14px;
+}
+.silastra .reading {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  min-height: clamp(504px, 59cqw, 622px);
+  padding: 6% var(--pad);
+  background: var(--floor);
+}
+.silastra .reading:before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  background:
+    linear-gradient(90deg, var(--plain) 4%, rgba(var(--mist), 0.97) 25%, rgba(var(--mist), 0.86) 45%, transparent 76%),
+    var(--home) 68% center/cover;
+  z-index: -1;
+}
+.silastra .reading .excerpt {
+  width: 54%;
+}
+.silastra .reading .copy {
+  line-height: 1.95;
+  margin-top: 14px;
+}
+.silastra .volume {
+  display: block;
+  color: var(--gilt);
+  font: 550 15px/1.8 var(--cn);
+  letter-spacing: 0.12em;
+  margin-top: 16px;
+}
+.silastra .notice {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.silastra .notice svg {
+  width: 20px;
+  height: 20px;
+}
+.silastra .cinema {
+  background:
+    linear-gradient(0deg, #091328, transparent 35%),
+    linear-gradient(90deg, #091321eb, transparent 74%),
+    var(--film) 58% center/cover;
+  color: #fff9eb;
+  display: flex;
+  align-items: center;
+  padding: 6% var(--pad) 11%;
+  min-height: clamp(370px, 46cqw, 485px);
+}
+.silastra .cinema .copy {
+  color: #e3eaf5;
+  max-width: 28em;
+  margin-top: 17px;
+  width: 82%;
+  line-height: 2;
+}
+.silastra .end {
+  position: relative;
+  isolation: isolate;
+  padding: 40px 4% 32px;
+  text-align: center;
+  color: #f9f3e8;
+  background: linear-gradient(#091328, #10203b);
+}
+.silastra .end .wash {
+  opacity: 0.62;
+  color: #f9dfa2;
+}
+.silastra .end .finish {
+  font: 500 clamp(18px, 2.8cqw, 29px) / 1.6 var(--cn);
+  letter-spacing: 0.12em;
+  text-wrap: balance;
+}
+.silastra .end .sig {
+  font: italic 21px var(--lat);
+  color: #e0c18c;
+  letter-spacing: 0.1em;
+  margin: 18px 0 55px;
+}
+.silastra .end .end-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  flex-wrap: wrap;
+  border-top: 1px solid #e5edf43b;
+  padding-top: 19px;
+  font-size: 13px;
+  color: #c2cfe2;
+}
+.silastra .end .end-links a:hover,
+.silastra .end .end-links button:hover {
+  color: #fff;
+}
+.silastra .end .end-links button {
+  min-height: 40px;
+}
+:root[lang="en"] .silastra :is(.copy, .paragraphs p) {
+  font: 17px/1.65 var(--lat);
+  letter-spacing: 0.005em;
+}
+:root[lang="en"] .silastra :is(h2, h3, .finish, .toc a) {
+  letter-spacing: 0.015em;
+}
+:root[lang="en"] .silastra .reverse .short {
+  font: 4.25cqw/1.44 var(--lat);
+  text-align: left;
+}
+:root[lang="en"] .silastra .deck .motto {
+  font: italic 4.5cqw/1.4 var(--lat);
+}
+:root[lang="en"] .silastra .facts {
+  font: 4.25cqw/2 var(--lat);
+}
+:root[lang="en"] .silastra .facts span {
+  letter-spacing: 0;
+}
+:root[lang="en"] .silastra .deck .front .id {
+  font: 4.25cqw/1.25 var(--lat);
+  letter-spacing: 0.01em;
+}
+:root[lang="en"] .silastra .description .role {
+  letter-spacing: 0.06em;
+}
+:root[lang="en"] .silastra .description .paragraphs p {
+  font-size: 16px;
+}
+/* The only difference between the two entrances is the position of the index. */
+.silastra .stage {
+  position: relative;
+  --scene-height: clamp(570px, calc(100svh - 148px), 940px);
+}
+.silastra .stage > :where([id]:not(.cast)), .silastra .canvas { min-height: var(--scene-height); }
+.silastra .stage > [id]:not([hidden]) { animation: sifade .36s ease backwards; }
+.silastra .scenic .letters { filter: drop-shadow(0 2px 12px var(--veil)); }
+.silastra:has(dialog[open]) .stage > [id] { animation: none; }
+.silastra .index {
+  --nav-height: 65px;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  gap: 24px;
+  min-height: var(--nav-height);
+  color: var(--ink);
+  background: linear-gradient(110deg, var(--plain), var(--bar));
+  border-block: 1px solid var(--line);
+  box-shadow: 0 5px 24px #10244409;
+}
+.silastra .index a {
+  min-height: 44px;
+  position: relative;
+  white-space: nowrap;
+  font: 550 clamp(14px, 1.45cqw, 17px)/1.4 var(--cn);
+  letter-spacing: .065em;
+}
+.silastra .index .mini {
+  gap: 10px;
+  font: 600 clamp(18px, 2.1cqw, 25px)/1.4 var(--cn);
+  letter-spacing: .14em;
+}
+.silastra .mini svg { width: 34px; height: 34px; color: var(--gilt); }
+.silastra .toc { display: flex; gap: clamp(22px, 4.6cqw, 78px); justify-content: space-between; }
+.silastra .index a[aria-current] { color: var(--gilt); }
+.silastra .toc a:before, .silastra .toc a:after {
+  position: absolute;
+  content: "";
+  bottom: -1px;
+  left: 50%;
+  background: var(--gilt);
+  transform: translate(-50%, 50%) scaleX(0);
+  transition: transform .32s;
+}
+.silastra .toc a:before {
+  width: 96%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gilt) 40%, transparent 48% 52%, var(--gilt) 60%, transparent);
+}
+.silastra .toc a:after { width: 9px; height: 11px; clip-path: polygon(50% 0,64% 36%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 36%); }
+
+.silastra .toc a[aria-current]:before, .silastra .toc a[aria-current]:after { transform: translate(-50%, 50%); }
+.silastra[data-entrance="floating"] .scenic {
+  min-height: clamp(625px, calc(100svh - 76px), 980px);
+  padding-bottom: 144px;
+}
+.silastra[data-entrance="floating"] .index {
+  position: absolute;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(89%, 1070px);
+  padding: 5px clamp(18px,3cqw,42px);
+  border-radius: 40px;
+  border: 1px solid color-mix(in srgb, var(--edge) 52%, var(--veil));
+  background: color-mix(in srgb, var(--bar) 86%, transparent);
+  backdrop-filter: blur(19px);
+  box-shadow: 0 12px 40px #0a1d4033, inset 0 1px #fff4;
+}
+.silastra[data-entrance="floating"] .toc { flex: 1; gap: 14px; }
+.silastra[data-entrance="floating"] .mini { border-right: 1px solid var(--line); padding-right: 3cqw; }
+.silastra[data-entrance="floating"] .shell { position: relative; }
+.silastra[data-entrance="floating"] .shell .index { bottom: clamp(30px, 5.6svh, 64px); }
+.silastra .about { padding-block: 100px 62px; }
+.silastra .synopsis { max-width: 39em; }
+.silastra .library { display: grid; justify-items: center; }
+.silastra .bound { width: min(83%, 330px); margin: 0 auto 48px; display: block; }
+.silastra .open-cover { letter-spacing: .08em; }
+
+/* Four short, public entries in the illustrated index. */
+.silastra .world {
+  display: grid;
+  align-items: center;
+  padding: 100px var(--pad) 76px;
+  background: linear-gradient(90deg,#071525ec,#07182fc9 42%,#071b3066 69%,transparent),
+              linear-gradient(0deg,#08182c7d,transparent 75%),var(--wood) 65% center / cover;
+  color: #fffaf0;
+}
+.silastra .world .kicker, .silastra .cinema .kicker { color: #f0d49c; }
+.silastra .lore {
+  display: grid;
+  grid-template-columns: clamp(178px, 19cqw, 260px) minmax(0, 27em);
+  column-gap: clamp(30px, 5cqw, 96px);
+  align-items: center;
+}
+.silastra .lore > :is(h2,.kicker) { grid-column: 1/-1; }
+.silastra .topics { display: grid; gap: 7px; margin-top: 34px; }
+.silastra .topics button, .silastra .roster button {
+  font: 500 clamp(15px,1.65cqw,19px)/1.45 var(--cn);
+  min-height: 58px;
+  padding: 8px 14px;
+  gap: 13px;
+  border-radius: 16px;
+  justify-content: flex-start;
+  color: #e9edf4;
+}
+.silastra .topics svg { width: 30px; height: 30px; }
+.silastra .topics button:hover { background: #fef3cd13; }
+.silastra .topics button[aria-pressed=true] {
+  background: linear-gradient(90deg,#fbdaa52f,#fbdaa508);
+  color: #ffe2aa;
+  box-shadow: inset 2px 0 #efd196;
+}
+.silastra .lore .copy {
+  display: grid;
+  align-content: start;
+  color: #fffdf5;
+  text-shadow: 0 1px 7px #071731;
+  margin-top: 32px;
+}
+.silastra .lore .copy h3 { margin-bottom: 16px; color: #ffe2ae; }
+.silastra .lore .copy p { grid-area: 2 / 1; margin: 0; }
+.silastra .lore .copy p[hidden] { display: block !important; visibility: hidden; }
+.silastra .lore .copy p:not([hidden]),.silastra .profile:not([hidden]) { animation: si-switch .28s ease both; }
+@keyframes si-switch { from { opacity: .16; } to { opacity: 1; } }
+
+/* Character selection, open space for artwork, biography. */
+.silastra .cast .canvas {
+  --glow: color-mix(in srgb, var(--hue) 32%, transparent);
+  display: grid;
+  align-content: center;
+  grid-template-columns: clamp(130px,14cqw,200px) minmax(0,1fr);
+  column-gap: 2.5cqw;
+  padding: 82px var(--pad) 52px;
+  background: radial-gradient(ellipse 38% 70% at 36% 54%,var(--glow),transparent),linear-gradient(150deg,var(--bar),var(--plain));
+}
+.silastra .cast :is(.kicker,h2) { grid-column: 1/-1; }
+.silastra .roster { margin-top: 28px; align-self: center; }
+.silastra .roster .seg { display: grid; background: none; gap: 10px; padding: 0; }
+.silastra .roster button { color: var(--dim); letter-spacing: .08em; }
+.silastra .roster button:before {
+  content: "✧";
+  color: light-dark(#51789d,#add7f6);
+  font: 24px var(--lat);
+}
+.silastra .roster button[value="1"]:before { content: "❀"; color: light-dark(#a15b77,#f5bad5); }
+.silastra .roster button[aria-pressed=true] {
+  color: var(--detail);
+  box-shadow: inset 2px 0 var(--trim),0 6px 26px #19273d09;
+  background: linear-gradient(100deg,var(--bar),var(--veil));
+}
+.silastra .biography {
+  text-align: left;
+  display: grid;
+  grid-template-columns: 33% 1fr;
+  gap: 6%;
+  align-items: center;
+  max-width: 1040px;
+  margin: 24px 0 0;
+}
+.silastra .portrait {
+  position: relative;
+  aspect-ratio: 4/5;
+  display: grid;
+  place-items: center;
+}
+.silastra .portrait svg { position: absolute; width: 118%; opacity: .72; color: light-dark(var(--gold),var(--edge)); }
+.silastra .description { max-width: 36em; }
+.silastra .cast .paragraphs p { font-size: var(--read); }
+.silastra .cast .tools { margin-top: 20px; }
+/* Both biographies contribute to the same row sizes. The empty portrait spans
+   the full profile, independent of the length of the current text. */
+@supports (grid-template-rows: subgrid) {
+  .silastra .profiles { display: grid; grid-template-rows: repeat(5,auto); }
+  .silastra .profiles :is(.profile,.biography,.description) {
+    display: grid;
+    grid-area: 1 / 1 / -1 / 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+  .silastra .profile[hidden] { display: grid !important; visibility: hidden; }
+  .silastra .biography .portrait { grid-row: 1 / -1; align-self: center; }
+  .silastra .biography .description { grid-column: 2; }
+  .silastra .description .chip { justify-self: start; }
+}
+.silastra .reading, .silastra .cinema { padding-block: 96px 66px; }
+.silastra .reading .excerpt { max-width: 43em; }
+.silastra .end { padding: 32px var(--pad) 16px; }
+.silastra .end .finish { font-size: clamp(17px,2cqw,24px); }
+.silastra .end .sig { margin: 8px 0 24px; }
+
+/* The same native lightbox presents bindings and collectible cards. */
+html:has(.silastra dialog[open]) { overflow: hidden; }
+.silastra dialog {
+  padding: 0;
+  max-height: 96dvh;
+  max-width: none;
+  width: min(96vw, 780px);
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  overscroll-behavior: contain;
+  text-align: center;
+}
+.silastra dialog::backdrop {
+  background: color-mix(in srgb,var(--floor) 88%,transparent);
+  backdrop-filter: blur(15px);
+}
+.silastra .dismiss {
+  position: fixed;
+  top: 14px;
+  right: max(15px,3vw);
+  z-index: 5;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font: 26px/1 var(--lat);
+}
+.silastra .book-stage { padding: 42px 0 2px; }
+.silastra dialog .bound { width: min(64vw, 42dvh, 400px); perspective: 2100px; margin: 0 auto clamp(44px,8dvh,88px); }
+.silastra dialog .bound.large { width: min(78vw,530px); max-width: none; cursor: zoom-out; }
+.silastra .bound:has(.spinal) { transform: translateX(7%); }
+.silastra .viewers { position: sticky; bottom: 0; width: fit-content; margin: auto; padding: 4px 14px; border-radius: 24px; background: var(--bar); }
+.silastra .deck { width: min(78vw, max(250px,46dvh), 370px); margin: 44px auto 0; }
+.silastra .collector { padding: 0 10px 20px; }
+.silastra dialog .tools { gap: 14px; }
+.silastra dialog .tools button { min-height: 44px; min-width: 44px; }
+.silastra dialog .tools button:not(.pill) { font: 24px/1 var(--lat); }
+
+@container (max-width: 900px) {
+  .silastra .index { gap: 14px; }
+  .silastra .toc { gap: 2.2cqw; }
+  .silastra .index .mini { font-size: 17px; letter-spacing: .06em; }
+  .silastra .mini svg { width: 26px; }
+  .silastra .reading .excerpt { width: 64%; }
+  .silastra .biography { grid-template-columns: 29% 1fr; }
+  .silastra .cast .canvas { grid-template-columns: 120px minmax(0,1fr); }
+  .silastra .roster button { gap: 7px; padding-inline: 10px; }
+  .silastra .about { grid-template-columns: 36% 1fr; gap: 5%; }
+}
+@container (max-width: 750px) {
+  .silastra .index, .silastra[data-entrance="floating"] .index {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    padding: 5px 3%;
+    gap: 0;
+    border-radius: 0;
+  }
+  .silastra[data-entrance="floating"] .index { border-radius: 25px; width: 94%; }
+  .silastra .index .toc { display: contents; }
+  .silastra .index a,.silastra .index .mini {
+    font-size: clamp(13px,2.7cqw,16px);
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.2;
+    gap: 4px;
+  }
+  .silastra[data-entrance="floating"] .mini { padding: 0; border: none; }
+  .silastra .index .mini svg { display: none; }
+  .silastra .toc a:before,.silastra .toc a:after { bottom: 4px; }
+  :root[lang="en"] .silastra .index a { font-size: 13px; }
+  .silastra .stage { --scene-height: clamp(500px,calc(100svh - 185px),810px); }
+  .silastra .cast .canvas { display: block; text-align: center; padding-block: 80px 48px; }
+  .silastra .cast .kicker { justify-content: center; }
+  .silastra .cast .kicker:after { content: ""; width: 42px; height: 1px; background: currentColor; }
+  .silastra .roster { margin-top: 14px; }
+  .silastra .roster .seg { display: inline-flex; }
+  .silastra .roster button { min-height: 44px; padding: 4px 16px; }
+  .silastra .biography { display: block; position: relative; margin: 0 auto; text-align: left; }
+  .silastra .portrait { height: clamp(88px,23cqw,134px); aspect-ratio: auto; margin: 6px auto 14px; }
+  .silastra .portrait svg { height: 115%; width: auto; }
+  .silastra .description { margin: auto; padding-right: 0; }
+  .silastra .description :is(h3,.note,.role) { text-align: center; }
+  .silastra .description .chip { display: flex; margin: 20px auto 0; }
+  @supports (grid-template-rows: subgrid) {
+    .silastra .profiles { grid-template-rows: repeat(6,auto); }
+    .silastra .profiles .biography { width: 100%; grid-template-columns: minmax(0,1fr); }
+    .silastra .biography .portrait { grid-row: 1; }
+    .silastra .biography .description { grid-area: 2 / 1 / -1 / 2; width: 100%; margin-block: 0; }
+    /* Share the heading rows, but let the card follow the visible text on phones. */
+    .silastra .profile[hidden] :is(.paragraphs,.chip) { display: none; }
+  }
+  .silastra .about { display: flex; flex-direction: column; gap: 26px; padding: 88px 7% 42px; }
+  .silastra .library { width: 100%; }
+  .silastra .library > .bound { width: min(61%,233px); margin-bottom: 32px; }
+  .silastra .about .wash { width: 134%; top: -14%; }
+  .silastra .synopsis { width: 100%; }
+}
+@container (max-width: 645px) {
+  .silastra .scenic { align-items: start; background-position: 68% center; padding: 76px 0 0; }
+  .silastra .stage .scenic { min-height: max(540px,calc(100svh - 184px)); }
+  .silastra[data-entrance="floating"] .scenic { min-height: max(610px,calc(100svh - 90px)); padding-bottom: 164px; }
+  .silastra .scenic:before {
+    background: radial-gradient(ellipse 97% 47% at 49% 30%,rgba(var(--mist),.98) 8%,rgba(var(--mist),.8) 53%,transparent 98%),
+                linear-gradient(rgba(var(--mist),.5),transparent 75%);
+  }
+  .silastra .scenic .lock { width: min(94%,460px); margin: 4% auto 0; }
+  .silastra .world {
+    padding: max(92px,49cqw) 7% 35px;
+    background: linear-gradient(0deg,#091528 20%,#091528ea 50%,transparent 85%),var(--wood) top center/auto 76% no-repeat,#091528;
+  }
+  .silastra .lore { display: block; }
+  .silastra .topics { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 19px; }
+  .silastra .topics button { gap: 5px; padding: 6px; font-size: 14px; min-height: 48px; }
+  .silastra .topics svg { width: 22px; height: 22px; }
+  .silastra .lore .copy { margin-top: 22px; min-height: 10em; }
+  .silastra .lore .copy h3 { margin-bottom: 8px; }
+  .silastra .reading { padding: 51% 7% 38px; }
+  .silastra .reading:before {
+    background: linear-gradient(transparent 24cqw,var(--plain) 62cqw),var(--home) top center/100% auto no-repeat,var(--plain);
+  }
+  .silastra .reading .excerpt { width: 100%; }
+  .silastra .cinema {
+    align-items: flex-end;
+    padding: 46% 7% 17%;
+    background: linear-gradient(0deg,#091328 7%,#091328d1 35%,transparent 77%),var(--film) top center/auto 85% no-repeat,#091328;
+  }
+  .silastra .cinema .copy { width: 100%; }
+  .silastra .end .finish { letter-spacing: .04em; }
+  .silastra .end .end-links { font-size: 12px; }
+  .silastra .viewer button { padding: 6px 10px; }
+  .silastra .viewers { padding: 2px 6px; }
+  .silastra .viewer { gap: 5px; }
+  .silastra .book-stage { padding-top: 56px; }
+}
+@container (max-width: 380px) {
+  .silastra .index a,.silastra .index .mini { font-size: 12px; }
+  .silastra .end .end-links { gap: 4px; font-size: 11px; }
+}
+@media (pointer:coarse) {
+  .silastra button { min-height: 44px; }
+}

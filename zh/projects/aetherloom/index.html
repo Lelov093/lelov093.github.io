@@ -1,362 +1,357 @@
 <!doctype html>
-<html lang="zh-CN" class="page-aetherloom deep-dive">
+<html lang="zh-CN" data-mode="day" id="top">
 <head>
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102c55'/%3E%3Cpath d='M9 7h4v16h11v4H9z' fill='white'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="石桥已断，信使知道吗？以同一幕故事为例，看 Aetherloom 0.7.1 如何核对设定、比较角色在不同分支的选择，并按阅读进度准备试读稿。">
-  <meta property="og:title" content="Aetherloom · 项目深度解析 | Lelov">
-  <meta property="og:description" content="石桥已断，信使知道吗？以同一幕故事为例，看 Aetherloom 0.7.1 如何核对设定、比较角色在不同分支的选择，并按阅读进度准备试读稿。">
-  <meta property="og:image" content="https://lelov093.github.io/assets/images/aetherloom-home-20261212.webp">
-  <title>Aetherloom · 项目深度解析 | Lelov</title>
+  <meta name="theme-color" content="#fefdf9">
+  <title>AetherLoom · 小说写作与世界构建｜Lelov</title>
+  <meta name="description" content="面向长篇小说创作与虚拟世界构建的本地桌面应用，支持世界设定管理、角色模拟、世界线分支、章节校对与读者稿导出。">
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/aetherloom/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aetherloom/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aetherloom/">
   <meta property="og:type" content="article">
+  <meta property="og:title" content="AetherLoom · 小说写作与世界构建｜Lelov">
+  <meta property="og:description" content="面向长篇小说创作与虚拟世界构建的本地桌面应用，支持世界设定管理、角色模拟、世界线分支、章节校对与读者稿导出。">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/aetherloom/">
-  <meta property="og:image:alt" content="《雾街档案》的世界首页，封面下列出作品与最近修改的资料">
-  <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/project-guide.css?v=20261213-captures">
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/loom-sky-archive.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <link rel="stylesheet" href="/assets/aetherloom.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
 </head>
-<body class="project-detail">
-<a class="skip-link" href="#main-content">跳到正文</a>
-<div id="read-progress" aria-hidden="true"></div>
-<div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="主导航"><a href="/zh/" class="brand">Lelov</a><div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">个人成果</a><a href="/zh/projects/aigc/">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-        <div class="languages" aria-label="语言"><a href="/projects/aetherloom/" lang="en">EN</a><a href="/zh/projects/aetherloom/" lang="zh-CN" aria-current="page">中文</a></div></nav></div></header>
-<main id="main-content" class="content case-main deep-main" tabindex="-1">
-  <nav class="breadcrumb" aria-label="面包屑导航"><a href="/zh/projects/">个人成果</a><span aria-hidden="true">/</span><span aria-current="page">Aetherloom</span></nav>
-  <header id="overview" class="case-heading deep-heading" tabindex="-1">
-    <div>
-      <p class="eyebrow">项目深度解析</p>
-      <h1>Aetherloom</h1>
-      <p class="case-lead">Aetherloom 是为小说作者和世界构建者设计的 Windows 本地写作工具。多部作品可以共用一份世界档案。写到拿不准的一幕，作者可以查原文、试演不同走向，再把选中的对白带回这一章。交稿时，作者逐项决定向读者公开哪些设定。</p>
-      <dl class="deep-meta">
-        <div><dt>项目类型</dt><dd>小说写作与世界构建工具</dd></div>
-        <div><dt>公开进展</dt><dd>0.7.1 · 源码运行版</dd></div>
-        <div><dt>项目角色</dt><dd>项目作者</dd></div>
-        <div><dt>主要技术</dt><dd>Electron · FastAPI · SQLite</dd></div>
-      </dl>
-      <div class="project-actions"><a class="action action-primary" href="https://github.com/Lelov093/Aetherloom/blob/main/README.md" target="_blank" rel="noopener noreferrer">源码与运行说明 <span aria-hidden="true">↗</span></a><a class="action" href="#capabilities">核心能力 <span aria-hidden="true">↓</span></a></div>
-    </div>
-    <figure class="case-figure deep-cover">
-      <a href="/assets/images/aetherloom-home-20261212.webp"><img src="/assets/images/aetherloom-home-20261212.webp" width="1440" height="900" alt="《雾街档案》的世界首页，封面下列出作品与最近修改的资料" fetchpriority="high" decoding="async"></a>
-      <figcaption>示例世界《雾街档案》 · 从世界首页回到作品和设定</figcaption>
-    </figure>
-  </header>
-
-  <div class="guide-layout">
-    <nav id="page-directory" class="guide-directory" tabindex="-1" aria-label="本页目录">
-      <p aria-hidden="true">本页目录</p>
-      <ul>
-        <li><a href="#overview" data-section-link="overview">项目概览</a></li>
-        <li><a href="#discovery" data-section-link="discovery">设计出发点</a></li>
-        <li><a href="#product-design" data-section-link="product-design">产品设计与信息结构</a></li>
-        <li><a href="#architecture" data-section-link="architecture">系统架构与数据模型</a></li>
-        <li><a href="#capabilities" data-section-link="capabilities">核心能力</a></li>
-        <li><a href="#iteration" data-section-link="iteration">公开版本</a></li>
-        <li><a href="#technical" data-section-link="technical">运行与公开资料</a></li>
-      </ul>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="mast">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="/zh/">首页</a>
+      <a aria-current="page" href="/zh/projects/#aetherloom">个人成果</a>
+      <a href="/zh/projects/aigc/"><span>视觉创作</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
     </nav>
-
-    <div id="product" class="guide-content">
-      <section id="discovery" class="guide-section" tabindex="-1">
-        <h2>设计出发点</h2>
-        <p>假设读者在第一章看见洪水。到了第三章，石桥已经被冲毁，信使却要到第五章才听说。那么在第四章里，他还会沿着老路赶去桥头吗？把断桥写进试读稿附页，会不会提前揭晓答案？</p>
-        <p>要回答这些问题，作者需要从正文找到对应的设定和原句。三个工具给了我设计上的参考。</p>
-        <dl class="guide-facts">
-          <div><dt>World Anvil</dt><dd>借鉴它对世界条目、剧情和手稿的分类，把作者确认的事实与草稿、大纲分开保存。</dd></div>
-          <div><dt>Campfire</dt><dd>借鉴手稿中的资料链接，允许作者给选段关联人物或地点，边写边查。</dd></div>
-          <div><dt>Obsidian</dt><dd>借鉴反向链接的做法，由作者明确关联对象和选段。即使两人同名，也能追到各自引用的原文版本。</dd></div>
-        </dl>
-        <ul class="deep-links">
-          <li><a href="https://www.worldanvil.com/learn/workflows/writer-workflow">World Anvil</a></li>
-          <li><a href="https://campfirewriting.com/worldbuilding-tools">Campfire</a></li>
-          <li><a href="https://obsidian.md/help/plugins/backlinks">Obsidian Backlinks</a></li>
-        </ul>
-      </section>
-
-      <section id="product-design" class="guide-section" tabindex="-1">
-        <h2>产品设计与信息结构</h2>
-        <figure class="path-diagram">
-          <figcaption>一个世界中的写作路径</figcaption>
-          <ol class="deep-flow">
-            <li><strong>世界库 → 档案与作品</strong>人物、地点和事件在世界里共享。每部作品有自己的卷章幕、原件和出处。</li>
-            <li><strong>正文选段 → 模拟</strong>选定开场和角色所知，固定这次试演用的资料版本，另开一条世界线。</li>
-            <li><strong>灵感 → 改稿 → 交付</strong>摘录试演中的对白，回到原章改稿，再按读者的阅读进度选取随稿资料。</li>
-          </ol>
-        </figure>
-        <dl class="guide-facts">
-          <div><dt>世界事实</dt><dd>石桥还能通行吗？档案记录断桥事件及其发生时间。把「本幕核对」切到事发前后，就能查当时有效的设定。</dd></div>
-          <div><dt>角色认知</dt><dd>信使知道桥断了吗？试演时可以回查他出发前听到的消息、亲眼所见和自己的判断。</dd></div>
-          <div><dt>读者已知</dt><dd>第四章结束时，读者可能只见过洪水。「作品揭示」按章幕和段落顺序列出标注过的原句，只有明确的揭示与线索回收才计入已知。</dd></div>
-        </dl>
-      </section>
-
-      <section id="architecture" class="guide-section" tabindex="-1">
-        <h2 id="technical-title">系统架构与数据模型</h2>
-        <figure class="path-diagram">
-          <figcaption>桌面、本机服务与工作区</figcaption>
-          <ol class="deep-flow">
-            <li><strong>Electron / React</strong>桌面宿主管理托盘、文件对话框与保存退出。React 工作区使用 Tiptap 编辑正文。</li>
-            <li><strong>FastAPI / Uvicorn</strong>Electron 拉起本机回环服务。编辑操作与模拟命令分别进入作品服务和文本 Runtime，由服务核对版本与提交条件。</li>
-            <li><strong>SQLite 与原件</strong>工作区数据库保存设定、正文版本、图片和世界线记录；导入的文档原件保存在库旁的 imports 目录。</li>
-          </ol>
-        </figure>
-        <figure class="path-diagram">
-          <figcaption>一次世界线步骤怎样成立</figcaption>
-          <ol class="deep-flow">
-            <li><strong>出处版本 → 冻结起点</strong>选择资料版本和选区，核对角色位置与规则，保存本线的开场清单。</li>
-            <li><strong>角色知情 → 行动提案</strong>按角色组装已知资料和实际收到的消息。可手工提交或按规则推进，启用模型时由适配器取得行动提案。</li>
-            <li><strong>规则裁决 → 步骤提交</strong>Runtime 按位置、权限与当时状态裁决，记录获准的变化或拒绝原因。回放、分叉及灵感引用指向已提交的步骤。</li>
-          </ol>
-        </figure>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/electron" target="_blank" rel="noopener noreferrer">Electron 桌面入口 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime 源码 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">世界档案实现 <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </section>
-
-      <section id="capabilities" class="guide-section" tabindex="-1">
-        <h2 id="product-title">核心能力</h2>
-        <p>以信使出发这一幕为例，看看作者如何从查阅资料、试演情节走到改稿和交付。</p>
-        <ul class="deep-links deep-capability-links">
-          <li><a href="#world-library">世界库与封面</a></li>
-          <li><a href="#world-archive">世界档案、地图与时间线</a></li>
-          <li><a href="#works">正文查阅与核对</a></li>
-          <li><a href="#simulation">角色记忆与分支试演</a></li>
-          <li><a href="#inspirations">灵感库</a></li>
-          <li><a href="#export">读者稿与资料导出</a></li>
-        </ul>
-        <section id="world-library" class="guide-section deep-capability" tabindex="-1">
-          <h3>世界库与封面</h3>
-          <p>作者可以为每个世界设置封面和常用分类，从世界库直接回到正在写的故事。</p>
-          <dl class="guide-facts">
-            <div>
-              <dt>创建与查找</dt>
-              <dd>新建世界，或按名称、简介搜索。可以只看「正在创作」或「已归档」的世界。</dd>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/projects/aetherloom/" hreflang="en" lang="en">EN</a>
+      <button class="theme" data-action="theme" hidden aria-label="切换至星夜主题"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main-content" class="loom" tabindex="-1">
+    <header class="library-intro pad" id="overview">
+      <a class="return project-return" href="/zh/projects/#aetherloom"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>返回个人成果</span></a>
+      <div class="intro-copy">
+        <div class="kicker">Worldbuilding &amp; Writing</div>
+        <h1 id="product">AetherLoom</h1>
+        <div class="deck">小说写作、世界构建与角色模拟工作台</div>
+        <p>面向长篇小说创作与虚拟世界构建的本地桌面应用。统一管理世界设定、角色关系、事件时间线与作品正文，支持角色模拟、世界线分支、版本比较及读者稿导出。</p>
+        <div class="row">
+          <a class="primary" href="#loom-tour"><span>探索功能</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-down"/></svg></a>
+          <a class="quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/Lelov093/Aetherloom">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <div id="page-directory" class="subnav">
+      <a href="#loom-tour">工作台概览</a>
+      <a href="#loom-lines">世界线与视角</a>
+      <a href="#loom-writing">写作与导出</a>
+      <a href="#loom-info">技术与版本</a>
+    </div>
+    <section class="pad tour" id="loom-tour">
+      <div class="kicker">01　 Workspace</div>
+      <h2 id="product-title">世界与创作工作台</h2>
+      <div class="browser-layout" id="capabilities">
+        <div class="screen-picker" role="group" aria-label="工作台界面">
+          <button data-feature="home" aria-controls="screen-home"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#library-big"/></svg>世界主页</button>
+          <button data-feature="archive" aria-controls="screen-archive"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#contact"/></svg>角色档案</button>
+          <button data-feature="world" aria-controls="screen-world"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#map"/></svg>场景资料</button>
+          <button data-feature="writing" aria-controls="screen-writing"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#feather"/></svg>章节写作</button>
+          <button data-feature="checks" aria-controls="screen-checks"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#list-checks"/></svg>一致性检查</button>
+          <button data-feature="scene" aria-controls="screen-scene"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#messages-square"/></svg>角色模拟</button>
+          <button data-feature="difference" aria-controls="screen-difference"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#git-branch"/></svg>世界线比较</button>
+          <button data-feature="board" aria-controls="screen-board"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#layout-dashboard"/></svg>灵感板</button>
+          <button data-feature="fields" aria-controls="screen-fields"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#book-open"/></svg>读者稿导出</button>
+        </div>
+        <div class="screens" aria-live="polite">
+          <article class="function-body" id="screen-home" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-home-20261212.webp" width="1440" height="900" alt="AetherLoom · 世界概览" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>世界概览</h3><p>汇集当前世界的基础设定与创作进度，可从同一入口进入档案、场景和章节。</p></div>
+              <small>01 / 09</small>
             </div>
-            <div>
-              <dt>浏览封面</dt>
-              <dd>拖动封面或用左右方向键翻阅，点「打开」进入世界。</dd>
+            <details class="project-note" id="world-library">
+              <summary>世界库与封面</summary>
+              <dl>
+                <div><dt>创建与查找</dt><dd>新建世界，或按名称、简介搜索。可以只看「正在创作」或「已归档」的世界。</dd></div>
+                <div><dt>浏览封面</dt><dd>拖动封面或用左右方向键翻阅，点「打开」进入世界。</dd></div>
+                <div><dt>世界首页与封面</dt><dd>在「编辑世界资料」中更换封面，世界库和世界首页同步显示。</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-archive" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-archive-20261212.webp" width="1440" height="900" alt="AetherLoom · 角色与关系" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>角色与关系</h3><p>集中整理角色资料与关系，对照角色在不同场景中的经历与记忆。</p></div>
+              <small>02 / 09</small>
             </div>
-            <div>
-              <dt>世界首页与封面</dt>
-              <dd>在「编辑世界资料」中更换封面，世界库和世界首页同步显示。</dd>
+            <details class="project-note" id="world-archive">
+              <summary id="problem">人物分类、正式设定与出处</summary>
+              <p>世界档案保存作者确认的设定，默认从人物图鉴开始。打开卡片可以查出处，也可以切到地图、关系图或时间线。</p>
+              <dl>
+                <div><dt>对象卡片与分类</dt><dd>按名称、别名、分类或状态筛选，检查同名提示，按需设置卡面字段。同一人物可以出现在多个分类中，各处共用一张卡。</dd></div>
+                <div id="evidence"><dt>正式设定与出处</dt><dd>在对象详情里编辑事实、事件和关系，保存后成为正式记录。可以挂接整份资料或一段选中的原文。资料改稿后，已有出处仍可定位到当时的版本。</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-world" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-world-20261212.webp" width="1440" height="900" alt="AetherLoom · 场景与时间线" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>场景与时间线</h3><p>核对场景发生的时间、地点与出场角色，按事件顺序梳理世界的变化。</p></div>
+              <small>03 / 09</small>
             </div>
-          </dl>
-        </section>
-
-        <section id="world-archive" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="problem">世界档案、地图与时间线</h3>
-          <p>世界档案保存作者确认的设定，默认从人物图鉴开始。打开卡片可以查出处，也可以切到地图、关系图或时间线。</p>
-          <dl class="guide-facts">
-            <div>
-              <dt>对象卡片与分类</dt>
-              <dd>按名称、别名、分类或状态筛选，检查同名提示，按需设置卡面字段。同一人物可以出现在多个分类中，各处共用一张卡。</dd>
+            <details class="project-note" id="maps">
+              <summary>地图、关系与时间线</summary>
+              <dl>
+                <div><dt>地图与地点</dt><dd>导入底图或从空白画布开始，添加区域、地点标记和子地图。点标记可打开同一张地点卡，也可以从卡片反查它在各张地图上的位置。</dd></div>
+                <div><dt>关系与时间线</dt><dd>关系图可看全世界的联系，也可从一张人物卡查看直接相关的人。时间线按世界内的时点排列事件，选定时期可查看当时的卡片、关系和地图。</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-writing" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-writing-20261212.webp" width="1440" height="900" alt="AetherLoom · 章节编辑器" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>章节编辑器</h3><p>在章节目录、正文和参考资料之间切换，写作时可直接查阅相关场景与设定。</p></div>
+              <small>04 / 09</small>
             </div>
-            <div id="evidence">
-              <dt>正式设定与出处</dt>
-              <dd>在对象详情里编辑事实、事件和关系，保存后成为正式记录。可以挂接整份资料或一段选中的原文。资料改稿后，已有出处仍可定位到当时的版本。</dd>
-            </div>
-            <div>
-              <dt>地图与地点</dt>
-              <dd>导入底图或从空白画布开始，添加区域、地点标记和子地图。点标记可打开同一张地点卡，也可以从卡片反查它在各张地图上的位置。</dd>
-            </div>
-            <div>
-              <dt>关系与时间线</dt>
-              <dd>关系图可看全世界的联系，也可从一张人物卡查看直接相关的人。时间线按世界内的时点排列事件，选定时期可查看当时的卡片、关系和地图。</dd>
-            </div>
-          </dl>
-          <div class="guide-gallery">
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-archive-20261212.webp"><img src="/assets/images/aetherloom-archive-20261212.webp" width="1440" height="900" alt="世界档案的人物图鉴，选中伊芙后右侧显示人物预览" loading="lazy" decoding="async"></a>
-              <figcaption>人物图鉴 · 对照同名角色的编号与别名</figcaption>
-            </figure>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-world-20261212.webp"><img src="/assets/images/aetherloom-world-20261212.webp" width="1440" height="900" alt="本幕核对按故事时点列出人物、地点、关系和近期事件" loading="lazy" decoding="async"></a>
-              <figcaption>本幕核对 · 查看故事当时生效的设定</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="works" class="guide-section deep-capability" tabindex="-1">
-          <h3>正文查阅与核对</h3>
-          <div class="guide-split">
-            <div>
+            <details class="project-note" id="works">
+              <summary>原文查阅、批注与改稿</summary>
               <p>按卷、章、幕整理正文和大纲。导入 TXT、Markdown、DOCX 或 PDF 后可以取回原件，暂时放在「未归属」的资料归入作品时会保留历史版本和引用。</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>从选段查原文</dt>
-                  <dd>选中「石桥」，按 <code>Ctrl+K</code> 打开「本幕查阅」。顺着地点卡的反向引用查到当时引用的原句，点「回到原段」继续写。</dd>
-                </div>
-                <div>
-                  <dt>本幕核对</dt>
-                  <dd>临时指定年份或选择事件前后，可以对照当时的人物、地点和关系。本幕时间与读者进度保持不变。</dd>
-                </div>
-                <div>
-                  <dt>揭示与一致性</dt>
-                  <dd>在「作品揭示」回看截至本幕的伏笔和揭示。遇到位置、年龄或时期重叠的提示，可以回查原文，为有意留白或误导记下原因。</dd>
-                </div>
-                <div>
-                  <dt>批注、改稿与插图</dt>
-                  <dd>可添加行内批注，跨章替换前先预览命中范围，版本允许时可撤回最近一次替换。PNG、JPEG 或 WebP 插图随正文版本保存。</dd>
-                </div>
+              <dl>
+                <div><dt>从选段查原文</dt><dd>选中正文，按 <code>Ctrl+K</code> 打开「本幕查阅」。通过对象卡的反向引用定位当时引用的原句，再点「回到原段」继续写作。</dd></div>
+                <div><dt>批注、改稿与插图</dt><dd>可添加行内批注，跨章替换前先预览命中范围，版本允许时可撤回最近一次替换。PNG、JPEG 或 WebP 插图随正文版本保存。</dd></div>
               </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-checks" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-checks-20261212.webp" width="1280" height="720" alt="AetherLoom · 章节一致性检查" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>章节一致性检查</h3><p>对照资料检查正文中可能存在的冲突，逐项查看检查结果，保留作者的修改决定。</p></div>
+              <small>05 / 09</small>
             </div>
-            <div class="capture-stack">
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-writing-20261212.webp"><img src="/assets/images/aetherloom-writing-20261212.webp" width="1440" height="900" alt="写作工作区左侧是作品结构，中间为章节正文，右侧是上下文资料" loading="lazy" decoding="async"></a>
-                <figcaption>写作工作区 · 目录、正文和上下文资料</figcaption>
-              </figure>
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-checks-20261212.webp"><img src="/assets/images/aetherloom-checks-20261212.webp" width="1280" height="720" alt="一致性检查对照人物地点与年龄记录，列出可能冲突的两处依据" loading="lazy" decoding="async"></a>
-                <figcaption>一致性检查 · 对照两处记录和原文</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <section id="simulation" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="experience">角色记忆与分支试演</h3>
-          <div class="guide-split">
-            <div>
-              <p>选中信使出发的段落，点「从选段准备模拟」。试演结果保留在独立的世界线里，正式设定由作者维护。</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>检查开局</dt>
-                  <dd>为每名角色设定位置、目标、口吻和知情范围，逐一预览他们能看到的资料。保存起点会固定本次试演使用的版本。</dd>
-                </div>
-                <div>
-                  <dt>行动与裁决</dt>
-                  <dd>作者可以亲自扮演信使，也可以让规则或可选模型提出行动。移动要看地点是否连通，物品交接要核对在场者和归属。</dd>
-                </div>
-                <div>
-                  <dt>回查记忆与关系</dt>
-                  <dd>查信使当时听谁说过什么，分清亲历、转述与个人判断。点依据可回到形成某个看法的那一步。「防泄底」可遮住私聊和定向内容。</dd>
-                </div>
-                <div id="decisions">
-                  <dt id="challenges" tabindex="-1">比较分支与重开</dt>
-                  <dd>从出发前的同一步分叉，只在一条线上提前通知信使。用「比较世界线」对照两条线上的位置、计划和判断。改稿后可「用新版重开」，原线仍保留旧出处。</dd>
-                </div>
+            <details class="project-note" id="scene-checks">
+              <summary>时点核对与作品揭示</summary>
+              <dl>
+                <div><dt>本幕核对</dt><dd>临时指定年份或选择事件前后，可以对照当时的人物、地点和关系。本幕时间与读者进度保持不变。</dd></div>
+                <div><dt>揭示与一致性</dt><dd>在「作品揭示」回看截至本幕的伏笔和揭示。遇到位置、年龄或时期重叠的提示，可以回查原文，为有意留白或误导记下原因。</dd></div>
               </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-scene" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-scene-20261212.webp" width="1440" height="900" alt="AetherLoom · 场景中的角色模拟" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>场景中的角色模拟</h3><p>结合角色设定、个人记忆和当前场景推进互动，回看角色的发言与行动记录。</p></div>
+              <small>06 / 09</small>
             </div>
-            <div class="capture-stack">
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-scene-20261212.webp"><img src="/assets/images/aetherloom-scene-20261212.webp" width="1440" height="900" alt="模拟现场分为世界日志、角色对话与检查器三栏" loading="lazy" decoding="async"></a>
-                <figcaption>模拟现场 · 对照角色发言与世界日志</figcaption>
-              </figure>
-              <figure class="case-figure">
-                <a href="/assets/images/aetherloom-difference-20261212.webp"><img src="/assets/images/aetherloom-difference-20261212.webp" width="1440" height="900" alt="世界线差异窗口并排显示两条分支首次发生分歧的步骤" loading="lazy" decoding="async"></a>
-                <figcaption>世界线比较 · 找到两条分支的第一处分歧</figcaption>
-              </figure>
+            <details class="project-note" id="simulation">
+              <summary id="experience">模拟起点、行动与角色记忆</summary>
+              <p>在正文中选择「从选段准备模拟」，试演记录保存在独立的世界线中，正式设定由作者维护。</p>
+              <dl>
+                <div><dt>检查开局</dt><dd>为每名角色设定位置、目标、口吻和知情范围，逐一预览他们能看到的资料。保存起点会固定本次试演使用的版本。</dd></div>
+                <div><dt>行动与裁决</dt><dd>作者可亲自扮演角色，也可由规则或可选模型提出行动。移动时检查地点是否连通，交接物品时核对在场者与归属。</dd></div>
+                <div><dt>回查记忆与关系</dt><dd>角色记忆区分亲历、转述与个人判断。沿记录可以回到形成某个看法或关系的步骤。「防泄底」可遮住私聊和定向内容。</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-difference" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-difference-20261212.webp" width="1440" height="900" alt="AetherLoom · 版本差异与分支" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>版本差异与分支</h3><p>对比两条世界线的事件记录，定位首处分歧，并查看后续变化。</p></div>
+              <small>07 / 09</small>
             </div>
-          </div>
-
-        </section>
-
-        <section id="inspirations" class="guide-section deep-capability" tabindex="-1">
-          <h3>灵感库</h3>
-          <div class="guide-split">
-            <div>
+            <details class="project-note" id="decisions">
+              <summary id="challenges">比较分支与重开</summary>
+              <p>从同一个已提交步骤分叉，在「比较世界线」中对照角色的位置、计划和判断。改稿后可选择「用新版重开」，原世界线仍保留当时使用的资料和出处。</p>
+            </details>
+          </article>
+          <article class="function-body" id="screen-board" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-board-20261212.webp" width="1280" height="720" alt="AetherLoom · 灵感板" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>灵感板</h3><p>将分散的想法整理成卡片，按创作阶段归类，保留构思与正文之间的联系。</p></div>
+              <small>08 / 09</small>
+            </div>
+            <details class="project-note" id="inspirations">
+              <summary>灵感归档与正文采用</summary>
               <p>试演中值得保留的片段可以回到原章，和手写笔记、伏笔、批注一起整理。</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>记录与归位</dt>
-                  <dd>在「回查原话」中把对白保存为灵感，分配给一个或多个章幕，再从正文侧栏打开。</dd>
-                </div>
-                <div>
-                  <dt>来源与正文采用</dt>
-                  <dd>亲自改好正文后，选中改写段落，关联灵感并「确认采用」。从这段文字可以追到原线、原步、对白和当时的资料版本。</dd>
-                </div>
-                <div>
-                  <dt>旧审阅与历史提案</dt>
-                  <dd>在历史入口只读查阅早期候选、冻结原文和当时的裁决。</dd>
-                </div>
+              <dl>
+                <div><dt>记录与归位</dt><dd>在「回查原话」中把对白保存为灵感，分配给一个或多个章幕，再从正文侧栏打开。</dd></div>
+                <div><dt>来源与正文采用</dt><dd>亲自改好正文后，选中改写段落，关联灵感并「确认采用」。从这段文字可以追到原线、原步、对白和当时的资料版本。</dd></div>
+                <div><dt>旧审阅与历史提案</dt><dd>在历史入口只读查阅早期候选、冻结原文和当时的裁决。</dd></div>
               </dl>
+            </details>
+          </article>
+          <article class="function-body" id="screen-fields" tabindex="-1">
+            <button class="inspect" aria-expanded="false" aria-label="放大图片">
+              <img src="/assets/images/aetherloom-fields-20261212.webp" width="1280" height="720" alt="AetherLoom · 读者可见内容" loading="lazy" decoding="async">
+              <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span>
+            </button>
+            <div class="caption">
+              <div><h3>读者可见内容</h3><p>核对将要导出的章节和字段，控制读者稿中公开的内容范围。</p></div>
+              <small>09 / 09</small>
             </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-board-20261212.webp"><img src="/assets/images/aetherloom-board-20261212.webp" width="1280" height="720" alt="灵感板分为灵感、伏笔待回收和已回收三栏" loading="lazy" decoding="async"></a>
-              <figcaption>灵感板 · 区分尚未回收与已经回收的伏笔</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="export" class="guide-section deep-capability" tabindex="-1">
-          <h3 id="verification" tabindex="-1">读者稿与资料导出</h3>
-          <div class="guide-split">
-            <div>
-              <p>假如试读只到第四章，正文里写了涨水，附页能否写「石桥已断」？要同时看这条设定在当时是否有效，以及选中的文字是否已经揭示。</p>
-              <dl class="guide-facts">
-                <div>
-                  <dt>选正文和标题</dt>
-                  <dd>在「导出作品 → 读者稿」中连续选至某章，或逐篇勾选。标题默认用编号，也可另填随稿标题。对应版本的插图随正文导出。</dd>
-                </div>
-                <div>
-                  <dt>逐项确认随稿字段</dt>
-                  <dd>按末篇年份或指定时点查看有效字段。所选正文中，关联对象的称呼和完整字段值必须出现在同一段标为「揭示」或「线索回收」的原文里。更改篇目或时点后要重新勾选。</dd>
-                </div>
-                <div>
-                  <dt>检查交付目录</dt>
-                  <dd>只有洪水伏笔时，断桥信息就不能勾选。发送前仍要核对正文、标题和插图中的剧透。分享 HTML 时请带上整个目录，离线也能看到配图。</dd>
-                </div>
+            <details class="project-note" id="export">
+              <summary id="verification">读者稿与资料导出</summary>
+              <dl>
+                <div><dt>选正文和标题</dt><dd>在「导出作品 → 读者稿」中连续选至某章，或逐篇勾选。标题默认用编号，也可另填随稿标题。对应版本的插图随正文导出。</dd></div>
+                <div><dt>逐项确认随稿字段</dt><dd>按末篇年份或指定时点查看有效字段。所选正文中，关联对象的称呼和完整字段值必须出现在同一段标为「揭示」或「线索回收」的原文里。更改篇目或时点后要重新勾选。</dd></div>
+                <div><dt>检查交付目录</dt><dd>只有伏笔的资料不能随稿导出。交付前核对正文、标题和插图中的剧透。分享 HTML 时请带上整个目录，便于离线查看配图。</dd></div>
               </dl>
-            </div>
-            <figure class="case-figure">
-              <a href="/assets/images/aetherloom-fields-20261212.webp"><img src="/assets/images/aetherloom-fields-20261212.webp" width="1280" height="720" alt="读者稿导出界面显示可随稿的角色字段与勾选状态" loading="lazy" decoding="async"></a>
-              <figcaption>读者稿 · 逐项选择可以公开的资料</figcaption>
-            </figure>
+              <p>给协作者交接资料时，可用「整部作品」或「导出世界」另选设定、地图、历史版本和原件。这些文件可能包含未公开内容。完整恢复工作区需要单独备份。</p>
+            </details>
+          </article>
+        </div>
+      </div>
+      <details class="project-note" id="discovery">
+        <summary>创作流程与设计参考</summary>
+        <p id="product-design">Lelov 设计的 AetherLoom 允许多部作品共用一个世界档案。作者确认的事实、角色掌握的信息和读者已知的内容分别记录，写作和交稿时都能回到对应版本的原文核对。</p>
+        <dl>
+          <div><dt>世界库 → 档案与作品</dt><dd>人物、地点和事件在世界里共享。每部作品有自己的卷章幕、原件和出处。</dd></div>
+          <div><dt>正文选段 → 模拟</dt><dd>选定开场和角色所知，固定这次试演用的资料版本，另开一条世界线。</dd></div>
+          <div><dt>灵感 → 改稿 → 交付</dt><dd>摘录试演中的对白，回到原章改稿，再按读者的阅读进度选取随稿资料。</dd></div>
+        </dl>
+        <dl>
+          <div><dt><a href="https://www.worldanvil.com/learn/workflows/writer-workflow" target="_blank" rel="noopener noreferrer">World Anvil</a></dt><dd>借鉴它对世界条目、剧情和手稿的分类，把作者确认的事实与草稿、大纲分开保存。</dd></div>
+          <div><dt><a href="https://campfirewriting.com/worldbuilding-tools" target="_blank" rel="noopener noreferrer">Campfire</a></dt><dd>借鉴手稿中的资料链接，允许作者给选段关联人物或地点，边写边查。</dd></div>
+          <div><dt><a href="https://obsidian.md/help/plugins/backlinks" target="_blank" rel="noopener noreferrer">Obsidian Backlinks</a></dt><dd>借鉴反向链接的做法，由作者明确关联对象和选段。即使两人同名，也能追到各自引用的原文版本。</dd></div>
+        </dl>
+      </details>
+    </section>
+    <section class="lines" id="loom-lines">
+      <div class="threads pad">
+        <div class="kicker">02　 Worldlines</div>
+        <h2>世界线与叙事视角</h2>
+        <p>从同一段历史中创建分支，保留原有世界线，分别推进后续事件。并排比较不同版本，追溯两条世界线最早出现差异的位置。</p>
+        <a class="quiet" href="#screen-difference"><span>查看世界线比较</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      </div>
+      <div class="perspective pad">
+        <div class="trajectory" role="img" aria-label="共同历史在分支点分为原世界线和新分支">
+          <svg viewBox="0 0 360 130" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">
+            <path d="M4 65H100C165 65 149 26 214 26H270" fill="none" stroke="currentColor"/>
+            <path d="M100 65C165 65 149 104 214 104H270" fill="none" stroke="var(--glint)" stroke-dasharray="5 4"/>
+            <g fill="currentColor"><circle cx="4" cy="65" r="3"/><circle cx="208" cy="26" r="3"/><circle cx="268" cy="26" r="4"/></g>
+            <g fill="var(--glint)"><circle cx="208" cy="104" r="3"/><circle cx="268" cy="104" r="4"/><path d="M100 55L108 65L100 75L92 65Z"/></g>
+            <circle cx="100" cy="65" r="17" fill="none" stroke="var(--glint)" opacity=".4"/>
+          </svg>
+          <span>共同历史</span><span>分支点</span><span>原世界线</span><span>新分支</span>
+        </div>
+        <div>
+          <div class="lenses" role="group" aria-label="叙事视角">
+            <button data-view="0" aria-controls="view-0">世界事实</button>
+            <button data-view="1" aria-controls="view-1">角色认知</button>
+            <button data-view="2" aria-controls="view-2">读者已知</button>
           </div>
-          <p>给协作者交接资料时，可用「整部作品」或「导出世界」另选设定、地图、历史版本和原件。这些文件可能包含未公开内容。完整恢复工作区需要单独备份。</p>
-        </section>
-      </section>
-
-      <section id="iteration" class="guide-section" tabindex="-1">
-        <h2 id="development" tabindex="-1">公开版本</h2>
+          <div aria-live="polite">
+            <p id="view-0">以当前世界线为准，按时间记录已经发生的事件、地点和人物关系。角色是否知情、读者是否读到，分别记录。</p>
+            <p id="view-1">角色依据亲身经历和已经获得的信息作出反应。即使同处一条世界线，不同角色掌握的事实也可能不同。</p>
+            <p id="view-2">「作品揭示」按章幕和段落列出标注过的原句。只有明确标注的揭示与线索回收才计入读者已知，便于导出时区分已公开内容与作者保留的设定。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pad writing" id="loom-writing">
+      <figure><img src="/assets/images/loom-atelier.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div>
+        <div class="kicker">03　 Manuscript</div>
+        <h2>章节写作与读者稿</h2>
+        <div class="workflow">
+          <a href="#screen-board"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#layers"/></svg><span>整理灵感与素材</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          <p>在灵感板上整理创作笔记、情节构想与待用素材，为章节写作保留线索。</p>
+          <a href="#screen-writing"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#feather"/></svg><span>编写与校对章节</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          <p>对照场景资料与角色记忆编写正文，检查章节内容与既有设定、角色认知是否一致。</p>
+          <a href="#screen-fields"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#book-open"/></svg><span>导出读者稿</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+          <p>选择章节与可见字段，核对导出范围，将作者笔记和未公开的设定留在工作台中。</p>
+        </div>
+      </div>
+    </section>
+    <section class="pad tech" id="loom-info">
+      <div class="kicker">04　 Architecture</div>
+      <h2 id="technical-title">技术架构与版本</h2>
+      <div class="layers" id="architecture">
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#panels-top-left"/></svg><h3>桌面与编辑器</h3><b>Electron · React · Tiptap</b><p>桌面宿主管理托盘、文件对话框与保存退出。React 工作区使用 Tiptap 编辑正文。</p></article>
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#network"/></svg><h3>本地服务</h3><b>FastAPI · Uvicorn</b><p>Electron 启动本机回环服务。作品服务处理编辑操作，文本运行时处理模拟命令，两者分别核对版本和提交条件。</p></article>
+        <article><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#database"/></svg><h3>本地存储</h3><b>SQLite</b><p>工作区数据库保存设定、正文版本、图片和世界线记录；导入的文档原件保存在库旁的 imports 目录。</p></article>
+      </div>
+      <details class="project-note" id="runtime">
+        <summary>世界线的推进与裁决</summary>
+        <dl>
+          <div><dt>出处版本 → 冻结起点</dt><dd>选择资料版本和选区，核对角色位置与规则，保存本线的开场清单。</dd></div>
+          <div><dt>角色知情 → 行动提案</dt><dd>按角色组装已知资料和实际收到的消息。可手工提交或按规则推进，启用模型时由适配器取得行动提案。</dd></div>
+          <div><dt>规则裁决 → 步骤提交</dt><dd>Runtime 按位置、权限与当时状态裁决，记录获准的变化或拒绝原因。回放、分叉及灵感引用指向已提交的步骤。</dd></div>
+        </dl>
+        <div class="reference-links">
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/electron" target="_blank" rel="noopener noreferrer">Electron 桌面入口 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/src/aetherloom/runtime" target="_blank" rel="noopener noreferrer">Runtime 源码 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2/frontend/src/features/worlds" target="_blank" rel="noopener noreferrer">世界档案实现 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <details class="project-note" id="iteration">
+        <summary id="development">公开版本</summary>
         <p id="local-development" tabindex="-1">截至 2026 年 12 月 12 日，<code>main</code> 的前后端版本号均为 0.7.1。本次源码更新涵盖本幕核对、角色记忆与世界线比较、逐字段选择随稿资料。早期审阅记录和学院世界线仍可只读查阅。</p>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2">12 月 12 日 · 0.7.1 源码快照</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/commit/ed99911aa52bc85061317ae63b249ab6eb430194">12 月 1 日 · 读者稿插图</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/commit/b6117ce290d7d4926601f5b6b1dca6f2356311fe">历史只读入口的提交</a></li>
-        </ul>
-      </section>
-
-      <section id="technical" class="guide-section deep-resources" tabindex="-1">
-        <h2>运行与公开资料</h2>
+        <div class="reference-links">
+          <a href="https://github.com/Lelov093/Aetherloom/tree/188d51793f5ea3d41cadcf65be1906a626ae63b2" target="_blank" rel="noopener noreferrer">12 月 12 日 · 0.7.1 源码快照</a>
+          <a href="https://github.com/Lelov093/Aetherloom/commit/ed99911aa52bc85061317ae63b249ab6eb430194" target="_blank" rel="noopener noreferrer">12 月 1 日 · 读者稿插图</a>
+          <a href="https://github.com/Lelov093/Aetherloom/commit/b6117ce290d7d4926601f5b6b1dca6f2356311fe" target="_blank" rel="noopener noreferrer">历史只读入口的提交</a>
+        </div>
+      </details>
+      <details class="project-note" id="technical">
+        <summary>本地运行、模型额度与备份恢复</summary>
         <p>写作、导入、规则试演和导出均可在本机完成，无需 API Key。首次安装需要联网。</p>
-        <dl class="guide-facts">
-          <div id="technical-1">
-            <dt>启动与退出</dt>
-            <dd>Windows 需要 Node.js 22.12 或更高版本和 uv。双击 <code>Start.cmd</code> 启动。关窗后程序会收起到托盘，模拟可能继续。请从托盘选「暂停保存并退出」，或运行 <code>Stop.cmd</code>。</dd>
-          </div>
-          <div id="technical-2">
-            <dt>可选模型与上限</dt>
-            <dd>作者先确认金额与调用次数上限。启用模型调度后，应用会向百炼北京服务发送角色人设、见闻、收到的消息、获准使用的私有资料及行动规则。原线、分支和重开共用额度，任一达到上限即停。实际费用以服务商账单为准。</dd>
-          </div>
-          <div id="technical-3">
-            <dt>工作区备份</dt>
-            <dd>先正式保存草稿并退出。工作区备份包含数据库和已确认导入的原件。桌面偏好、本机草稿、<code>.env</code> 和独立模型账本不在其中。账本含敏感请求与回执，需单独妥善保管。</dd>
-          </div>
+        <dl>
+          <div id="technical-1"><dt>启动与退出</dt><dd>Windows 需要 Node.js 22.12 或更高版本和 uv。双击 <code>Start.cmd</code> 启动。关窗后程序会收起到托盘，模拟可能继续。请从托盘选「暂停保存并退出」，或运行 <code>Stop.cmd</code>。</dd></div>
+          <div id="technical-2"><dt>可选模型与上限</dt><dd>作者先确认金额与调用次数上限。启用模型调度后，应用会向百炼北京服务发送角色人设、见闻、收到的消息、获准使用的私有资料及行动规则。原线、分支和重开共用额度，任一达到上限即停。实际费用以服务商账单为准。</dd></div>
+          <div id="technical-3"><dt>工作区备份</dt><dd>先正式保存草稿并退出。工作区备份包含数据库和已确认导入的原件。桌面偏好、本机草稿、<code>.env</code> 和独立模型账本不在其中。账本含敏感请求与回执，需单独妥善保管。</dd></div>
         </dl>
         <p>默认工作区在 <code>.data/workspace/</code>。把备份恢复到新目录，将 <code>AETHERLOOM_DB</code> 指向恢复后的数据库文件。换目录不会重置模型额度，也不会自动接上旧账本。</p>
-        <ul class="deep-links">
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md">公开 README</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#快速开始">Windows 启动说明</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#模型配置">可选模型配置</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#数据与工作区">数据与工作区</a></li>
-          <li><a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#备份与恢复工作区">备份与恢复</a></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-
-  <footer class="page-bottom"><a href="/zh/projects/">← 返回个人成果</a><a href="/zh/projects/aevora/">上一个项目 · Aevora →</a></footer>
-</main>
-</div>
+        <div class="reference-links">
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#快速开始" target="_blank" rel="noopener noreferrer">Windows 启动说明</a>
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#模型配置" target="_blank" rel="noopener noreferrer">可选模型配置</a>
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#数据与工作区" target="_blank" rel="noopener noreferrer">数据与工作区</a>
+          <a href="https://github.com/Lelov093/Aetherloom/blob/main/README.md#备份与恢复工作区" target="_blank" rel="noopener noreferrer">备份与恢复</a>
+        </div>
+      </details>
+      <div class="release row">
+        <strong>v0.7.1　/　Windows · 源码运行版</strong>
+        <a class="quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/Lelov093/Aetherloom/blob/main/README.md"><span>运行说明</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+        <a class="quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/Lelov093/Aetherloom">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      </div>
+    </section>
+    <div class="back row"><a class="return" href="/zh/projects/#aetherloom"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>返回个人成果</span></a></div>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/zh/">首页</a><a href="/zh/projects/#aetherloom">个人成果</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="返回顶部"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

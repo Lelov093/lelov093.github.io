@@ -1,66 +1,273 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-mode="day" id="top" lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <title>生成式视觉创作 · Lelov</title>
-  <meta name="description" content="浏览 Lelov 用 ComfyUI 和 Krea 2 创作的图像，从清晨的站台、海边的日常片段到午后的窗边阅读。">
+  <meta name="theme-color" content="#fefdf9">
+  <title>视觉创作 · Lelov</title>
+  <meta name="description" content="Lelov 的视觉创作，收录短片《星落千樱》的精选静帧与朝暮湖景，以及用 ComfyUI 和 Krea 2 创作的图像。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="生成式视觉创作 · Lelov">
-  <meta property="og:description" content="浏览 Lelov 用 ComfyUI 和 Krea 2 创作的图像，从清晨的站台、海边的日常片段到午后的窗边阅读。">
+  <meta property="og:title" content="视觉创作 · Lelov">
+  <meta property="og:description" content="Lelov 的视觉创作，收录短片《星落千樱》的精选静帧与朝暮湖景，以及用 ComfyUI 和 Krea 2 创作的图像。">
   <meta property="og:url" content="https://lelov093.github.io/zh/projects/aigc/">
   <meta property="og:image" content="https://lelov093.github.io/assets/gallery/platform-bench.webp">
   <meta property="og:image:alt" content="人物倚着木长椅，晨光落在身后的列车和站台上">
   <link rel="canonical" href="https://lelov093.github.io/zh/projects/aigc/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/aigc/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/aigc/">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/light-portfolio.css">
-  <link rel="stylesheet" href="/assets/gallery.css?v=share-1">
-  <script src="/assets/gallery.js?v=share-1" defer></script>
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
+  <link rel="stylesheet" href="/assets/gallery.css">
+  <link rel="stylesheet" href="/assets/visual-works.css">
+  <script>
+    // Choose the section before first paint, including shared artwork links.
+    const worksSection = () => {
+      if (/^#(films|sakura(?:-\d+)?)$/.test(location.hash)) return 'films';
+      if (new URLSearchParams(location.search).has('work') || /^#(images|featured-art|all-artworks)$/.test(location.hash)) return 'images';
+      if (location.hash === '#top' || location.hash === '#main-content') return document.documentElement.dataset.gallery || 'films';
+      return document.getElementById(location.hash.slice(1))?.closest('#vw-art') ? 'images' : 'films';
+    };
+    document.documentElement.dataset.gallery = worksSection();
+  </script>
+  <script src="/assets/gallery.js" defer></script>
+  <script src="/assets/visual-works.js" defer></script>
 </head>
 <body class="gallery-page">
   <a class="skip-link" href="#main-content">跳到正文</a>
-  <header class="page-header">
-      <div class="content nav-holder">
-        <nav class="nav" aria-label="主导航">
-          <a href="/zh/" class="brand">Lelov</a>
-          <div class="navlinks"><a href="/zh/">首页</a><a href="/zh/projects/">个人成果</a><a href="/zh/projects/aigc/" class="active" aria-current="page">生成式视觉创作</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-          <div class="languages" aria-label="语言"><a href="/projects/aigc/" lang="en">EN</a><a href="/zh/projects/aigc/" lang="zh-CN" aria-current="page">中文</a></div>
-        </nav>
+  <header class="mast">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="/zh/">首页</a>
+      <a href="/zh/projects/">个人成果</a>
+      <a aria-current="page" href="/zh/projects/aigc/"><span>视觉创作</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+    </nav>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/projects/aigc/" hreflang="en" lang="en">EN</a>
+      <button class="theme" data-action="theme" hidden aria-label="切换至星夜主题"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <path id="sk-petal" d="M0 0 Q-12-8-6-17L-1-14L3-18Q11-11 0 0Z"/>
+        <g id="sk-bloom" fill="currentColor"><use href="#sk-petal"/><use href="#sk-petal" transform="rotate(72)"/><use href="#sk-petal" transform="rotate(144)"/><use href="#sk-petal" transform="rotate(216)"/><use href="#sk-petal" transform="rotate(288)"/></g>
+        <path id="sk-star" fill="currentColor" d="M0-18Q1-1 14 0Q1 1 0 18Q-1 1-14 0Q-1-1 0-18"/>
+        <g id="ht-sakura" fill="currentColor">
+          <path id="ht-tear" d="M0-3C-6-7-11-23-4-25L0-19L4-25C12-23 7-8 0-3Z"/>
+          <use href="#ht-tear" transform="rotate(72)"/><use href="#ht-tear" transform="rotate(144)"/><use href="#ht-tear" transform="rotate(216)"/><use href="#ht-tear" transform="rotate(288)"/>
+        </g>
+        <g id="ht-xing" fill="currentColor">
+          <path fill-rule="evenodd" d="M28 6L38 10L77 7L82 3Q89 5 93 11L89 15L87 50L81 54L78 49L39 52L36 55L31 51ZM38 14L38 28L67 23L73 27L38 32L39 47L79 44L80 11Z"/>
+          <path d="M24 58Q31 58 35 63Q26 81 6 91Q22 72 24 58M28 70Q54 69 86 62L96 67Q97 70 93 70L28 76Z M22 92Q53 88 78 84L88 88Q88 90 83 91L31 97Q26 97 22 92M51 52Q61 52 65 57L61 63L59 112L51 114L53 60Z"/>
+        </g>
+        <g id="ht-ying" fill="currentColor">
+          <path d="M-3 45L34 38L44 34Q51 38 52 42L2 50ZM20 3Q28 3 33 8L30 16L29 116L24 124L20 116L23 15ZM22 47Q17 71-9 95Q19 82 27 55M29 57Q48 61 45 74Q42 76 38 72Z"/>
+          <path d="M46 14L53 17L67 14L70 11L77 16L74 20L73 51L67 54L67 19L53 21L52 54L46 57Z M57 25L65 28Q65 61 38 70Q58 53 57 25M62 50Q80 55 75 64Q72 65 69 62Z"/>
+          <path d="M81 10L88 13L104 10L107 7L115 12L112 16L110 48L104 51L104 15L88 17L87 51L81 53Z M93 22L101 25Q100 53 76 64Q94 47 93 22M98 47Q119 51 116 62Q113 65 108 60Z"/>
+          <path d="M33 80Q86 73 114 70L119 66L128 72L124 75Q74 77 40 86Z M92 74Q95 73 102 78Q92 114 32 122Q85 106 92 74"/>
+        </g>
+        <g id="ht-falling" fill="var(--flourish)">
+          <path d="M-1 0C-8-4-12-18-5-20Q-2-21 0-16Q5-24 8-17C11-11 5-3-1 0Z"/>
+          <path d="M-1-1Q-5-7-1-15Q-3-7-1-1" fill="var(--ink)" opacity=".53"/>
+        </g>
+        <g id="ht-kasumi">
+          <path d="M2 22Q40 18 83 14L93 10Q100 11 106 17Q106 19 100 19Q47 20 15 27Q9 29 2 22M26 5Q32 4 38 9L38 30Q37 37 34 36Q31 32 30 23L29 11Z M68 3Q77 3 80 9Q74 25 63 34Q66 25 69 9Z"/>
+          <use href="#ht-falling" transform="translate(24 52)rotate(-42)scale(.68 .85)"/>
+          <path d="M1 61Q14 60 17 68Q17 76 12 74Z M3 94Q11 95 14 88L32 58Q20 90 20 103Q19 111 14 110Q8 106 8 100Z"/>
+          <path d="M50 30Q60 32 61 36Q47 58 28 62Q46 46 50 30M50 44L79 39L84 36L93 43L87 46Q63 78 24 84Q58 70 77 45L51 49Z M43 51Q47 50 54 55C73 69 89 71 111 74Q105 80 96 82Q76 80 49 56Z"/>
+          <path fill-rule="evenodd" d="M40 84L49 87L80 84L85 81L93 87L89 90L85 106L88 110L51 112L49 116L44 114ZM50 91L51 107L77 105L80 89Z"/>
+        </g>
+        <path id="vw-repeat" d="M4 10a8.5 8.5 0 1 1 1.7 7M4 4v6h6"/>
+        <g id="vw-bilibili"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="M7 2l4 4m6-4-4 4m-5 6v3m8-3v3"/></g>
+        <path id="vw-douyin" fill="currentColor" stroke="none" d="M13 2h3.2c.5 3.1 2.1 4.9 5.2 5.3v3.5A9.3 9.3 0 0 1 16.5 9v6.9A6.6 6.6 0 1 1 11 9.4V13a3.1 3.1 0 1 0 2 3Z"/>
+        <g id="vw-xiaohongshu" fill="currentColor" stroke="none"><rect x="0" y="3" width="24" height="18" rx="5"/><text x="12" y="14.6" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="7" font-weight="700" fill="var(--platform-bg)">小红书</text></g>
+        <path id="vw-pause" d="M8 6v12m8-12v12"/>
+        <path id="vw-image" d="M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4ZM2 16l6-6 9 10m-3-4 4-4 4 4M16 8a1 1 0 1 0 0 .01"/>
+        <path id="vw-film" d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10 2 6l18-4 1 4ZM6 5l4 3m2-4 4 3"/>
+      </defs>
+    </svg>
+    <div class="vw-lead">
+      <svg class="vw-sky" viewBox="0 0 1024 160" fill="none" aria-hidden="true">
+        <path d="M-22 131C125 105 223 152 253 94C275 43 183 94 268 98L343 81M692 76C777 59 832 135 1058 10" stroke="currentColor" stroke-width="1.3" opacity=".45" stroke-dasharray="3 6"/>
+        <path d="m244 71 53-19-26 26-6-10-10 3 42-19-33 15-6 11-3-7Z" stroke="currentColor" opacity=".68" fill="var(--paper)" stroke-linejoin="round"/>
+        <use href="#sk-star" transform="translate(752 57) scale(.85)"/><use href="#sk-star" transform="translate(790 99) scale(.55)"/>
+      </svg>
+      <div class="vw-eyebrow">VISUAL WORKS</div>
+      <h1>视觉创作</h1>
+      <div class="vw-tabs" role="group" aria-label="视觉创作">
+        <button type="button" data-section="images" aria-controls="vw-art"><svg class="vw-ico" viewBox="0 0 24 24"><use href="#vw-image"/></svg><span>图像</span></button>
+        <button type="button" data-section="films" aria-controls="vw-cinema"><svg class="vw-ico" viewBox="0 0 24 24"><use href="#vw-film"/></svg><span>影像</span></button>
       </div>
-    </header>
-  <main id="main-content" class="gallery-main" tabindex="-1">
-    <header class="gallery-heading"><h1>生成式视觉创作</h1>
-      <a href="#all-artworks">全部作品 <span aria-hidden="true">↓</span></a>
-    </header>
-    <section id="featured-art" class="featured-art" aria-label="精选作品" aria-roledescription="轮播">
-      <div class="art-window" tabindex="0" aria-label="精选作品">
-        <div class="art-track">
-          <a class="art-slide" data-work="platform-bench" href="/assets/gallery/platform-bench.webp" aria-label="站台一刻"><img src="/assets/gallery/platform-bench-preview.webp" width="900" height="506" alt="人物倚着木长椅，晨光落在身后的列车和站台上" fetchpriority="high" decoding="async"></a>
-          <a class="art-slide" data-work="platform-closeup" href="/assets/gallery/platform-closeup.webp" aria-label="候车近影"><img src="/assets/gallery/platform-closeup-preview.webp" width="900" height="675" alt="近景中的人物把手放在嘴边，列车在身后进站" loading="lazy" decoding="async"></a>
-          <a class="art-slide" data-work="morning-train" href="/assets/gallery/morning-train.webp" aria-label="车窗晨光"><img src="/assets/gallery/morning-train-preview.webp" width="900" height="675" alt="人物伏在车窗旁的椅背上，窗外的水面映着晨光" loading="lazy" decoding="async"></a>
-          <a class="art-slide" data-work="chalk-light" href="/assets/gallery/chalk-light.webp" aria-label="午后阅读"><img src="/assets/gallery/chalk-light-preview.webp" width="900" height="506" alt="蓝发人物在拱窗与书架之间翻阅一本摊开的书" loading="lazy" decoding="async"></a>
-          <a class="art-slide" data-work="old-post-office" href="/assets/gallery/old-post-office.webp" aria-label="街头日常"><img src="/assets/gallery/old-post-office-preview.webp" width="900" height="506" alt="旧邮局的明信片架旁，人物举起一张卡片" loading="lazy" decoding="async"></a>
-          <a class="art-slide" data-work="seaside-laundry" href="/assets/gallery/seaside-laundry.webp" aria-label="海边日常"><img src="/assets/gallery/seaside-laundry-preview.webp" width="900" height="506" alt="海风吹起白床单，人物伸手去拿晾衣绳上的木夹" loading="lazy" decoding="async"></a>
-          <a class="art-slide" data-work="afternoon-aquarium" href="/assets/gallery/afternoon-aquarium.webp" aria-label="水下光影"><img src="/assets/gallery/afternoon-aquarium-preview.webp" width="900" height="506" alt="人物举手轻触展窗，玻璃另一侧是蓝色水体和鱼群" loading="lazy" decoding="async"></a>
+    </div>
+    <section id="vw-cinema" aria-label="星落千樱">
+      <div class="vw-poster">
+        <div class="vw-cover" aria-hidden="true"></div>
+        <div class="vw-sig">
+          <svg class="vw-mark" viewBox="0 0 520 167" role="img" lang="zh-CN" aria-label="星落千樱">
+            <g id="ht-dew" fill="currentColor">
+              <g class="strokes">
+                <use href="#ht-xing" transform="translate(30 18) skewX(-7) scale(1 .91)"/>
+                <path d="M4 142Q62 100 153 119C96 115 58 120 18 142Z"/>
+                <path d="M9 146Q66 116 129 123Q64 119 9 146" fill="var(--gold)"/>
+                <use href="#ht-kasumi" transform="translate(143 28) skewX(-6) scale(.96 .92)"/>
+                <path d="M254 58Q298 42 328 14Q336 14 345 24Q345 28 333 29Q294 48 254 58M297 42Q305 43 312 50L306 118Q305 131 300 142Q296 134 296 123L299 54Z"/>
+                <path d="M224 87C267 70 333 64 396 61L391 66C337 67 277 76 237 90Q231 91 224 87"/>
+                <use href="#ht-ying" transform="translate(377 21)skewX(-5)scale(.94 .88)"/>
+                <path d="M436 73L445 75L425 102C459 108 475 132 512 121Q489 144 452 120Q437 111 414 106Z"/>
+                <path d="M333 137Q397 137 438 114Q403 140 333 137"/>
+                <use href="#sk-star" transform="translate(131 34)scale(.43)" color="var(--gold)"/>
+              </g>
+              <g class="tracery">
+                <path d="M224 79C286 28 391 7 457 19C383 12 293 33 224 79" fill="var(--gold)"/>
+                <use href="#sk-star" transform="translate(301 38)rotate(12)scale(.97)" color="var(--gold)"/>
+                <use href="#ht-sakura" transform="translate(456 19)rotate(12)scale(.63)" color="var(--flourish)"/>
+              </g>
+              <g fill="var(--gold)" class="pool">
+                <path d="M117 144Q243 141 297 143Q221 143 117 144M311 144Q410 142 487 145Q405 144 311 145"/>
+                <path d="M279 135C227 145 268 152 305 151C250 155 218 141 279 135M326 136C397 143 355 155 308 154C351 151 388 144 326 136"/>
+                <path d="M323 140C376 146 281 154 272 144C270 141 277 140 288 139C275 142 269 145 295 146C324 148 351 143 323 140"/>
+              </g>
+            </g>
+          </svg>
+          <span>WHEN STARS FALL INTO BLOOM</span>
         </div>
+        <div class="vw-verse"><span>风起时，樱落人间。</span><span>夜幕中，星落千樱。</span></div>
+        <div class="vw-spec">4K UHD　·　60 FPS　·　00:44</div>
+        <button type="button" class="vw-replay" hidden aria-label="重播题字动效"><svg class="vw-ico" viewBox="0 0 24 24"><use href="#vw-repeat"/></svg></button>
+      </div>
+      <div class="vw-watch" data-social-work="sakura" hidden>
+        <h2>观看完整短片</h2>
+        <div class="vw-services"></div>
+      </div>
+      <section class="vw-lake">
+        <div class="vw-head">
+          <div><div class="vw-kicker">FROM DAY TO NIGHT</div><h2>朝暮流转</h2></div>
+          <div class="vw-time" aria-live="polite"><b>白昼</b><span>00:24.20</span></div>
+        </div>
+        <div class="vw-scape" role="img" aria-label="樱树与湖面倒影">
+          <img width="1920" height="1080" loading="lazy" src="/assets/sakura/1452-960.webp" srcset="/assets/sakura/1452-960.webp 960w, /assets/sakura/1452-1920.webp 1920w" sizes="90vw" alt="">
+          <img width="1920" height="1080" loading="lazy" src="/assets/sakura/1500-960.webp" srcset="/assets/sakura/1500-960.webp 960w, /assets/sakura/1500-1920.webp 1920w" sizes="90vw" alt="">
+          <img width="1920" height="1080" loading="lazy" src="/assets/sakura/1546-960.webp" srcset="/assets/sakura/1546-960.webp 960w, /assets/sakura/1546-1920.webp 1920w" sizes="90vw" alt="">
+          <img width="1920" height="1080" loading="lazy" src="/assets/sakura/1596-960.webp" srcset="/assets/sakura/1596-960.webp 960w, /assets/sakura/1596-1920.webp 1920w" sizes="90vw" alt="">
+          <img width="1920" height="1080" loading="lazy" src="/assets/sakura/1650-960.webp" srcset="/assets/sakura/1650-960.webp 960w, /assets/sakura/1650-1920.webp 1920w" sizes="90vw" alt="">
+        </div>
+        <div class="vw-clock">
+          <div class="vw-rail">
+            <div class="vw-line"><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i><b><svg viewBox="-26 -26 52 52"><use href="#ht-sakura"/></svg></b></div>
+            <input type="range" min="0" max="400" step="1" value="0" aria-label="拖动改变湖景时间">
+          </div>
+          <div class="vw-hours">
+            <button type="button" data-time="00:24.20">白昼</button>
+            <button type="button" data-time="00:25.00">午后</button>
+            <button type="button" data-time="00:25.77">落日</button>
+            <button type="button" data-time="00:26.60">暮色</button>
+            <button type="button" data-time="00:27.50">星夜</button>
+          </div>
+        </div>
+      </section>
+      <section class="vw-stills">
+        <div class="vw-head">
+          <div><div class="vw-kicker">FILM STILLS</div><h2>精选静帧</h2></div>
+          <svg class="vw-sprig" viewBox="0 0 143 50" aria-hidden="true"><path d="M1 42Q73 62 125 16Q74 65 1 42" fill="currentColor"/><use href="#ht-sakura" transform="translate(124 16) rotate(17) scale(.6)"/><use href="#sk-petal" fill="currentColor" transform="translate(85 23) rotate(38) scale(.63)"/></svg>
+        </div>
+        <div class="vw-mosaic">
+          <div class="vw-seq">
+            <figure class="film-still" id="sakura-174" data-label="花径尽头" data-time="00:02.90">
+              <a class="vw-tile" href="/assets/sakura/174-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/174-960.webp" alt="花径尽头">
+                <span aria-hidden="true">花径尽头<small>00:02.90</small></span>
+              </a>
+            </figure>
+            <figure class="film-still" id="sakura-330" data-label="一瓣春风" data-time="00:05.50">
+              <a class="vw-tile" href="/assets/sakura/330-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/330-960.webp" alt="一瓣春风">
+                <span aria-hidden="true">一瓣春风<small>00:05.50</small></span>
+              </a>
+            </figure>
+            <figure class="film-still" id="sakura-483" data-label="朱樱铃社" data-time="00:08.05">
+              <a class="vw-tile" href="/assets/sakura/483-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/483-960.webp" alt="朱樱铃社">
+                <span aria-hidden="true">朱樱铃社<small>00:08.05</small></span>
+              </a>
+            </figure>
+          </div>
+          <div class="vw-seq">
+            <figure class="film-still" id="sakura-768" data-label="枝上春色" data-time="00:12.80">
+              <a class="vw-tile" href="/assets/sakura/768-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/768-960.webp" alt="枝上春色">
+                <span aria-hidden="true">枝上春色<small>00:12.80</small></span>
+              </a>
+            </figure>
+            <figure class="film-still" id="sakura-1167" data-label="湖面落樱" data-time="00:19.45">
+              <a class="vw-tile" href="/assets/sakura/1167-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/1167-960.webp" alt="湖面落樱">
+                <span aria-hidden="true">湖面落樱<small>00:19.45</small></span>
+              </a>
+            </figure>
+          </div>
+          <div class="vw-seq">
+            <figure class="film-still" id="sakura-1254" data-label="一湖晚霞" data-time="00:20.90">
+              <a class="vw-tile" href="/assets/sakura/1254-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/1254-960.webp" alt="一湖晚霞">
+                <span aria-hidden="true">一湖晚霞<small>00:20.90</small></span>
+              </a>
+            </figure>
+            <figure class="film-still" id="sakura-1998" data-label="群星照樱" data-time="00:33.30">
+              <a class="vw-tile" href="/assets/sakura/1998-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/1998-960.webp" alt="群星照樱">
+                <span aria-hidden="true">群星照樱<small>00:33.30</small></span>
+              </a>
+            </figure>
+            <figure class="film-still" id="sakura-2250" data-label="星河渐生" data-time="00:37.50">
+              <a class="vw-tile" href="/assets/sakura/2250-3840.webp" data-width="3840" data-height="2160">
+                <img width="960" height="540" loading="lazy" decoding="async" src="/assets/sakura/2250-960.webp" alt="星河渐生">
+                <span aria-hidden="true">星河渐生<small>00:37.50</small></span>
+              </a>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <div class="vw-credits">
+        <div><span>画面制作</span>Godot　·　<span>逐帧渲染</span></div>
+        <div><span>音乐</span>《天空之境》　M3mo / 失落花园_</div>
+      </div>
+    </section>
+    <div id="vw-art">
+    <section id="featured-art" class="featured-art" aria-label="精选作品" aria-roledescription="轮播">
+      <img class="ambient" loading="lazy" alt="" src="/assets/gallery/platform-bench-preview.webp">
+      <canvas class="sparkles" aria-hidden="true"></canvas>
+      <div class="carousel">
+        <div class="art-window" tabindex="0" aria-label="精选作品">
+          <div class="art-track">
+            <a class="art-slide" data-work="platform-bench" href="/assets/gallery/platform-bench.webp" aria-label="站台一刻"><img src="/assets/gallery/platform-bench-preview.webp" width="900" height="506" alt="人物倚着木长椅，晨光落在身后的列车和站台上" loading="lazy" decoding="async"></a>
+            <a class="art-slide" data-work="platform-closeup" href="/assets/gallery/platform-closeup.webp" aria-label="候车近影"><img src="/assets/gallery/platform-closeup-preview.webp" width="900" height="675" alt="近景中的人物把手放在嘴边，列车在身后进站" loading="lazy" decoding="async"></a>
+            <a class="art-slide" data-work="morning-train" href="/assets/gallery/morning-train.webp" aria-label="车窗晨光"><img src="/assets/gallery/morning-train-preview.webp" width="900" height="675" alt="人物伏在车窗旁的椅背上，窗外的水面映着晨光" loading="lazy" decoding="async"></a>
+            <a class="art-slide" data-work="chalk-light" href="/assets/gallery/chalk-light.webp" aria-label="午后阅读"><img src="/assets/gallery/chalk-light-preview.webp" width="900" height="506" alt="蓝发人物在拱窗与书架之间翻阅一本摊开的书" loading="lazy" decoding="async"></a>
+            <a class="art-slide" data-work="old-post-office" href="/assets/gallery/old-post-office.webp" aria-label="街头日常"><img src="/assets/gallery/old-post-office-preview.webp" width="900" height="506" alt="旧邮局的明信片架旁，人物举起一张卡片" loading="lazy" decoding="async"></a>
+            <a class="art-slide" data-work="seaside-laundry" href="/assets/gallery/seaside-laundry.webp" aria-label="海边日常"><img src="/assets/gallery/seaside-laundry-preview.webp" width="900" height="506" alt="海风吹起白床单，人物伸手去拿晾衣绳上的木夹" loading="lazy" decoding="async"></a>
+            <a class="art-slide" data-work="afternoon-aquarium" href="/assets/gallery/afternoon-aquarium.webp" aria-label="水下光影"><img src="/assets/gallery/afternoon-aquarium-preview.webp" width="900" height="506" alt="人物举手轻触展窗，玻璃另一侧是蓝色水体和鱼群" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+        <button type="button" class="art-icon" data-prev aria-label="上一幅"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-left"/></svg></button>
+        <button type="button" class="art-icon" data-next aria-label="下一幅"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button>
       </div>
       <div class="art-bar">
         <div class="art-caption"><span class="art-count"></span><strong></strong></div>
+        <div class="art-dots" role="group" aria-label="切换精选作品"></div>
         <div class="art-controls">
-          <button type="button" data-prev aria-label="上一幅">←</button>
-          <button type="button" class="play-control" data-play></button>
-          <button type="button" data-next aria-label="下一幅">→</button>
+          <button type="button" class="art-icon" data-play aria-label="播放"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#play"/></svg></button>
+          <a href="#all-artworks">全部作品<svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-down"/></svg></a>
         </div>
       </div>
     </section>
     <section class="art-collection" id="all-artworks">
-      <h2>全部作品</h2>
+      <h2>全部作品 <small class="total" aria-live="polite"></small></h2>
+      <div class="filters" role="group" aria-label="作品分类"></div>
       <section class="art-group" aria-labelledby="group-1">
-        <h3 id="group-1">窗边阅读</h3>
+        <h3 id="group-1"><span aria-hidden="true">01</span>窗边阅读</h3>
         <div class="art-grid portraits">
           <figure class="artwork" id="archive-card">
             <a href="/assets/gallery/archive-card.webp" data-width="1152" data-height="1536">
@@ -85,7 +292,7 @@
         </div>
       </section>
       <section class="art-group" aria-labelledby="group-2">
-        <h3 id="group-2">清晨通勤</h3>
+        <h3 id="group-2"><span aria-hidden="true">02</span>清晨通勤</h3>
         <div class="art-grid triptych">
           <figure class="artwork" id="platform-bench" data-label="站台一刻">
             <a href="/assets/gallery/platform-bench.webp" data-width="2048" data-height="1152">
@@ -105,8 +312,8 @@
         </div>
       </section>
       <section class="art-group" aria-labelledby="group-3">
-        <h3 id="group-3">空间与风景</h3>
-        <div class="art-grid">
+        <h3 id="group-3"><span aria-hidden="true">03</span>空间与风景</h3>
+        <div class="art-grid scenery-grid">
           <figure class="artwork" id="missing-last-page">
             <a href="/assets/gallery/missing-last-page.webp" data-width="1248" data-height="832">
               <img src="/assets/gallery/missing-last-page-preview.webp" width="900" height="600" alt="一册旧书摊开在长桌上，窗光照着书页和远处的书架" loading="lazy" decoding="async">
@@ -120,7 +327,7 @@
         </div>
       </section>
       <section class="art-group" aria-labelledby="group-4">
-        <h3 id="group-4">日常片段</h3>
+        <h3 id="group-4"><span aria-hidden="true">04</span>日常片段</h3>
         <div class="art-grid">
           <figure class="artwork" id="old-post-office" data-label="街头日常">
             <a href="/assets/gallery/old-post-office.webp" data-width="2048" data-height="1152">
@@ -145,7 +352,7 @@
         </div>
       </section>
       <section class="art-group" aria-labelledby="group-5">
-        <h3 id="group-5">手势习作</h3>
+        <h3 id="group-5"><span aria-hidden="true">05</span>手势习作</h3>
         <div class="art-grid portraits">
           <figure class="artwork" id="academy-frame">
             <a href="/assets/gallery/academy-frame.webp" data-width="888" data-height="1184">
@@ -170,7 +377,7 @@
         </div>
       </section>
       <section class="art-group" aria-labelledby="group-6">
-        <h3 id="group-6">午后光影</h3>
+        <h3 id="group-6"><span aria-hidden="true">06</span>午后光影</h3>
         <div class="art-grid mixed">
           <figure class="artwork" id="afternoon-colonnade">
             <a href="/assets/gallery/afternoon-colonnade.webp" data-width="1536" data-height="2048">
@@ -190,29 +397,57 @@
         </div>
       </section>
     </section>
-    <div class="works-visual-methods">
-          <article class="works-method"><h3>ComfyUI</h3><p>本地工作流包括文生图、图生图、局部重绘和超分辨率放大。</p></article>
-          <article class="works-method"><h3>Krea 2</h3><p>用于图像生成和视觉方向探索。</p></article>
-        </div>
-  </main>
-  <dialog class="art-viewer" aria-labelledby="viewer-title">
-    <header>
-      <h2 id="viewer-title"></h2>
-      <div class="art-controls">
-        <button type="button" data-copy>复制链接</button>
-        <button type="button" data-close autofocus>关闭 ×</button>
-      </div>
-    </header>
-    <div class="viewer-stage"><img alt=""></div>
-    <div class="viewer-bar">
-      <div class="viewer-share">
-        <span role="status"></span>
-        <input type="url" readonly hidden aria-label="作品链接">
-      </div>
-      <button type="button" data-zoom></button>
-      <div class="art-controls"><button type="button" data-prev aria-label="上一幅">←</button>
-      <span class="viewer-count"></span><button type="button" data-next aria-label="下一幅">→</button></div>
+    <section class="art-methods">
+      <h2>创作工具</h2>
+      <ul class="interest-tags">
+        <li class="blue">ComfyUI</li>
+        <li class="plum">Krea 2</li>
+        <li class="sage">LoRA</li>
+      </ul>
+    </section>
     </div>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/zh/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/zh/">首页</a><a href="/zh/projects/">个人成果</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="返回顶部"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
+  <dialog class="art-viewer" aria-labelledby="viewer-title">
+    <img class="ambient" alt="">
+    <header>
+      <div class="art-controls">
+        <button type="button" class="art-icon" data-close aria-label="关闭" autofocus><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#close"/></svg></button>
+        <div class="viewer-title"><h2 id="viewer-title"></h2><span></span></div>
+      </div>
+      <div class="art-controls">
+        <button type="button" data-copy aria-label="复制作品链接"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#link"/></svg><span>复制链接</span></button>
+        <button type="button" class="art-icon" data-hide aria-label="隐藏工具栏"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#eye"/></svg></button>
+        <button type="button" class="theme" hidden aria-label="切换主题"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
+        <button type="button" class="art-icon" data-fullscreen aria-label="浏览器全屏" hidden><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></button>
+      </div>
+      <div class="viewer-share"><span role="status"></span><input type="url" readonly hidden aria-label="作品链接"></div>
+    </header>
+    <div class="viewer-stage">
+      <div class="viewer-surface"><img alt="" draggable="false"></div>
+      <button type="button" class="art-icon" data-prev aria-label="上一幅"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-left"/></svg></button>
+      <button type="button" class="art-icon" data-next aria-label="下一幅"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button>
+    </div>
+    <div class="viewer-bar">
+      <div class="ranges" role="group" aria-label="浏览范围">
+        <button data-range="featured">精选</button>
+        <button data-range="series">当前系列</button>
+        <button data-range="all">全部</button>
+      </div>
+      <div class="magnify">
+        <button data-minus aria-label="缩小">−</button>
+        <button data-percent aria-label="重置缩放"></button>
+        <button data-plus aria-label="放大">+</button>
+        <button data-fit aria-label="适应窗口"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></button>
+      </div>
+      <span class="viewer-count" aria-live="polite"></span>
+    </div>
+    <div class="viewer-strip" role="group" aria-label="缩略图"></div>
+    <button type="button" class="art-icon" data-show aria-label="显示工具栏" hidden><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#eye"/></svg></button>
   </dialog>
 </body>
 </html>

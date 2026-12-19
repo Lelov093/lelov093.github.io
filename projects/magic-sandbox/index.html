@@ -1,145 +1,167 @@
 <!doctype html>
-<html lang="en" class="page-magic-sandbox">
+<html lang="en" data-mode="day" id="top">
 <head>
-  <meta name="theme-color" content="#faf9f6">
   <meta charset="utf-8">
-  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Spellwork Sandbox is a single-player, first-person 3D game about inventing magic. Its physics simulation connects spellcraft to the properties of materials and the environment. Changes to the world persist between visits.">
-  <title>Spellwork Sandbox | Lelov</title>
-  <link rel="stylesheet" href="/assets/site.css?v=20261018-projects">
-  <link rel="stylesheet" href="/assets/magic-sandbox.css?v=20261213-valley">
-  <link rel="stylesheet" href="/assets/light-portfolio.css?v=20261213-layout">
-  <script src="/assets/site.js?v=20261213-sections" defer></script>
+  <meta name="theme-color" content="#fefdf9">
+  <title>Winter Thaw · Spellwork Sandbox | Lelov</title>
+  <meta name="description" content="Winter Thaw is a first-person 3D incremental game in development. Melt ice, improve your tools and explore Dawn Ice Valley.">
   <link rel="canonical" href="https://lelov093.github.io/projects/magic-sandbox/">
   <link rel="alternate" hreflang="zh-CN" href="https://lelov093.github.io/zh/projects/magic-sandbox/">
   <link rel="alternate" hreflang="en" href="https://lelov093.github.io/projects/magic-sandbox/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Spellwork Sandbox | Lelov">
-  <meta property="og:description" content="Spellwork Sandbox is a single-player, first-person 3D game about inventing magic. Its physics simulation connects spellcraft to the properties of materials and the environment. Changes to the world persist between visits.">
+  <meta property="og:title" content="Winter Thaw · Spellwork Sandbox | Lelov">
+  <meta property="og:description" content="Winter Thaw is a first-person 3D incremental game in development. Melt ice, improve your tools and explore Dawn Ice Valley.">
   <meta property="og:url" content="https://lelov093.github.io/projects/magic-sandbox/">
-  <meta property="og:image" content="https://lelov093.github.io/assets/magic-sandbox/workshop-ice.webp">
-  <meta property="og:image:alt" content="A wand points at a sheet of blue ice in the workshop basin beside a temperature reading">
+  <meta property="og:image" content="https://lelov093.github.io/assets/images/winter-dawn.webp">
+  <script>try { if (localStorage.getItem('lelov-theme') === 'night') document.documentElement.dataset.mode = 'night'; } catch {}</script>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <link rel="stylesheet" href="/assets/magic-sandbox.css">
+  <script src="/assets/social-links.js" defer></script>
+  <script src="/assets/atlas.js" defer></script>
+  <script src="/assets/magic-sandbox.js" defer></script>
 </head>
-<body class="project-detail">
-<a class="skip-link" href="#main-content">Skip to content</a>
-<div id="read-progress" aria-hidden="true"></div>
-<div class="site-shell">
-<header class="page-header"><div class="content nav-holder"><nav class="nav" aria-label="Main navigation"><a href="/en/" class="brand">Lelov</a><div class="navlinks"><a href="/en/">Home</a><a href="/projects/" class="active" aria-current="page">Personal Work</a><a href="/projects/aigc/">Visual Gallery</a><a href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><div class="languages" aria-label="Language"><a href="/projects/magic-sandbox/" lang="en" aria-current="page">EN</a><a href="/zh/projects/magic-sandbox/" lang="zh-CN">中文</a></div></nav></div></header>
-<main id="main-content" class="content case-main" tabindex="-1">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Personal Work</a><span aria-hidden="true">/</span><span aria-current="page">Spellwork Sandbox</span></nav>
-  <header class="case-heading magic-hero">
-    <div>
-      <h1>Spellwork Sandbox</h1>
-      <p class="project-subtitle">First-person 3D sandbox · Windows · 0.2 in development</p>
-      <p class="case-lead">Spellwork Sandbox is a single-player, first-person 3D game about inventing magic. Its physics simulation connects spellcraft to the properties of materials and the environment. Changes to the world persist between visits.</p>
-      <div class="project-tags"><span>Godot 4</span><span>GDScript</span><span>Jolt</span></div>
-      <a class="magic-jump" href="#start">View development screenshots <span aria-hidden="true">↓</span></a>
-    </div>
-    <figure class="case-figure">
-      <a href="/assets/magic-sandbox/workshop-ice.webp"><img src="/assets/magic-sandbox/workshop-ice.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="A wand points at a sheet of blue ice in the workshop basin beside a temperature reading"></a>
-      <figcaption>First ice in the workshop basin at −12 °C</figcaption>
-    </figure>
-  </header>
-
-  <div class="magic-layout">
-    <nav id="page-directory" class="magic-directory" tabindex="-1" aria-label="On this page">
-      <p aria-hidden="true">On this page</p>
-      <ul>
-        <li><a href="#start" data-section-link="start">Into the valley</a></li>
-        <li><a href="#spellcraft" data-section-link="spellcraft">Spellcraft</a></li>
-        <li><a href="#training" data-section-link="training">Three crossings</a></li>
-        <li><a href="#controls" data-section-link="controls">Trials and saves</a></li>
-      </ul>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="mast">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/en/">Home</a>
+      <a aria-current="page" href="/projects/#magic-sandbox">Personal work</a>
+      <a href="/projects/aigc/"><span>Visual Works</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
     </nav>
-
-    <div class="magic-article">
-      <section id="start" class="magic-section" tabindex="-1">
-        <h2>From the workshop into the valley</h2>
-        <div id="workshop" class="magic-pair" tabindex="-1">
-          <div>
-            <p>Aim at the basin and press <kbd>I</kbd> to record the temperature. Select the freezing spell and cast with <kbd>E</kbd>. Step onto the ice to test its strength. A thawing spell turns the path back into water.</p>
-            <p>Beyond the north arch, the stone path on the left leads to the water court. The wooden path on the right leads to the repair yard. Open the map with <kbd>M</kbd>, pick a destination and press <kbd>Enter</kbd> to mark the route in gold.</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/north-arcade.webp"><img src="/assets/magic-sandbox/north-arcade.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Signs beyond a stone arch point to two paths through the snowy forest"></a>
-            <figcaption>At the north arcade, blue-green flags mark the way west to the water court.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="spellcraft" class="magic-section" tabindex="-1">
-        <h2>Designing a cooling spell</h2>
-        <div class="magic-pair">
-          <div>
-            <p>Press <kbd>Tab</kbd> and add a cooling step in the custom editor. The spell shown here, Morning Mist, waits 0.65 seconds and removes 37.5 Q of heat within a radius of 0.83 m. The preview shows water cooling from 18 °C to −12 °C.</p>
-            <p>Keep the first version, change the radius and save a second version. Equip them in separate slots to compare how much ice each cast produces in the same pool.</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/spell-editor.webp"><img src="/assets/magic-sandbox/spell-editor.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Morning Mist editor with a cooling step, adjustable heat, radius and delay, and a preview"></a>
-            <figcaption>The preview shows material changes. Movement and collisions need a trial in the world.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="training" class="magic-section" tabindex="-1">
-        <h2>Three ways across the same canal</h2>
-        <div class="magic-topic magic-pair">
-          <div>
-            <h3>Freeze a path</h3>
-            <p>Freeze a patch near each bank and work towards the middle. Two sheets can look connected while the seam is still too narrow to cross. Check the survey for the narrowest point and cast again there.</p>
-            <p>Stand on the opposite bank for 0.3 seconds to record the crossing. Even if the ice melts later, the journal remembers the trip.</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/canal-ice.webp"><img src="/assets/magic-sandbox/canal-ice.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Two blue sheets of ice meet in the middle of the canal and form a path to the far bank"></a>
-            <figcaption>After the seam is filled, the survey shows a walkable width of 1.68 m.</figcaption>
-          </figure>
-        </div>
-
-        <div class="magic-topic magic-pair">
-          <div>
-            <h3>Join the planks</h3>
-            <p>Use the winch on the southwest side to bring out the planks. Mark one with <kbd>V</kbd> and cast the fastening spell on the other to join them. Turn the winch again to seat the bridge on the opposite bank.</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/canal-bridge.webp"><img src="/assets/magic-sandbox/canal-bridge.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Two joined wooden planks span the water from the winch to the north bank"></a>
-            <figcaption>The winch slides both planks into place as a single span.</figcaption>
-          </figure>
-        </div>
-
-        <div class="magic-topic magic-pair">
-          <div>
-            <h3>Ride the platform</h3>
-            <p>Step onto the eastern platform and walk just past the blue diamond. Turn back and cast a pull spell on the centre of the platform, or push it towards the far bank. Ride along the rails and step off when it docks.</p>
-          </div>
-          <figure class="case-figure">
-            <a href="/assets/magic-sandbox/canal-float.webp"><img src="/assets/magic-sandbox/canal-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="View from a moving wooden platform, looking along the rails towards the north bank"></a>
-            <figcaption>Halfway across on the platform. The map still shows a gap in the permanent path.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="controls" class="magic-section" tabindex="-1">
-        <h2>Trials and saves</h2>
-        <div class="magic-topic magic-pair">
-          <div id="experiments" tabindex="-1">
-            <h3>Take the bridge apart in a trial</h3>
-            <p>Press <kbd>F6</kbd> to copy the scene, then dismantle the bridge or melt part of the ice. Reset with <kbd>F7</kbd> or return with <kbd>F6</kbd>. You keep spells and observations. Changes to materials, position and resources stay in the trial.</p>
-          </div>
-          <div>
-            <h3>Return to the valley</h3>
-            <p>Save with <kbd>F5</kbd> and reload the manual save with <kbd>F9</kbd>. The journal tracks three things separately. Have you crossed the canal? Is the path still there? Is heat reaching the small armillary sphere on the north bank?</p>
-          </div>
-        </div>
-        <div id="fire-spells" class="magic-topic" tabindex="-1">
-          <h3>About this build</h3>
-          <p>All six screenshots come from the canal and water court in the 0.2 development build. It runs offline on Windows using Godot 4.7.2. The earlier fire spell course belonged to the 0.1 browser prototype.</p>
-        </div>
-      </section>
+    <div class="options">
+      <a class="git-top" data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up-right"/></svg></a>
+      <a class="lang" href="/zh/projects/magic-sandbox/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <button class="theme" data-action="theme" hidden aria-label="Use dark theme"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#moon"/></svg></button>
     </div>
-  </div>
-  <footer class="page-bottom"><a href="/projects/#product-projects">← Back to featured projects</a></footer>
-</main>
-</div>
+  </header>
+  <main id="main-content" class="winter" tabindex="-1">
+    <header class="hero">
+      <a class="return project-return" href="/projects/#magic-sandbox"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>Back to projects</span></a>
+      <div class="intro-copy">
+        <div class="series"><b></b><small>Spellwork Sandbox</small></div>
+        <h1>
+           <span class="word-title">Winter Thaw</span>
+           <svg class="mark" viewBox="0 0 480 134" aria-hidden="true">
+            <defs><linearGradient id="thaw-ink" x1="0" x2=".95" y1="0" y2="1"><stop stop-color="var(--deep)"/><stop offset=".58" stop-color="var(--title)"/><stop offset="1" stop-color="var(--teal)"/></linearGradient></defs>
+            <use href="/assets/winter-thaw.svg#title-en" fill="url(#thaw-ink)"/>
+           </svg>
+        </h1>
+        <div class="genre">First-person 3D incremental magic sandbox</div>
+        <p>Winter has buried the valley, its rivers and its old roads under ice. Start with the warmth of your palm. Earn coins, improve your gear and learn magic to bring life back to the frozen world.</p>
+        <div class="line cta"><a class="primary" href="#wt-valley"><span>Explore the game</span><svg class="i" aria-hidden="true" style="transform:rotate(180deg)"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a><span class="meta">Windows · In development</span></div>
+      </div>
+      <small class="credit">Concept art</small>
+    </header>
+    <nav class="chapters" id="page-directory" aria-label="On this page">
+      <a href="#wt-valley">Overview</a>
+      <a href="#wt-growth">Equipment</a>
+      <a href="#wt-camp">Restoration</a>
+      <a href="#wt-status">Development</a>
+    </nav>
+    <section class="block over" id="wt-valley">
+      <article>
+        <div class="kicker">01　 Game overview</div>
+        <h2>The frozen valley</h2>
+        <p>In a sheltered camp in Dawn Ice Valley, your journey begins by the fire in a cedar lodge. A thick layer of ice covers the steps, paths and gates outside.</p>
+        <p>Heat gradually melts the ice wherever you apply it. Clear a path along the steps or free a frozen latch. Where you go is up to you.</p>
+      </article>
+      <figure>
+        <button class="snap" data-shot="0"><img src="/assets/magic-sandbox/arrival.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Dawn Ice Valley"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+        <figcaption class="figline"><span>Dawn Ice Valley · Development build</span><button class="more" data-shot="0"><span>Screenshots</span> <svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button></figcaption>
+      </figure>
+    </section>
+    <section class="block growth" id="wt-growth">
+      <svg class="tracery" viewBox="-60 -60 120 120" aria-hidden="true"><use href="/assets/winter-thaw.svg#wt-insignia" transform="rotate(14)"/></svg>
+      <div class="kicker">02　 Equipment &amp; growth</div>
+      <h2>The warmth of your palm</h2>
+      <p>Melting ice earns coins. Back at camp, buy better tools and warmer clothes, then learn skills that help you melt ice faster and stay outside longer.</p>
+      <div class="gear">
+        <div class="pick" role="group" aria-label="Tools">
+          <button data-tool="0" aria-controls="gear-0" aria-pressed="true" style="--tint:var(--tone1);--accent-ink:var(--sea)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 8-9 9-13 4l-5-7c-.7-1.6 1-2.5 2.5-1.4L8 14Z"/></svg><span>Bare hand</span></button>
+          <button data-tool="1" aria-controls="gear-1" aria-pressed="false" style="--tint:var(--tone2);--accent-ink:var(--gold)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 18 2 11c-1-2.5 1-4 3-2l2 2V7a6 6 0 0 1 12 0v6l-2 5M7 18h11v4H7ZM13 6v8m-3-6 6 4m0-4-6 4"/></svg><span>Warm mittens</span></button>
+          <button data-tool="2" aria-controls="gear-2" aria-pressed="false" style="--tint:var(--tone3);--accent-ink:var(--red)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 22-2-2L13 9l2 2Zm7-11 2 2M14 6l4-4 1 3 3 1-4 4-4-1ZM6 2v6M3 5h6m10 10v5m-2.5-2.5h5"/></svg><span>Ember wand</span></button>
+        </div>
+        <div aria-live="polite">
+          <article id="gear-0">
+            <figure>
+              <button class="snap" data-shot="2"><img src="/assets/magic-sandbox/palm.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Bare hand"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+              <figcaption class="figline"><span>Development build</span><span class="counter">01 / 03</span></figcaption>
+            </figure>
+            <h3>Bare hand</h3>
+            <p>Bring your palm close to the ice to melt a thin layer with body heat. Return to the lodge to warm up as the cold sets in.</p>
+          </article>
+          <article id="gear-1">
+            <figure>
+              <button class="snap" data-shot="3"><img src="/assets/magic-sandbox/mitt.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Warm mittens"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+              <figcaption class="figline"><span>Earlier camp build</span><span class="counter">02 / 03</span></figcaption>
+            </figure>
+            <h3>Warm mittens</h3>
+            <p>Warm mittens help you melt ice faster and lose less body heat as you work.</p>
+          </article>
+          <article id="gear-2">
+            <figure>
+              <button class="snap" data-shot="4"><img src="/assets/magic-sandbox/lock-rod.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Ember wand"><span class="lens"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></span></button>
+              <figcaption class="figline"><span>Development build</span><span class="counter">03 / 03</span></figcaption>
+            </figure>
+            <h3>Ember wand</h3>
+            <p>The wand concentrates heat at its tip so you can melt ice from a distance. Return to camp to recharge it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="block reveal" id="wt-camp">
+      <div class="kicker">03　 Camp restoration</div>
+      <h2>A changing camp</h2>
+      <p>Under the ice lie paths, frozen locks and a sealed copper chest. Melt the ice away, open the gate and rekindle the campfire.</p>
+      <p>When you return, the marks you left in the ice are still there. The paths you cleared and the gate you opened stay open.</p>
+      <figure class="comparison">
+        <div class="compare" style="--at:50%">
+          <img src="/assets/magic-sandbox/cleared.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Sheltered camp · Restored">
+          <img class="old" src="/assets/magic-sandbox/valley.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Sheltered camp · Frozen">
+          <span class="bar"></span><span class="knob"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+          <span class="tag before">Frozen</span><span class="tag after">Restored</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare camp restoration">
+        </div>
+        <figcaption class="figline">
+          <div class="statepick"><button data-at="100">Before</button><button data-at="50" aria-pressed="true">Compare</button><button data-at="0">After</button></div>
+          <button class="more" id="wt-expand" data-shot="5"><span>Camp · View screenshot</span><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="block status" id="wt-status">
+      <article>
+        <div class="kicker">04　 Development</div>
+        <h2>In development</h2>
+        <p>Winter Thaw is a first-person incremental game in the Spellwork Sandbox project. The current build includes ice melting, equipment purchases, skill learning, camp exploration and saved progress.</p>
+        <p>Plans include new areas to explore, a broader range of magic and equipment, larger restoration projects and automation.</p>
+        <div class="tech-list"><span>In development</span><span>Windows</span><span>Godot 4</span><span>GDScript · Jolt</span></div>
+      </article>
+      <small class="credit">Concept art · Stone path</small>
+    </section>
+    <div class="foot"><a class="return" href="/projects/#magic-sandbox"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-left"/></svg><span>Back to projects</span></a></div>
+    <dialog class="viewer" aria-label="Game screenshots">
+      <section class="viewer-box">
+        <div class="vbar line"><div class="line"><button data-step="-1" aria-label="Previous"><svg class="i" aria-hidden="true" style="transform:rotate(180deg)"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button><span class="index"></span><button data-step="1" aria-label="Next"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#chevron-right"/></svg></button></div><div class="line"><button data-zoom="-1" aria-label="Zoom out">−</button><span class="scale">100%</span><button data-zoom="1" aria-label="Zoom in">＋</button><button class="fit" aria-label="Fit"><svg class="i" aria-hidden="true"><use href="/assets/atlas-icons.svg#expand"/></svg></button><button class="dismiss" aria-label="Close"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div>
+        <div class="vstage"><img alt="" draggable="false"></div>
+        <div class="vbar line"><span class="label" aria-live="polite"></span><span class="build"></span></div>
+        <div class="thumbs">
+          <button aria-label="Dawn Ice Valley"><img src="/assets/magic-sandbox/arrival.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="Cedar lodge"><img src="/assets/magic-sandbox/lodge.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="Bare hand"><img src="/assets/magic-sandbox/palm.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="Warm mittens"><img src="/assets/magic-sandbox/mitt.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="Ember wand"><img src="/assets/magic-sandbox/lock-rod.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="Sheltered camp · Frozen"><img src="/assets/magic-sandbox/valley.webp" alt="" width="1440" height="810" loading="lazy"></button>
+          <button aria-label="Sheltered camp · Restored"><img src="/assets/magic-sandbox/cleared.webp" alt="" width="1440" height="810" loading="lazy"></button>
+        </div>
+      </section>
+    </dialog>
+  </main>
+  <footer class="bottom">
+    <a class="logo" href="/en/" aria-label="Lelov">Lelov<span>.</span></a>
+    <div><a href="/en/">Home</a><a href="/projects/#magic-sandbox">Personal work</a><a data-profile="github" href="https://github.com/Lelov093" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top" aria-label="Back to top"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/atlas-icons.svg#arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>
